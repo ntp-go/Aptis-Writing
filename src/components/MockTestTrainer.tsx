@@ -1,0 +1,719 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  Clock,
+  Play,
+  Pause,
+  RotateCcw,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  Send,
+} from "lucide-react";
+import type {
+  AptisSet,
+  GradeResult,
+  SetDrafts,
+  UserProgressStore,
+  WordLimit,
+} from "../types";
+import { countWords, gradeSubmission } from "../utils/grader";
+import { getStatus } from "../utils/storage";
+import { WordCounterBadge } from "./WordCounterBadge";
+import { GradeReport } from "./GradeReport";
+
+interface Props {
+  sets: AptisSet[];
+  progress: UserProgressStore;
+  selectedSetId: number;
+  onSelectSet: (id: number) => void;
+  onSaveDrafts: (setId: number, drafts: SetDrafts) => void;
+  onSubmitFullSet: (
+    setId: number,
+    overallAccuracy: number,
+    formatErrorCount: number,
+    partScores: {
+      p1: number;
+      p2: number;
+      p3: number;
+      p4Friend: number;
+      p4Manager: number;
+    },
+    mistakes: GradeResult["mistakes"],
+    drafts: SetDrafts
+  ) => void;
+}
+
+type ActivePart = 1 | 2 | 3 | 4;
+
+const LIMITS: Record<"p1" | "p2" | "p3" | "p4f" | "p4m", WordLimit> = {
+  p1: { min: 2, max: 10, safeMin: 3, safeMax: 7 },
+  p2: { min: 20, max: 30, safeMin: 25, safeMax: 30 },
+  p3: { min: 30, max: 40, safeMin: 35, safeMax: 40 },
+  p4f: { min: 45, max: 60, safeMin: 50, safeMax: 58 },
+  p4m: { min: 120, max: 150, safeMin: 135, safeMax: 150 },
+};
+
+const EMPTY_DRAFTS: SetDrafts = {
+  p1: ["", "", "", "", ""],
+  p2: "",
+  p3: ["", "", ""],
+  p4Friend: "",
+  p4Manager: "",
+};
+
+interface FullGradeBundle {
+  p1: GradeResult[];
+  p2: GradeResult;
+  p3: GradeResult[];
+  p4Friend: GradeResult;
+  p4Manager: GradeResult;
+  partScores: {
+    p1: number;
+    p2: number;
+    p3: number;
+    p4Friend: number;
+    p4Manager: number;
+  };
+  overallAccuracy: number;
+  totalFormatErrors: number;
+}
+
+function formatTimer(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+export function MockTestTrainer({
+  sets,
+  progress,
+  selectedSetId,
+  onSelectSet,
+  onSaveDrafts,
+  onSubmitFullSet,
+}: Props) {
+  const [search, setSearch] = useState("");
+  const [activePart, setActivePart] = useState<ActivePart>(1);
+
+  // 50-minute APTIS Writing countdown timer
+  const [timerVisible, setTimerVisible] = useState(true);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(50 * 60);
+
+  const currentSet = useMemo(
+    () => sets.find((s) => s.id === selectedSetId) || sets[0],
+    [sets, selectedSetId]
+  );
+
+  const [drafts, setDrafts] = useState<SetDrafts>(EMPTY_DRAFTS);
+  const [partGrade, setPartGrade] = useState<Partial<FullGradeBundle>>({});
+  const [fullGrade, setFullGrade] = useState<FullGradeBundle | null>(null);
+
+  // Load saved drafts when switching set
+  useEffect(() => {
+    const saved = progress.sets[currentSet.id]?.drafts;
+    setDrafts(
+      saved
+        ? {
+            p1: saved.p1?.length === 5 ? saved.p1 : ["", "", "", "", ""],
+            p2: saved.p2 || "",
+            p3: saved.p3?.length === 3 ? saved.p3 : ["", "", ""],
+            p4Friend: saved.p4Friend || "",
+            p4Manager: saved.p4Manager || "",
+          }
+        : {
+            p1: ["", "", "", "", ""],
+            p2: "",
+            p3: ["", "", ""],
+            p4Friend: "",
+            p4Manager: "",
+          }
+    );
+    setPartGrade({});
+    setFullGrade(null);
+    setActivePart(1);
+    setSecondsLeft(50 * 60);
+    setTimerRunning(false);
+  }, [currentSet.id]);
+
+  // Countdown tick
+  useEffect(() => {
+    if (!timerRunning) return;
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning]);
+
+  const updateDrafts = (next: SetDrafts) => {
+    setDrafts(next);
+    onSaveDrafts(currentSet.id, next);
+  };
+
+  const filteredSets = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return sets;
+    return sets.filter(
+      (s) =>
+        s.code.toLowerCase().includes(q) ||
+        s.title.toLowerCase().includes(q) ||
+        String(s.id).includes(q)
+    );
+  }, [sets, search]);
+
+  const computeFullGrade = (): FullGradeBundle => {
+    const p1 = currentSet.part1.map((item, i) =>
+      gradeSubmission(item.answer, drafts.p1[i] || "", "p1")
+    );
+    const p2 = gradeSubmission(currentSet.part2.answer, drafts.p2 || "", "p2");
+    const p3 = currentSet.part3.map((item, i) =>
+      gradeSubmission(item.answer, drafts.p3[i] || "", "p3")
+    );
+    const p4Friend = gradeSubmission(
+      currentSet.part4.friend.answer,
+      drafts.p4Friend || "",
+      "p4-friend"
+    );
+    const p4Manager = gradeSubmission(
+      currentSet.part4.manager.answer,
+      drafts.p4Manager || "",
+      "p4-manager"
+    );
+
+    const avg = (arr: number[]) =>
+      Math.round((arr.reduce((a, b) => a + b, 0) / Math.max(arr.length, 1)) * 10) / 10;
+
+    const partScores = {
+      p1: avg(p1.map((r) => r.accuracy)),
+      p2: p2.accuracy,
+      p3: avg(p3.map((r) => r.accuracy)),
+      p4Friend: p4Friend.accuracy,
+      p4Manager: p4Manager.accuracy,
+    };
+
+    const overallAccuracy = avg([
+      partScores.p1,
+      partScores.p2,
+      partScores.p3,
+      partScores.p4Friend,
+      partScores.p4Manager,
+    ]);
+
+    const allResults = [...p1, p2, ...p3, p4Friend, p4Manager];
+    const totalFormatErrors = allResults.reduce(
+      (sum, r) => sum + r.formatErrorCount,
+      0
+    );
+
+    return {
+      p1,
+      p2,
+      p3,
+      p4Friend,
+      p4Manager,
+      partScores,
+      overallAccuracy,
+      totalFormatErrors,
+    };
+  };
+
+  const handleGradeCurrentPart = () => {
+    if (activePart === 1) {
+      const p1 = currentSet.part1.map((item, i) =>
+        gradeSubmission(item.answer, drafts.p1[i] || "", "p1")
+      );
+      setPartGrade((prev) => ({ ...prev, p1 }));
+    } else if (activePart === 2) {
+      const p2 = gradeSubmission(currentSet.part2.answer, drafts.p2 || "", "p2");
+      setPartGrade((prev) => ({ ...prev, p2 }));
+    } else if (activePart === 3) {
+      const p3 = currentSet.part3.map((item, i) =>
+        gradeSubmission(item.answer, drafts.p3[i] || "", "p3")
+      );
+      setPartGrade((prev) => ({ ...prev, p3 }));
+    } else {
+      const p4Friend = gradeSubmission(
+        currentSet.part4.friend.answer,
+        drafts.p4Friend || "",
+        "p4-friend"
+      );
+      const p4Manager = gradeSubmission(
+        currentSet.part4.manager.answer,
+        drafts.p4Manager || "",
+        "p4-manager"
+      );
+      setPartGrade((prev) => ({ ...prev, p4Friend, p4Manager }));
+    }
+  };
+
+  const handleSubmitFull = () => {
+    setTimerRunning(false);
+    const bundle = computeFullGrade();
+    setFullGrade(bundle);
+    setPartGrade(bundle);
+    const allMistakes = [
+      ...bundle.p1.flatMap((r) => r.mistakes),
+      ...bundle.p2.mistakes,
+      ...bundle.p3.flatMap((r) => r.mistakes),
+      ...bundle.p4Friend.mistakes,
+      ...bundle.p4Manager.mistakes,
+    ];
+    onSubmitFullSet(
+      currentSet.id,
+      bundle.overallAccuracy,
+      bundle.totalFormatErrors,
+      bundle.partScores,
+      allMistakes,
+      drafts
+    );
+  };
+
+  const handleClearSet = () => {
+    const empty: SetDrafts = {
+      p1: ["", "", "", "", ""],
+      p2: "",
+      p3: ["", "", ""],
+      p4Friend: "",
+      p4Manager: "",
+    };
+    updateDrafts(empty);
+    setPartGrade({});
+    setFullGrade(null);
+  };
+
+  const setProg = progress.sets[currentSet.id];
+  const setStatus = getStatus(setProg);
+
+  return (
+    <div className="split-layout">
+      {/* LEFT SIDEBAR: 47 SETS */}
+      <aside className="card sidebar-card">
+        <div className="sidebar-head">
+          <div className="row-between">
+            <strong style={{ fontSize: 15 }}>47 Bộ đề APTIS</strong>
+            <span className="small soft">
+              {
+                sets.filter((s) => getStatus(progress.sets[s.id]) === "mastered")
+                  .length
+              }
+              /{sets.length} đạt
+            </span>
+          </div>
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Tìm số đề (#01) hoặc tên CLB..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <div className="sidebar-list">
+          {filteredSets.map((s) => {
+            const sp = progress.sets[s.id];
+            const st = getStatus(sp);
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`list-item ${s.id === currentSet.id ? "active" : ""}`}
+                onClick={() => onSelectSet(s.id)}
+              >
+                <div className="list-item-top">
+                  <span className="list-item-code">
+                    {s.code} · {s.title.split("(")[0].trim()}
+                  </span>
+                  <span className={`status-pill status-${st}`}>
+                    {st === "mastered"
+                      ? `✓ ${sp.bestAccuracy}%`
+                      : st === "practicing"
+                      ? `${sp.bestAccuracy}%`
+                      : "Chưa làm"}
+                  </span>
+                </div>
+                <span className="list-item-title">Đề thi thử 4 phần · 50 phút</span>
+              </button>
+            );
+          })}
+        </div>
+      </aside>
+
+      {/* RIGHT EXAM SIMULATOR */}
+      <section className="stack-md">
+        {/* Top Exam Controls Bar */}
+        <div className="exam-bar">
+          <div>
+            <div className="row-gap">
+              <span className="brand-badge">ĐỀ {currentSet.code}</span>
+              <strong style={{ fontSize: 17 }}>{currentSet.title}</strong>
+              <span className={`status-pill status-${setStatus}`}>
+                {setStatus === "mastered"
+                  ? `Đã thuộc · ${setProg.bestAccuracy}%`
+                  : setStatus === "practicing"
+                  ? `Đang luyện · Cao nhất ${setProg.bestAccuracy}%`
+                  : "Chưa làm"}
+              </span>
+            </div>
+          </div>
+
+          {/* 50-minute Timer */}
+          <div className="row-gap">
+            {timerVisible && (
+              <div className={`timer-pill ${secondsLeft < 300 ? "timer-low" : ""}`}>
+                <Clock size={16} />
+                <span>{formatTimer(secondsLeft)}</span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ padding: "3px 7px" }}
+                  onClick={() => setTimerRunning((r) => !r)}
+                  title={timerRunning ? "Tạm dừng đồng hồ" : "Bắt đầu đếm ngược 50 phút"}
+                >
+                  {timerRunning ? <Pause size={13} /> : <Play size={13} />}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ padding: "3px 7px" }}
+                  onClick={() => {
+                    setTimerRunning(false);
+                    setSecondsLeft(50 * 60);
+                  }}
+                  title="Đặt lại 50:00"
+                >
+                  <RotateCcw size={13} />
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setTimerVisible((v) => !v)}
+            >
+              {timerVisible ? <EyeOff size={14} /> : <Eye size={14} />}
+              {timerVisible ? "Ẩn giờ" : "Hiện giờ"}
+            </button>
+          </div>
+        </div>
+
+        {/* Full Test Summary Banner (when submitted) */}
+        {fullGrade && (
+          <div
+            className="card card-pad stack-sm"
+            style={{
+              borderColor:
+                fullGrade.overallAccuracy >= 95 && fullGrade.totalFormatErrors === 0
+                  ? "var(--green-border)"
+                  : "var(--primary-border)",
+              background:
+                fullGrade.overallAccuracy >= 95 && fullGrade.totalFormatErrors === 0
+                  ? "var(--green-bg)"
+                  : "var(--primary-soft)",
+            }}
+          >
+            <div className="row-between">
+              <strong style={{ fontSize: 17 }}>
+                Kết quả nộp cả Đề {currentSet.code}: {fullGrade.overallAccuracy}% chính xác ·{" "}
+                {fullGrade.totalFormatErrors === 0
+                  ? "0 lỗi trình bày ✓"
+                  : `${fullGrade.totalFormatErrors} lỗi trình bày cần sửa`}
+              </strong>
+              <span className="small muted">
+                Bấm từng tab Part 1–4 bên dưới để xem chi tiết soi chính tả từng câu!
+              </span>
+            </div>
+            <div className="row-gap small">
+              <span className="chip">Part 1: {fullGrade.partScores.p1}%</span>
+              <span className="chip">Part 2: {fullGrade.partScores.p2}%</span>
+              <span className="chip">Part 3: {fullGrade.partScores.p3}%</span>
+              <span className="chip">Part 4 (Bạn): {fullGrade.partScores.p4Friend}%</span>
+              <span className="chip">Part 4 (Quản lý): {fullGrade.partScores.p4Manager}%</span>
+            </div>
+          </div>
+        )}
+
+        {/* Part Switcher Bar */}
+        <div className="row-between">
+          <div className="part-tabs">
+            <button
+              type="button"
+              className={`part-tab ${activePart === 1 ? "active" : ""}`}
+              onClick={() => setActivePart(1)}
+            >
+              Part 1 (5 câu)
+            </button>
+            <button
+              type="button"
+              className={`part-tab ${activePart === 2 ? "active" : ""}`}
+              onClick={() => setActivePart(2)}
+            >
+              Part 2 (20–30 từ)
+            </button>
+            <button
+              type="button"
+              className={`part-tab ${activePart === 3 ? "active" : ""}`}
+              onClick={() => setActivePart(3)}
+            >
+              Part 3 (3 câu)
+            </button>
+            <button
+              type="button"
+              className={`part-tab ${activePart === 4 ? "active" : ""}`}
+              onClick={() => setActivePart(4)}
+            >
+              Part 4 (2 Email)
+            </button>
+          </div>
+
+          <div className="row-gap">
+            <button type="button" className="btn btn-sm" onClick={handleClearSet}>
+              <RotateCcw size={14} /> Xóa nháp đề này
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={handleGradeCurrentPart}
+            >
+              <CheckCircle2 size={14} /> Chấm riêng Part {activePart}
+            </button>
+            <button
+              type="button"
+              className="btn btn-success btn-sm"
+              onClick={handleSubmitFull}
+            >
+              <Send size={14} /> Nộp & Chấm cả bộ đề
+            </button>
+          </div>
+        </div>
+
+        {/* PART 1 TAB */}
+        {activePart === 1 && (
+          <div className="card card-pad stack-md">
+            <div>
+              <h3 className="sub-title">
+                Part 1: Trả lời ngắn (5 câu · tối đa 10 từ/câu)
+              </h3>
+            </div>
+
+            {currentSet.part1.map((item, idx) => {
+              const val = drafts.p1[idx] || "";
+              const res = partGrade.p1?.[idx];
+              return (
+                <div key={idx} className="stack-sm">
+                  <div className="row-between">
+                    <strong>
+                      {idx + 1}. {item.question}
+                    </strong>
+                    <WordCounterBadge
+                      count={countWords(val)}
+                      limit={LIMITS.p1}
+                      compact
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    className="writing-input"
+                    spellCheck={false}
+                    placeholder="Type your answer here..."
+                    value={val}
+                    onChange={(e) => {
+                      const nextP1 = [...drafts.p1];
+                      nextP1[idx] = e.target.value;
+                      updateDrafts({ ...drafts, p1: nextP1 });
+                    }}
+                  />
+                  {res && (
+                    <GradeReport
+                      result={res}
+                      targetPlain={item.answer}
+                      vi={item.vi}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* PART 2 TAB */}
+        {activePart === 2 && (
+          <div className="card card-pad stack-md">
+            <div className="row-between">
+              <h3 className="sub-title">Part 2: Điền biểu mẫu ngắn (20–30 từ)</h3>
+              <WordCounterBadge
+                count={countWords(drafts.p2)}
+                limit={LIMITS.p2}
+              />
+            </div>
+
+            <div className="notice-box">
+              <strong>Đề bài Part 2:</strong> {currentSet.part2.prompt}
+            </div>
+
+            <textarea
+              className="writing-textarea"
+              spellCheck={false}
+              rows={5}
+              placeholder="Type your answer here..."
+              value={drafts.p2}
+              onChange={(e) => updateDrafts({ ...drafts, p2: e.target.value })}
+            />
+
+            {partGrade.p2 && (
+              <GradeReport
+                result={partGrade.p2}
+                targetMarkup={currentSet.part2.answerMarkup}
+                targetPlain={currentSet.part2.answer}
+                vi={currentSet.part2.vi}
+                title="Kết quả Part 2"
+              />
+            )}
+          </div>
+        )}
+
+        {/* PART 3 TAB */}
+        {activePart === 3 && (
+          <div className="stack-md">
+            {currentSet.part3.map((item, idx) => {
+              const val = drafts.p3[idx] || "";
+              const res = partGrade.p3?.[idx];
+              return (
+                <div key={idx} className="card card-pad stack-md">
+                  <div className="row-between">
+                    <h3 className="sub-title">
+                      Part 3 · Câu {idx + 1} (30–40 từ)
+                    </h3>
+                    <WordCounterBadge
+                      count={countWords(val)}
+                      limit={LIMITS.p3}
+                    />
+                  </div>
+
+                  <div className="notice-box">{item.question}</div>
+
+                  <textarea
+                    className="writing-textarea"
+                    spellCheck={false}
+                    rows={5}
+                    placeholder="Type your answer here..."
+                    value={val}
+                    onChange={(e) => {
+                      const nextP3 = [...drafts.p3];
+                      nextP3[idx] = e.target.value;
+                      updateDrafts({ ...drafts, p3: nextP3 });
+                    }}
+                  />
+
+                  {res && (
+                    <GradeReport
+                      result={res}
+                      targetMarkup={item.answerMarkup}
+                      targetPlain={item.answer}
+                      vi={item.vi}
+                      title={`Kết quả Part 3 · Câu ${idx + 1}`}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* PART 4 TAB */}
+        {activePart === 4 && (
+          <div className="stack-md">
+            {currentSet.part4.notice && (
+              <div className="card card-pad stack-sm">
+                <div className="row-between">
+                  <h3 className="sub-title">Thông báo của CLB (Club Notice)</h3>
+                </div>
+                <div className="notice-box">{currentSet.part4.notice}</div>
+              </div>
+            )}
+
+            {/* 4A: Friend Email */}
+            <div className="card card-pad stack-md">
+              <div className="row-between">
+                <div>
+                  <h3 className="sub-title">
+                    Part 4A: Email cho bạn (~50 từ)
+                  </h3>
+                  <div className="small muted">{currentSet.part4.friendPrompt}</div>
+                </div>
+                <WordCounterBadge
+                  count={countWords(drafts.p4Friend)}
+                  limit={LIMITS.p4f}
+                />
+              </div>
+
+              <textarea
+                className="writing-textarea"
+                spellCheck={false}
+                rows={7}
+                placeholder="Type your answer here..."
+                value={drafts.p4Friend}
+                onChange={(e) =>
+                  updateDrafts({ ...drafts, p4Friend: e.target.value })
+                }
+              />
+
+              {partGrade.p4Friend && (
+                <GradeReport
+                  result={partGrade.p4Friend}
+                  targetMarkup={currentSet.part4.friend.answerMarkup}
+                  targetPlain={currentSet.part4.friend.answer}
+                  vi={currentSet.part4.friend.vi}
+                  title="Kết quả Part 4A (Email Bạn)"
+                />
+              )}
+            </div>
+
+            {/* 4B: Manager Email */}
+            <div className="card card-pad stack-md">
+              <div className="row-between">
+                <div>
+                  <h3 className="sub-title">
+                    Part 4B: Email cho Quản lý CLB (120–150 từ)
+                  </h3>
+                  <div className="small muted">{currentSet.part4.managerPrompt}</div>
+                </div>
+                <WordCounterBadge
+                  count={countWords(drafts.p4Manager)}
+                  limit={LIMITS.p4m}
+                />
+              </div>
+
+              <textarea
+                className="writing-textarea"
+                spellCheck={false}
+                rows={12}
+                placeholder="Type your answer here..."
+                value={drafts.p4Manager}
+                onChange={(e) =>
+                  updateDrafts({ ...drafts, p4Manager: e.target.value })
+                }
+              />
+
+              {partGrade.p4Manager && (
+                <GradeReport
+                  result={partGrade.p4Manager}
+                  targetMarkup={currentSet.part4.manager.answerMarkup}
+                  targetPlain={currentSet.part4.manager.answer}
+                  vi={currentSet.part4.manager.vi}
+                  title="Kết quả Part 4B (Email Quản lý)"
+                />
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
