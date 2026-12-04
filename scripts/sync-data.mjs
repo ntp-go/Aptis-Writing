@@ -8,12 +8,28 @@ const ROOT = path.resolve(__dirname, "..");
 const WRITING_DIR = path.resolve(ROOT, "..", "Writing");
 const OUT_FILE = path.resolve(ROOT, "src", "data", "aptisData.json");
 
+function normalizePunctuationSpacing(s) {
+  return String(s || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\s+\*\*([.,!?])/g, "**$1")
+    .replace(/\*\*\s+([.,!?])/g, "**$1")
+    .split("\n")
+    .map((line) =>
+      line
+        .replace(/\s+([.,!?])/g, "$1")
+        .replace(/[ \t]{2,}/g, " ")
+        .trim()
+    )
+    .join("\n")
+    .trim();
+}
+
 function stripMdBold(s) {
-  return s.replace(/\*\*/g, "").trim();
+  return normalizePunctuationSpacing(s.replace(/\*\*/g, ""));
 }
 
 function cleanText(s) {
-  return s.replace(/\r\n/g, "\n").trim();
+  return normalizePunctuationSpacing(s);
 }
 
 function countWords(s) {
@@ -110,9 +126,9 @@ function parseCoreTemplates(mdPath) {
           code: "Khung 2B",
           title: title,
           subtitle: signMatch ? signMatch[1].replace(/`/g, "").trim() : "Thói quen, thời gian, địa điểm",
-          wordLimit: { min: 20, max: 30, safeMin: 25, safeMax: 30 },
-          skeleton: quotes[0] || "",
-          practiceMarkup: mainEx,
+          wordLimit: { min: 20, max: 30, safeMin: 24, safeMax: 30 },
+          skeleton: cleanText(quotes[0] || ""),
+          practiceMarkup: cleanText(mainEx),
           practiceTarget: stripMdBold(mainEx),
           vi: mainVi,
           keywordTable,
@@ -125,9 +141,9 @@ function parseCoreTemplates(mdPath) {
           code: "Khung 2B-Lịch",
           title: "Đăng ký lịch học / Lớp muốn tham gia (#07, #10, #17)",
           subtitle: "What days and times can you join / attend courses / classes?",
-          wordLimit: { min: 20, max: 30, safeMin: 25, safeMax: 30 },
-          skeleton: (quotes[1] || "").replace(/\s*\*\([^)]+\)\*$/, ""),
-          practiceMarkup: lichEx,
+          wordLimit: { min: 20, max: 30, safeMin: 24, safeMax: 30 },
+          skeleton: cleanText((quotes[1] || "").replace(/\s*\*\([^)]+\)\*$/, "")),
+          practiceMarkup: cleanText(lichEx),
           practiceTarget: stripMdBold(lichEx),
           vi: lichVi,
           keywordTable: keywordTable.filter((r) => r.some((c) => /07|10|17|Lịch/i.test(c))),
@@ -141,9 +157,9 @@ function parseCoreTemplates(mdPath) {
           code: `Khung ${code}`,
           title,
           subtitle: signMatch ? signMatch[1].replace(/`/g, "").trim() : "",
-          wordLimit: { min: 20, max: 30, safeMin: 25, safeMax: 30 },
-          skeleton: quotes[0] || "",
-          practiceMarkup: mainEx,
+          wordLimit: { min: 20, max: 30, safeMin: 24, safeMax: 30 },
+          skeleton: cleanText(quotes[0] || ""),
+          practiceMarkup: cleanText(mainEx),
           practiceTarget: stripMdBold(mainEx),
           vi: viText,
           keywordTable,
@@ -176,10 +192,10 @@ function parseCoreTemplates(mdPath) {
         code: `Khung ${code}`,
         title,
         subtitle: signMatch ? signMatch[1].replace(/`/g, "").trim() : "",
-        wordLimit: { min: 30, max: 40, safeMin: 35, safeMax: 40 },
-        skeleton: quoteMatch ? quoteMatch[1].trim() : "",
-        practiceMarkup: exMatch ? exMatch[1].trim() : "",
-        practiceTarget: exMatch ? stripMdBold(exMatch[1].trim()) : "",
+        wordLimit: { min: 30, max: 40, safeMin: 34, safeMax: 40 },
+        skeleton: cleanText(quoteMatch ? quoteMatch[1] : ""),
+        practiceMarkup: cleanText(exMatch ? exMatch[1] : ""),
+        practiceTarget: exMatch ? stripMdBold(exMatch[1]) : "",
         vi: viMatch ? viMatch[1].replace(/\*\*/g, "").trim() : "",
         keywordTable,
         appliedSets,
@@ -258,8 +274,8 @@ function parseCoreTemplates(mdPath) {
           wordLimit: isFriend
             ? { min: 45, max: 60, safeMin: 50, safeMax: 58 }
             : { min: 120, max: 150, safeMin: 135, safeMax: 150 },
-          skeleton,
-          practiceMarkup: sampleMarkup,
+          skeleton: cleanText(skeleton),
+          practiceMarkup: cleanText(sampleMarkup),
           practiceTarget: stripMdBold(sampleMarkup),
           vi,
           keywordTable,
@@ -406,10 +422,11 @@ function parseSolvedSets(writingDir, originalMap) {
         let mm;
         let idx = 0;
         while ((mm = re1.exec(m1[1])) !== null) {
+          const cleanAns = stripMdBold(mm[2]);
           p1.push({
-            question: orig.p1Questions?.[idx] || mm[1].trim(),
-            answer: mm[2].trim(),
-            wordCount: countWords(mm[2].trim()),
+            question: cleanText(orig.p1Questions?.[idx] || mm[1]),
+            answer: cleanAns,
+            wordCount: countWords(cleanAns),
             vi: mm[4].trim(),
           });
           idx++;
@@ -421,9 +438,9 @@ function parseSolvedSets(writingDir, originalMap) {
       const p2Tag = m2 ? m2[1].replace(/[–—*]/g, "").replace(/\(20–30 từ\)/, "").trim() : "";
       const p2Q = m2 ? m2[2].match(/^>\s*(.+?)\s*\*\((\d+) từ\)\*$/m) : null;
       const p2Vi = m2 ? m2[2].match(/- \*Dịch:\*\s*(.+)/) : null;
-      const p2Markup = p2Q ? p2Q[1].trim() : "";
+      const p2Markup = cleanText(p2Q ? p2Q[1] : "");
       const p2 = {
-        prompt: orig.p2Prompt || "",
+        prompt: cleanText(orig.p2Prompt || ""),
         templateTag: p2Tag,
         answerMarkup: p2Markup,
         answer: stripMdBold(p2Markup),
@@ -440,11 +457,11 @@ function parseSolvedSets(writingDir, originalMap) {
           const hdr3 = qb.match(/^\d+\.\s+\*\((.+?)\)\*/);
           const ans3 = qb.match(/^\s*>\s*(.+?)\s*\*\((\d+) từ\)\*$/m);
           const vi3 = qb.match(/- \*Dịch:\*\s*(.+)/);
-          const markup = ans3 ? ans3[1].trim() : "";
+          const markup = cleanText(ans3 ? ans3[1] : "");
           const tagInfo = hdr3 ? hdr3[1] : "";
           const tplMatch = tagInfo.match(/Khung\s*3\.\d/);
           p3.push({
-            question: orig.p3Questions?.[idx] || tagInfo,
+            question: cleanText(orig.p3Questions?.[idx] || tagInfo),
             templateTag: tplMatch ? tplMatch[0] : "",
             answerMarkup: markup,
             answer: stripMdBold(markup),
@@ -464,12 +481,13 @@ function parseSolvedSets(writingDir, originalMap) {
 
       const parseEmailBlock = (rawBlk) => {
         if (!rawBlk) return "";
-        return rawBlk
+        const joined = rawBlk
           .replace(/\s*\*\(\d+ từ\)\*/g, "")
           .split("\n")
           .map((l) => l.replace(/^\s*>\s?/, ""))
           .join("\n")
           .trim();
+        return cleanText(joined);
       };
 
       const friendMarkup = parseEmailBlock(m4F ? m4F[1] : "");
@@ -477,9 +495,9 @@ function parseSolvedSets(writingDir, originalMap) {
 
       const p4 = {
         scenarioTag: p4Hdr,
-        notice: orig.p4Notice || "",
-        friendPrompt: orig.p4FriendPrompt || "",
-        managerPrompt: orig.p4ManagerPrompt || "",
+        notice: cleanText(orig.p4Notice || ""),
+        friendPrompt: cleanText(orig.p4FriendPrompt || ""),
+        managerPrompt: cleanText(orig.p4ManagerPrompt || ""),
         friend: {
           answerMarkup: friendMarkup,
           answer: stripMdBold(friendMarkup),

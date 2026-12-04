@@ -253,6 +253,54 @@ export function findContractions(text: string): Array<{ found: string; suggestio
   return foundList;
 }
 
+const HEAVY_CONNECTORS_RE =
+  /\b(firstly|secondly|thirdly|furthermore|moreover|in addition|consequently|in conclusion|indeed|in fact)\b/i;
+
+function makePunctuationSpacingRule(clean: string): FormatRuleResult {
+  const hasSpaceBeforePunct = /\s+[.,!?]/.test(clean);
+  const hasDoubleSpaces = /[ \t]{2,}/.test(clean);
+  const passed = !hasSpaceBeforePunct && !hasDoubleSpaces;
+  const problems: string[] = [];
+  if (hasSpaceBeforePunct) problems.push("dư dấu cách trước dấu câu (., ,, ?, !)");
+  if (hasDoubleSpaces) problems.push("dư 2 dấu cách liên tiếp");
+  return {
+    id: "punctuation_spacing",
+    label: "Dấu câu viết sát chữ & không dư khoảng trắng",
+    passed,
+    detail: passed
+      ? "Đạt chuẩn (mọi dấu câu sát ký tự trước và không dư khoảng trắng kép)."
+      : `Phát hiện lỗi gõ: ${problems.join("; ")}.`,
+    severity: "error",
+  };
+}
+
+function makeAntiOveruseRules(clean: string): FormatRuleResult[] {
+  const heavyMatch = clean.match(HEAVY_CONNECTORS_RE);
+  const hasClauseVariety =
+    /\b(and|but|so|because|when|while|although|which|who|that|since|if|so that)\b/i.test(clean);
+
+  return [
+    {
+      id: "sentence_variety",
+      label: "Đa dạng cấu trúc câu (có ít nhất 1 câu ghép / câu phức)",
+      passed: hasClauseVariety,
+      detail: hasClauseVariety
+        ? "Đạt chuẩn (đã kết hợp câu ghép/câu phức tự nhiên)."
+        : "Cần ít nhất 1 câu ghép (and, but, so) hoặc câu phức (because, when, while, although, which, so that).",
+      severity: "error",
+    },
+    {
+      id: "no_heavy_connectors",
+      label: "Từ nối tự nhiên, chống lạm dụng (cấm Firstly/Secondly/Furthermore)",
+      passed: !heavyMatch,
+      detail: !heavyMatch
+        ? "Đạt chuẩn (không lạm dụng từ nối nặng đầu câu)."
+        : `Phát hiện "${heavyMatch[0]}" — đoạn ngắn Part 2/3 không nên nhồi từ nối nặng; hãy nối ý bằng because, so, when, Also, hoặc Besides,.`,
+      severity: "error",
+    },
+  ];
+}
+
 export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleResult[] {
   const clean = normalizeQuotes(typedText).trim();
   const wc = countWords(clean);
@@ -318,20 +366,21 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
         : "Thiếu dấu chấm (.) ở cuối câu.",
       severity: "error",
     });
+    rules.push(makePunctuationSpacingRule(clean));
     return rules;
   }
 
   if (kind === "p2") {
     const wcOk = wc >= 20 && wc <= 30;
-    const inSafe = wc >= 25 && wc <= 30;
+    const inSafe = wc >= 24 && wc <= 30;
     rules.push({
       id: "wc",
-      label: "Số từ Part 2 (20–30 từ · Cách B: 25–30 từ)",
+      label: "Số từ Part 2 (20–30 từ · Cách B: 24–30 từ)",
       passed: wcOk,
       detail: wcOk
         ? inSafe
-          ? `Rất chuẩn (${wc} từ, nằm gọn trong mục tiêu 25–30 từ).`
-          : `Đạt chuẩn (${wc} từ). Mẹo: nên viết 25–30 từ để đủ câu ghép chuẩn PPTX.`
+          ? `Rất chuẩn (${wc} từ, nằm gọn trong mục tiêu 24–30 từ).`
+          : `Đạt chuẩn (${wc} từ). Mẹo: nên viết 24–30 từ để đủ câu ghép/phức.`
         : wc < 20
         ? `Thiếu từ! Đang có ${wc} từ (cần tối thiểu 20 từ).`
         : `Thừa từ! Đang có ${wc} từ (tối đa 30 từ theo Cách B).`,
@@ -378,20 +427,22 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
       severity: "error",
     });
 
+    rules.push(...makeAntiOveruseRules(clean));
+    rules.push(makePunctuationSpacingRule(clean));
     return rules;
   }
 
   if (kind === "p3") {
     const wcOk = wc >= 30 && wc <= 40;
-    const inSafe = wc >= 35 && wc <= 40;
+    const inSafe = wc >= 34 && wc <= 40;
     rules.push({
       id: "wc",
-      label: "Số từ Part 3 (30–40 từ · Cách B: 35–40 từ)",
+      label: "Số từ Part 3 (30–40 từ · Cách B: 34–40 từ)",
       passed: wcOk,
       detail: wcOk
         ? inSafe
-          ? `Rất chuẩn (${wc} từ, nằm gọn trong mục tiêu 35–40 từ).`
-          : `Đạt chuẩn (${wc} từ). Mẹo: ưu tiên 35–40 từ để đủ câu ghép & trạng từ nối.`
+          ? `Rất chuẩn (${wc} từ, nằm gọn trong mục tiêu 34–40 từ).`
+          : `Đạt chuẩn (${wc} từ). Mẹo: ưu tiên 34–40 từ để đủ câu ghép/phức tự nhiên.`
         : wc < 30
         ? `Thiếu từ! Đang có ${wc} từ (cần 30–40 từ).`
         : `Thừa từ! Đang có ${wc} từ (tối đa 40 từ theo Cách B).`,
@@ -444,6 +495,8 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
       severity: "error",
     });
 
+    rules.push(...makeAntiOveruseRules(clean));
+    rules.push(makePunctuationSpacingRule(clean));
     return rules;
   }
 
@@ -528,6 +581,7 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
       severity: "warning",
     });
 
+    rules.push(makePunctuationSpacingRule(clean));
     return rules;
   }
 
@@ -624,6 +678,7 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
     severity: "error",
   });
 
+  rules.push(makePunctuationSpacingRule(clean));
   return rules;
 }
 

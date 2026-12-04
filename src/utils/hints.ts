@@ -3,16 +3,22 @@
 const KEEP_CONNECTORS = new Set([
   "hi",
   "dear",
+  "love",
   "best",
   "sincerely",
+  "yours",
   "first",
   "second",
   "also",
-  "however",
-  "moreover",
+  "besides",
   "although",
-  "therefore",
   "because",
+  "since",
+  "when",
+  "while",
+  "which",
+  "who",
+  "that",
   "so",
   "and",
   "but",
@@ -25,12 +31,31 @@ const KEEP_CONNECTORS = new Set([
 ]);
 
 /**
+ * Normalize punctuation & horizontal whitespace cleanly:
+ * - No whitespace before `.`, `,`, `?`, `!`
+ * - Collapse 2+ spaces/tabs to 1 space per line (preserving paragraph newlines)
+ */
+export function normalizePunctuationSpacing(text: string): string {
+  return text
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) =>
+      line
+        .replace(/\s+([.,!?])/g, "$1")
+        .replace(/[ \t]{2,}/g, " ")
+        .trim()
+    )
+    .join("\n")
+    .trim();
+}
+
+/**
  * Generate Level 2 (Fill-in) hint text:
  * Keeps the first 1-2 words of each sentence, key linking words, greetings/sign-offs,
  * and masks the remaining words into first-letter + underscores (e.g., "e______").
  */
 export function buildFillInHint(text: string): string {
-  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const lines = normalizePunctuationSpacing(text).split("\n");
   return lines
     .map((line) => {
       const trimmed = line.trim();
@@ -95,19 +120,24 @@ export interface MarkupSegment {
  * the 20% swappable keywords vs 80% fixed frame.
  */
 export function parseBoldMarkup(markup: string): MarkupSegment[] {
+  const normalized = normalizePunctuationSpacing(
+    markup
+      .replace(/\s+\*\*([.,!?])/g, "**$1")
+      .replace(/\*\*\s+([.,!?])/g, "**$1")
+  );
   const parts: MarkupSegment[] = [];
   const regex = /\*\*(.+?)\*\*/g;
   let lastIndex = 0;
   let m: RegExpExecArray | null;
-  while ((m = regex.exec(markup)) !== null) {
+  while ((m = regex.exec(normalized)) !== null) {
     if (m.index > lastIndex) {
-      parts.push({ text: markup.slice(lastIndex, m.index), isKeyword: false });
+      parts.push({ text: normalized.slice(lastIndex, m.index), isKeyword: false });
     }
     parts.push({ text: m[1], isKeyword: true });
     lastIndex = regex.lastIndex;
   }
-  if (lastIndex < markup.length) {
-    parts.push({ text: markup.slice(lastIndex), isKeyword: false });
+  if (lastIndex < normalized.length) {
+    parts.push({ text: normalized.slice(lastIndex), isKeyword: false });
   }
   return parts;
 }

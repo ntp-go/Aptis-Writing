@@ -27,14 +27,21 @@ function escapeHtml(s) {
 }
 
 function renderInline(text) {
+  const cleaned = String(text || "")
+    .replace(/\s+\*\*([.,!?])/g, "**$1")
+    .replace(/\*\*\s+([.,!?])/g, "**$1")
+    .replace(/\s+([.,!?])/g, "$1")
+    .replace(/[ \t]{2,}/g, " ");
   // Temporarily protect escaped asterisks \* before markdown parsing
-  let s = escapeHtml(text).replace(/\\\*/g, "&#42;");
+  let s = escapeHtml(cleaned).replace(/\\\*/g, "&#42;");
   // inline code `...`
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   // bold + italic ***...***
   s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
   // bold **...**
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // ensure no stray space between </strong> and punctuation
+  s = s.replace(/<\/strong>\s+([.,!?])/g, "</strong>$1");
   // italic *...*
   s = s.replace(/(?<!\*)\*(?!\s)([^*]+?)(?<!\s)\*(?!\*)/g, "<em>$1</em>");
   // links [text](url) -> styled text for print
@@ -873,7 +880,16 @@ function buildFullHtml() {
     page-break-inside: avoid;
   }
 
-  .answer-quote strong,
+  .answer-quote strong {
+    color: #1d4ed8;
+    background: #dbeafe;
+    padding: 0.5px 0;
+    border-radius: 2px;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
   .kw-demo {
     color: #1d4ed8;
     background: #dbeafe;
