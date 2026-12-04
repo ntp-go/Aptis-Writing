@@ -102,8 +102,9 @@ function parseCoreTemplates(mdPath) {
       const setsMatch = blk.match(/#\d{2}/g) || [];
       const appliedSets = [...new Set(setsMatch.map((s) => Number(s.slice(1))))].sort((a, b) => a - b);
 
-      // Extract keyword table
-      const keywordTable = extractMarkdownTable(blk);
+      // Extract keyword tables
+      const keywordTables = extractAllMarkdownTables(blk);
+      const keywordTable = keywordTables[0] || [];
 
       // Main template blockquote
       const quotes = [...blk.matchAll(/^>\s*(.+)$/gm)].map((x) => x[1].trim());
@@ -119,6 +120,9 @@ function parseCoreTemplates(mdPath) {
         const lichEx = exMatches[1] ? exMatches[1][1].trim() : "";
         const mainVi = (viText.match(/-\s*Khung chính:\s*(.+)/) || [])[1] || viText;
         const lichVi = (viText.match(/-\s*2B-Lịch:\s*(.+)/) || [])[1] || "";
+        const lichTable =
+          keywordTables[1] ||
+          keywordTable.filter((r, i) => i === 0 || r.some((c) => /07|10|17|Lịch/i.test(c)));
 
         templates.push({
           id: "P2-2B",
@@ -146,7 +150,7 @@ function parseCoreTemplates(mdPath) {
           practiceMarkup: cleanText(lichEx),
           practiceTarget: stripMdBold(lichEx),
           vi: lichVi,
-          keywordTable: keywordTable.filter((r) => r.some((c) => /07|10|17|Lịch/i.test(c))),
+          keywordTable: lichTable,
           appliedSets: [7, 10, 17],
         });
       } else {
@@ -288,14 +292,15 @@ function parseCoreTemplates(mdPath) {
   return templates;
 }
 
-function extractMarkdownTable(block) {
+function extractAllMarkdownTables(block) {
   const lines = block.split("\n");
-  const rows = [];
+  const tables = [];
+  let rows = [];
   let inTable = false;
   for (const line of lines) {
     if (line.trim().startsWith("|")) {
       inTable = true;
-      if (/^\|[\s:|-]+\|$/.test(line.trim())) continue; // separator row
+      if (/^\|[\s:|-]+\|$/.test(line.trim())) continue;
       const cells = line
         .trim()
         .slice(1, -1)
@@ -303,10 +308,17 @@ function extractMarkdownTable(block) {
         .map((c) => c.replace(/`/g, "").replace(/\*\*/g, "").trim());
       rows.push(cells);
     } else if (inTable) {
-      break;
+      tables.push(rows);
+      rows = [];
+      inTable = false;
     }
   }
-  return rows;
+  if (inTable && rows.length > 0) tables.push(rows);
+  return tables;
+}
+
+function extractMarkdownTable(block) {
+  return extractAllMarkdownTables(block)[0] || [];
 }
 
 // ------------------------------------------------------------

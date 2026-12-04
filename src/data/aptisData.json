@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:53:00.127Z",
+  "generatedAt": "2026-12-04T14:02:40.220Z",
   "stats": {
     "totalTemplates": 26,
     "totalPart1Questions": 64,
@@ -633,7 +633,7 @@
       "keywordTable": [
         [
           "Đề / CLB",
-          "[tên CLB]",
+          "[mở đầu / tên CLB]",
           "[V-ing chủ đề]",
           "[V-ing hoạt động] + [chung sở thích]"
         ],
@@ -644,46 +644,52 @@
           "sharing fresh ideas + love modern spaces"
         ],
         [
-          "#03 Book Club",
+          "#03 Book",
           "Book Club",
           "reading useful books",
           "exchanging study materials + value deep knowledge"
         ],
         [
-          "#08, #44 Community",
+          "#08 Community",
           "Community Club",
           "helping local people",
           "joining group projects + care about society"
         ],
         [
-          "#16 Garden Club",
+          "#16 Garden",
           "Garden Club",
           "growing green plants",
           "learning garden tips + love fresh nature"
         ],
         [
-          "#21 Movie Club",
+          "#21 Movie",
           "Movie Club",
           "watching action films",
           "discussing great stories + enjoy modern cinema"
         ],
         [
-          "#28 Science Club",
-          "Science Club",
+          "#28 Science",
+          "love studying science",
           "learning new inventions",
           "doing fun experiments + love scientific ideas"
         ],
         [
-          "#30 Sports Club",
+          "#30 Sports",
           "Sports Club",
           "playing football",
           "working out regularly + want healthy lives"
         ],
         [
-          "#33 Travel Club",
-          "Travel Club",
+          "#33 Travel",
+          "love traveling",
           "visiting Da Lat",
           "exploring new places + love scenic trips"
+        ],
+        [
+          "#44 Community  2",
+          "Community Club",
+          "helping local people",
+          "joining group projects + care about society"
         ]
       ],
       "appliedSets": [
@@ -735,7 +741,7 @@
         ],
         [
           "#05 Car",
-          "travel by car + on long holidays",
+          "Yes, travel by car + on long holidays",
           "visiting cool cities",
           "save time & stay comfortable"
         ],
@@ -746,10 +752,16 @@
           "unwind & reduce study stress"
         ],
         [
-          "#09 Computer / #31 Laptop",
+          "#09 Computer",
           "use my laptop at home + every evening",
           "practicing coding",
           "study IT & prepare for work"
+        ],
+        [
+          "#11 Debate",
+          "talk about video games + with Nam daily",
+          "sharing fun hobbies",
+          "unwind & feel happy"
         ],
         [
           "#12 English",
@@ -764,22 +776,52 @@
           "save money & stay fit"
         ],
         [
-          "#20, #38, #39 English",
+          "#20 Language  2",
           "use English at university + every day",
           "reading IT documents",
           "study well & grow confident"
         ],
         [
-          "#40 Nature / #45 Social",
-          "play football in parks / meet Nam at cafes",
-          "working out / chatting",
+          "#23 Music",
+          "listen to drill music + every evening",
+          "training after school",
+          "unwind & feel energetic"
+        ],
+        [
+          "#31 Technology",
+          "use my laptop at home + every evening",
+          "practicing coding",
+          "study IT & prepare for work"
+        ],
+        [
+          "#32 Television",
+          "Yes, watch TV at home + every evening",
+          "watching live football",
+          "unwind & follow tech news"
+        ],
+        [
+          "#38 English  2",
+          "come into contact with English + at university",
+          "reading IT documents",
+          "study well & grow confident"
+        ],
+        [
+          "#39 English  3",
+          "use English at university + on weekdays",
+          "reading coding materials",
+          "study well & grow confident"
+        ],
+        [
+          "#40 Nature  2",
+          "play football in parks + on weekends",
+          "working out outdoors",
           "stay healthy & feel relaxed"
         ],
         [
-          "#07 / #10 / #17 *(2B-Lịch)*",
-          "English classes / Cooking Club / gym classes",
-          "improving speaking / cooking chicken",
-          "practicing with friends + feel confident"
+          "#45 Social",
+          "meet Nam at cafes + on weekends",
+          "chatting about games",
+          "unwind & feel relaxed"
         ]
       ],
       "appliedSets": [
@@ -824,10 +866,28 @@
       "vi": "Tôi có thể tham gia `[tên lớp / CLB]` vào sáng thứ Bảy vì tôi quan tâm đến `[V-ing mục tiêu]`. Ngoài ra, tôi thích `[V-ing hoạt động]` để tôi có thể `[lợi ích]`.",
       "keywordTable": [
         [
-          "#07 / #10 / #17 *(2B-Lịch)*",
-          "English classes / Cooking Club / gym classes",
-          "improving speaking / cooking chicken",
+          "Đề / CLB (2B-Lịch)",
+          "[tên lớp / CLB]",
+          "[V-ing mục tiêu]",
+          "[V-ing hoạt động] + [lợi ích]"
+        ],
+        [
+          "#07 College",
+          "English classes",
+          "improving my speaking",
           "practicing with friends + feel confident"
+        ],
+        [
+          "#10 Cooking",
+          "Cooking Club",
+          "cooking grilled chicken",
+          "making healthy meals + stay fit"
+        ],
+        [
+          "#17 Healthy",
+          "fitness classes",
+          "working out properly",
+          "learning healthy habits + stay strong"
         ]
       ],
       "appliedSets": [
@@ -908,13 +968,13 @@
           "comfortable & feel more confident"
         ],
         [
-          "#42 Fitness 2 *(HTHT→HTĐ)*",
-          "have recently started working out + with Nam",
-          "build good strength",
-          "enjoy it & helps me reduce stress"
+          "#42 Fitness  2 *(HTHT→HTĐ)*",
+          "working out with Nam + every morning",
+          "— *(hiện tại đơn)*",
+          "build good strength & reduce study stress daily"
         ],
         [
-          "#46 Nature V3",
+          "#46 Nature",
           "visited a green valley + in Da Lat",
           "enjoy cool weather",
           "peaceful & refresh my mind"
@@ -962,52 +1022,70 @@
           "[hoạt động] + [lợi ích]"
         ],
         [
-          "#01, #47 Art",
+          "#01 Art",
           "the Mona Lisa painting",
           "famous and unique",
-          "study its warm colors + relax after school"
+          "study its warm colors + relax after busy school days"
         ],
         [
           "#13 Film",
           "Titanic and action movies",
           "exciting and touching",
-          "watch films with Nam + unwind daily"
+          "watch films with Nam + unwind after busy school days"
         ],
         [
           "#18 Home Living",
-          "Hanoi (cozy house)",
+          "a cozy house in Hanoi",
           "clean and quiet",
-          "study in my room + focus well"
+          "study in my room + focus well on classes daily"
         ],
         [
-          "#19, #24 Free time",
+          "#19 Language",
           "playing video games",
           "exciting and fun",
-          "work out regularly + stay fit"
+          "work out after classes + stay fit and relaxed daily"
+        ],
+        [
+          "#24 Nature",
+          "playing video games",
+          "exciting and fun",
+          "work out after classes + stay fit and relaxed daily"
         ],
         [
           "#25 Outdoor",
           "playing football outdoors",
           "active and healthy",
-          "run with friends + build teamwork"
+          "run with my friend Nam + build strong teamwork daily"
         ],
         [
-          "#29 Social *(Nam)*",
-          "my best friend Nam",
+          "#29 Social",
+          "Nam",
           "kind and funny",
-          "play games together + feel happy"
+          "play video games together + feel happy after busy school days"
         ],
         [
-          "#34 Travel / #41 Walk",
+          "#34 Travel  2",
           "the city park in Hanoi",
           "green and peaceful",
-          "walk after classes + refresh my mind"
+          "walk there after classes + refresh my mind daily"
         ],
         [
-          "#43 Tech 2 *(laptop)*",
+          "#41 Walking  2",
+          "Hoan Kiem Lake in Hanoi",
+          "green and peaceful",
+          "walk there after classes + refresh my mind daily"
+        ],
+        [
+          "#43 Technology  2",
           "my personal laptop",
           "fast and useful",
-          "code IT projects + study faster"
+          "code IT projects + study faster and work well"
+        ],
+        [
+          "#47 Art",
+          "the Mona Lisa painting",
+          "famous and unique",
+          "study its warm colors + relax after busy school days"
         ]
       ],
       "appliedSets": [
@@ -1048,40 +1126,64 @@
       "vi": "Nếu tôi là bạn, tôi sẽ `[lời khuyên 1]` vì nó `[lý do 1]` và `[lý do 2]`. Ngoài ra, sẽ là ý hay nếu `[lời khuyên 2]` để bạn có thể `[kết quả tốt]`.",
       "keywordTable": [
         [
-          "Tình huống câu hỏi",
+          "Đề mẫu áp dụng",
           "[lời khuyên 1] + [lý do 1 & 2]",
           "[lời khuyên 2]",
           "[kết quả tốt]"
         ],
         [
-          "Học kỹ năng (vẽ, nhạc, tiếng Anh)",
-          "take a basic college course + clear and well structured",
+          "#01 Art (Q2)",
+          "take a basic college course + clear & well structured",
           "practice drawing every day",
           "improve your skills"
         ],
         [
-          "Nhớ từ mới / Nhớ sách đã đọc",
-          "take short active notes + simple and easy to review",
-          "use free flashcard apps",
-          "remember knowledge longer"
+          "#03 Book (Q2)",
+          "choose a short funny novel + light & easy to enjoy",
+          "read online reviews first",
+          "loves your thoughtful gift"
         ],
         [
-          "Gợi ý đồ ăn / Sách / Trò chơi",
-          "try Vietnamese pho / pick a short novel",
-          "eat crispy banh mi / choose funny stories",
-          "enjoy local tastes / relax well"
+          "#09 Computer (Q1)",
+          "teach her slowly + old people need clear steps & write big notes in a notebook",
+          "she can practice safely",
+          "undefined"
         ],
         [
-          "Chuẩn bị đi bộ / Leo núi / Tập gym",
-          "wear good running shoes + safe and comfortable",
-          "pack a water bottle",
-          "stay healthy outside"
+          "#15 Food (Q2)",
+          "try Vietnamese pho + warm & rich in flavor",
+          "taste crispy banh mi",
+          "enjoy authentic local meals"
         ],
         [
-          "Kết bạn mới / Sống xanh",
-          "join local clubs / use cloth bags",
-          "smile warmly / save clean water",
-          "meet nice people / protect nature"
+          "#20 Language  2 (Q2)",
+          "use a free flashcard app + fast & easy to review",
+          "write short daily sentences",
+          "remember new words longer"
+        ],
+        [
+          "#25 Outdoor (Q2)",
+          "wear hiking shoes + strong & safe on rocky trails",
+          "pack water",
+          "stay energetic outside"
+        ],
+        [
+          "#27 Reading (Q2)",
+          "highlight key ideas + simple & easy to review",
+          "write short chapter notes",
+          "remember lessons longer"
+        ],
+        [
+          "#41 Walking  2 (Q1)",
+          "wear soft running shoes + light & safe for long walks",
+          "pack water",
+          "stay refreshed"
+        ],
+        [
+          "#46 Nature (Q2)",
+          "use a cloth bag + durable & reduces plastic waste",
+          "turn off unused lights",
+          "save energy daily"
         ]
       ],
       "appliedSets": [
@@ -1131,40 +1233,64 @@
       "vi": "Tôi `[hoàn toàn đồng ý / không đồng ý]` với ý kiến này vì `[lý do 1]` và `[kết quả 1]`. Ngoài ra, `[lý do 2]` khi `[tình huống 2]`, nên tôi tin rằng `[nhận định cuối]`.",
       "keywordTable": [
         [
-          "Chủ đề tranh luận",
+          "Đề mẫu áp dụng",
           "Quan điểm",
           "[lý do 1] & [kết quả 1]",
-          "[lý do 2] + [tình huống 2]"
+          "[lý do 2] + [tình huống / nhận định]"
         ],
         [
-          "Nhà xanh / Tình nguyện / Tập thể dục",
+          "#01 Art (Q3)",
+          "do not agree",
+          "street art brightens dull walls & makes cities feel lively",
+          "young artists show fresh ideas + they paint public spaces"
+        ],
+        [
+          "#02 Beautiful Homes (Q3)",
           "totally agree",
           "green houses save electricity & protect nature",
           "families spend less on bills + homes use solar energy"
         ],
         [
-          "Hạn chế pizza / Trẻ xem TV / Nhạc to",
+          "#08 Community (Q2)",
           "totally agree",
-          "too much junk food harms health & causes tired days",
-          "people feel much better + they eat balanced meals"
+          "volunteering builds teamwork skills & supports people in need",
+          "students gain real experience + they organize local events"
         ],
         [
-          "Sách điện tử thay sách giấy / Đóng rạp phim",
-          "do not agree",
-          "paper books feel nice & protect our eyes",
-          "readers stay focused + there are no phone alerts"
-        ],
-        [
-          "Chặt cây xây siêu thị / Du lịch quá đông",
-          "do not agree",
-          "old trees give cool shade & keep air clean",
-          "cities become too hot + green parks disappear fast"
-        ],
-        [
-          "Công nghệ giúp ích / Tiếng Anh phổ biến",
+          "#14 Fitness (Q3)",
           "totally agree",
-          "it saves much time & connects people worldwide",
-          "students study faster + useful lessons are online"
+          "smart devices make people sit too long & order food instead of cooking",
+          "apps save time + stay active daily"
+        ],
+        [
+          "#15 Food (Q3)",
+          "totally agree",
+          "pizza contains heavy oil & causes fast weight gain",
+          "people eat fresh home meals instead + they feel healthier"
+        ],
+        [
+          "#23 Music (Q2)",
+          "totally agree",
+          "heavy noise disturbs tired neighbors & breaks quiet study time",
+          "use headphones in public spaces + people can live comfortably together"
+        ],
+        [
+          "#27 Reading (Q3)",
+          "totally agree",
+          "heavy gaming hurts children's eyesight & shortens focus",
+          "games are fun + reading books teaches strong language"
+        ],
+        [
+          "#31 Technology (Q3)",
+          "totally agree",
+          "smart apps save daily time & help students study faster",
+          "workers connect online across countries + work flows smoothly"
+        ],
+        [
+          "#47 Art (Q1)",
+          "do not agree",
+          "street art brightens dull city walls & shows strong creativity",
+          "talented young artists paint public spaces + everyone enjoys free beauty"
         ]
       ],
       "appliedSets": [
@@ -1232,52 +1358,64 @@
           "[lợi ích thêm của A]"
         ],
         [
-          "#02 Nhà hiện đại hay nhà cũ",
+          "#02 Beautiful Homes (Q2)",
           "modern homes vs old buildings",
           "bright and very safe",
-          "they offer clean spaces and modern rooms for study"
+          "they offer clean spaces for daily study"
         ],
         [
-          "#05 Xe buýt hay mua ô tô",
+          "#05 Car (Q3)",
           "public buses vs private cars",
           "cheap and eco-friendly",
           "they help students save money and reduce traffic jams"
         ],
         [
-          "#06 Phim hiện đại hay phim cũ",
+          "#06 Cinema (Q2)",
           "modern films vs old films",
-          "colorful and exciting",
-          "they have clear sound and amazing action scenes"
+          "colorful and very exciting",
+          "they have clear sound and great action scenes"
         ],
         [
-          "#20, #47 Học lớp hay tự học",
+          "#20 Language  2 (Q3)",
           "taking a class vs studying alone",
-          "clear and very helpful",
-          "teachers explain hard parts and fix mistakes quickly"
+          "clear and helpful",
+          "teachers explain hard lessons and fix mistakes"
         ],
         [
-          "#30, #32 Cùng bạn hay một mình",
-          "doing it with friends vs doing it alone",
-          "warm and really fun",
-          "we can chat together and share happy moments"
+          "#30 Sports (Q3)",
+          "team sports vs exercising alone",
+          "lively and really motivating",
+          "players cheer together and build strong teamwork"
         ],
         [
-          "#31 Ra rạp hay xem laptop",
+          "#31 Technology (Q1)",
           "going to cinemas vs using laptops",
-          "lively and exciting",
-          "the huge screen makes every movie feel special"
+          "lively and really exciting",
+          "huge screens make films amazing"
         ],
         [
-          "#36 Gõ máy hay viết tay",
+          "#32 Television (Q2)",
+          "watching with family vs watching alone",
+          "warm and fun",
+          "we chat together"
+        ],
+        [
+          "#36 Writing (Q2)",
           "typing vs handwriting",
           "fast and very neat",
           "it helps me edit notes and fix spelling mistakes quickly"
         ],
         [
-          "#37 Mua ở shop hay online",
-          "buying in stores vs shopping online",
-          "safe and easy",
-          "I can check cloth quality and try sizes directly"
+          "#37 Fashion (Q1)",
+          "in-store shopping vs online shopping",
+          "safe and accurate",
+          "I check quality and try sizes"
+        ],
+        [
+          "#47 Art (Q3)",
+          "college classes vs reading alone",
+          "clear and practical",
+          "teachers explain steps and fix mistakes"
         ]
       ],
       "appliedSets": [
@@ -1317,40 +1455,70 @@
       "vi": "Tôi vẫn nhớ lúc `[sự việc quá khứ]` `[thời gian]` khi tôi đang `[ở đâu / với ai]`. `[Chi tiết quá khứ]`, nên tôi cảm thấy `[cảm xúc quá khứ]` và `[kết quả / kỷ niệm quá khứ]`.",
       "keywordTable": [
         [
-          "Kiểu kỷ niệm",
+          "Đề mẫu áp dụng",
           "[sự việc quá khứ] + [thời gian]",
           "[ở đâu / với ai]",
-          "[chi tiết quá khứ] + [cảm xúc & kết quả]"
+          "[chi tiết] + [cảm xúc & kết quả]"
         ],
         [
-          "Kỷ niệm vui (phim, ăn ngon, đi Đà Lạt)",
+          "#05 Car (Q1)",
+          "my family drove to Da Lat + last summer",
+          "enjoying a school break",
+          "The cool pine views were wonderful + truly happy & relaxed all day"
+        ],
+        [
+          "#09 Computer (Q2)",
+          "I coded a math project + last night",
+          "at home in Hanoi",
+          "The program ran cleanly right away + truly proud & gained coding confidence"
+        ],
+        [
+          "#13 Film (Q2)",
           "I watched Titanic + many years ago",
           "at home with Nam",
-          "The story was very touching + truly amazed & wonderful memories"
+          "The story was very touching + truly amazed & the film gave me wonderful childhood memories"
         ],
         [
-          "Lần đi bảo tàng / chơi thể thao",
-          "I visited a history museum + last year",
-          "with my classmates",
-          "We saw old objects + very excited & learned many new facts"
+          "#15 Food (Q1)",
+          "we had roasted chicken + last Sunday",
+          "at home with my whole family",
+          "All six of us laughed happily + truly warm & very relaxed"
         ],
         [
-          "Sự cố xấu (máy tính hỏng, mưa, lạc)",
-          "my laptop crashed + last month",
-          "studying at home",
-          "I lost my class notes + quite worried & saved files online"
+          "#22 Museum (Q1)",
+          "I visited a history museum + in primary school",
+          "on a trip with my class",
+          "We saw huge ancient models + truly amazed & enjoyed learning about history"
         ],
         [
-          "Sự cố đi bộ / chóng mặt khi tập",
-          "I got lost on a walk + last year",
-          "visiting a forest",
-          "A local villager helped me + a bit scared & checked maps first"
+          "#28 Science (Q2)",
+          "I did a physics experiment + in high school",
+          "in our school lab",
+          "Our small circuit lit up brightly + truly proud & excited about engineering"
         ],
         [
-          "Giúp ông bà dùng công nghệ (#43)",
-          "I helped my grandpa + last weekend",
-          "at his cozy house",
-          "I taught him video calls + really proud & he smiled happily"
+          "#31 Technology (Q2)",
+          "my laptop suddenly crashed + last month",
+          "finishing homework at home",
+          "I lost all my math files + quite worried & learned to back up daily"
+        ],
+        [
+          "#33 Travel (Q1)",
+          "I visited Da Lat in heavy rain + last summer",
+          "with my friend Nam",
+          "We stayed inside a warm cafe + relaxed & still enjoyed hot tea"
+        ],
+        [
+          "#41 Walking  2 (Q2)",
+          "heavy rain suddenly started + last month",
+          "walking around a Hanoi park",
+          "My shoes got completely wet + quite uncomfortable & always check weather forecasts now"
+        ],
+        [
+          "#43 Technology  2 (Q1)",
+          "I taught my grandpa video calls + last month",
+          "at home with family",
+          "I wrote simple large-font steps + proud & my grandpa smiled happily"
         ]
       ],
       "appliedSets": [
@@ -1401,34 +1569,64 @@
       "vi": "Tôi `[trả lời thẳng]` vì `[lý do 1]` và `[lý do 2]`. Ngoài ra, tôi thích `[V-ing / chi tiết liên quan]`, điều này giúp tôi `[lợi ích]`.",
       "keywordTable": [
         [
-          "Chủ đề câu hỏi",
-          "[trả lời thẳng] + [lý do 1 & 2]",
-          "[V-ing / chi tiết] + [lợi ích]"
+          "Đề mẫu áp dụng",
+          "[mở câu trực tiếp]",
+          "[lý do 1 & 2]",
+          "[chi tiết / lợi ích]"
         ],
         [
-          "Mối quan hệ hàng xóm (#02)",
-          "have a good relationship with my neighbors + friendly and helpful",
-          "chatting with them + keep my street peaceful"
+          "#02 Beautiful Homes (Q1)",
+          "have a good relationship with my neighbors",
+          "everyone here is friendly + helpful",
+          "chatting with them after school + a warm and peaceful place to live"
         ],
         [
-          "Chỗ ngồi rạp phim (#06)",
-          "usually sit in the middle row + clear and comfortable",
-          "watching films with Nam + enjoy every scene"
+          "#06 Cinema (Q1)",
+          "sit in the middle row",
+          "the screen view is clear + comfortable",
+          "eating warm popcorn + I watch exciting movies with Nam"
         ],
         [
-          "Phí CLB (#10)",
-          "think the club fee is fair + cheap and worth it",
-          "joining weekly classes + cook healthy dishes"
+          "#10 Cooking (Q2)",
+          "think the club fee is very fair",
+          "students can pay it easily + use clean kitchen tools",
+          "taste fresh dishes together + gives members great value"
         ],
         [
-          "Thói quen đọc / tập / đi Đà Lạt",
-          "love visiting Da Lat + cool and peaceful",
-          "taking pine photos + escape busy noise"
+          "#12 English (Q1)",
+          "study English for an hour every day",
+          "I want to work as a Data Engineer + watching YouTube lessons",
+          "practicing speaking with Nam + improve steadily every week"
         ],
         [
-          "Kỹ năng kinh doanh / chụp ảnh / viết",
-          "think success needs good planning + smart and patient",
-          "learning daily skills + avoid silly errors"
+          "#13 Film (Q1)",
+          "watch films twice a week",
+          "weekends give me free time + watching action movies with Nam",
+          "discussing good stories + relax completely"
+        ],
+        [
+          "#16 Garden (Q1)",
+          "family has a small green garden",
+          "we love fresh plants + red flowers",
+          "water the plants after school + our quiet corner look bright"
+        ],
+        [
+          "#24 Nature (Q1)",
+          "love visiting Da Lat",
+          "the mountain weather is cool and fresh + walking under tall pine trees",
+          "taking scenic photos with Nam + taking scenic photos with Nam"
+        ],
+        [
+          "#29 Social (Q1)",
+          "I go out with Nam",
+          "drink coffee at a quiet cafe + we enjoy talking about university life",
+          "play football together + happy and active"
+        ],
+        [
+          "#40 Nature  2 (Q2)",
+          "love visiting cool mountain cities like Da Lat",
+          "fresh air relaxes my mind + busy school weeks",
+          "walking under green pine trees + taking scenic photos"
         ]
       ],
       "appliedSets": [
@@ -1490,46 +1688,94 @@
       "vi": "Chào Nam, cậu khỏe không? Mình mong cậu ổn. Cậu đã đọc email từ [tên CLB] về [sự kiện] chưa? Mình vui trên mây vì [lý do ngắn]. Mình nghĩ CLB nên [ý tưởng ngắn]. Còn cậu thì sao? Nhắn lại cho mình nhé. Yêu thương, Phat.",
       "keywordTable": [
         [
-          "Nhóm đề",
-          "[sự kiện / kế hoạch]",
-          "[đề xuất 1] + [giải thích 1]",
-          "[đề xuất 2] + [bổ sung 2]"
+          "Đề / CLB",
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
-          "#01, #47 Art / #37 Fashion",
-          "the public art talk / fashion event",
-          "invite a local painter + everyone enjoys simple styles",
-          "choose daily art + add a short question time"
+          "#01 Art",
+          "the public art talk *(Bạn: inviting an artist)*",
+          "invite a famous local painter + many people enjoy simple styles",
+          "choose daily art as the topic + add a short question time at the end · *(Bạn: invite a local painter)*"
         ],
         [
-          "#20, #38 Language / English",
-          "the language lecture / English talk",
-          "invite an experienced teacher + she speaks clearly",
-          "pick speaking confidence + include group games"
+          "#20 Language  2",
+          "our upcoming language lecture *(Bạn: our upcoming lecture)*",
+          "invite an experienced English teacher + students trust clear practical advice",
+          "choose speaking confidence as our theme + add fun speaking games · *(Bạn: invite an experienced English teacher)*"
         ],
         [
-          "#24, #40 Nature (trẻ em)",
-          "the youth nature campaign",
-          "hold outdoor weekend games + kids enjoy fun trips",
-          "post short videos online + invite parents too"
+          "#24 Nature",
+          "our youth outdoor plan *(Bạn: our youth outdoor plans)*",
+          "organize weekend park team games + young people enjoy friendly challenges",
+          "hold short trips to green parks + post fun videos on social media · *(Bạn: organize weekend park games)*"
         ],
         [
-          "#26 Photo / #28 Science",
-          "the photo exhibition / science show",
-          "offer free entry tickets + families can join easily",
-          "add fun corners for all ages + give simple guides"
+          "#26 Photography",
+          "our upcoming photo exhibition *(Bạn: our photo exhibition)*",
+          "offer free weekend entry + more families can visit together",
+          "show both classic and modern photos + add cozy seating areas · *(Bạn: offer free entry tickets)*"
         ],
         [
-          "#27 Library / #29 Social",
-          "the new library design / monthly meetings",
-          "meet on Sunday mornings + everyone has free time",
-          "add a cozy coffee zone + host friendly games"
+          "#27 Reading",
+          "designing the national library *(Bạn: redesigning the national library)*",
+          "add bright study desks with fast Wi-Fi + young students need modern workspaces",
+          "create a quiet coffee corner + host weekend book talks · *(Bạn: add a cozy coffee zone)*"
         ],
         [
-          "#30 Sports / #32 TV / #43 Tech",
-          "the youth contest / tech workshop",
-          "keep activities beginner friendly + newcomers feel welcome",
-          "use clear English guides + give small prizes"
+          "#28 Science",
+          "next month's science exhibition *(Bạn: next month's science exhibition)*",
+          "issue free online tickets + more families can visit without cost worries",
+          "prepare simple live experiments + add clear tour guides · *(Bạn: issue free entry tickets)*"
+        ],
+        [
+          "#29 Social",
+          "our monthly face-to-face meetings *(Bạn: our monthly face-to-face meetings)*",
+          "meet on Sunday mornings + students and older members are free then",
+          "choose a quiet city park cafe + prepare light group games · *(Bạn: meet on Sunday mornings)*"
+        ],
+        [
+          "#30 Sports",
+          "our youth sports competition *(Bạn: our youth sports competition)*",
+          "include five-a-side football and running + many students enjoy these sports",
+          "divide teams fairly by skill + offer small winner medals · *(Bạn: organize five-a-side football matches)*"
+        ],
+        [
+          "#32 Television",
+          "our event for foreign guests *(Bạn: our event for foreigners)*",
+          "pick a central hotel hall in Hanoi + foreign visitors find it very easily",
+          "show Vietnamese shows with English subtitles + add English signs · *(Bạn: choose a central Hanoi hall)*"
+        ],
+        [
+          "#37 Fashion",
+          "our upcoming designer event *(Bạn: our famous designer event)*",
+          "show simple everyday outfits + both students and elders can wear them",
+          "include an open styling talk + add a photo booth · *(Bạn: showcase everyday comfortable styles)*"
+        ],
+        [
+          "#38 English  2",
+          "our upcoming English talk *(Bạn: our upcoming English talk)*",
+          "choose everyday travel topics + both students and elders find them useful",
+          "add simple group speaking games + offer tea breaks · *(Bạn: invite a friendly teacher)*"
+        ],
+        [
+          "#40 Nature  2",
+          "our youth nature campaign *(Bạn: our youth nature campaign)*",
+          "organize weekend park treasure hunts + kids love fun group games",
+          "reach families through short YouTube videos + partner with local schools · *(Bạn: share fun videos on YouTube)*"
+        ],
+        [
+          "#43 Technology  2",
+          "our upcoming tech workshop *(Bạn: our upcoming tech workshop)*",
+          "teach safe phone calls and scam safety + beginners need clear daily skills",
+          "pair each senior with a student + print big-font guides · *(Bạn: teach safe smartphone basics)*"
+        ],
+        [
+          "#47 Art",
+          "our public art talk *(Bạn: our public art talk)*",
+          "invite a respected local painter + everyone admires his clear style",
+          "pick daily street art as the topic + add a quick drawing corner · *(Bạn: invite a famous local painter)*"
         ]
       ],
       "appliedSets": [
@@ -1575,46 +1821,94 @@
       "vi": "Kính gửi Quý Ông/Bà, tôi hy vọng email này đến khi ngài thật khỏe mạnh. Tôi tên là Nguyen The Phat, đã là thành viên [tên CLB] được 6 tháng. Tôi viết thư này để bày tỏ cảm xúc và đề xuất về [sự kiện]. Theo email gần nhất, [tóm tắt]. Tôi cảm thấy vô cùng vui mừng vì [lý do]. Trước tiên, sẽ tốt hơn nếu CLB có thể [đề xuất 1] vì [giải thích 1]. Thứ hai, tôi tin chắc rằng chúng ta nên [đề xuất 2], và sẽ thật tuyệt nếu ngài có thể [bổ sung 2]. Tôi mong nhận được phản hồi nếu đề xuất được chấp nhận. Trân trọng, Nguyen The Phat.",
       "keywordTable": [
         [
-          "Nhóm đề",
-          "[sự kiện / kế hoạch]",
-          "[đề xuất 1] + [giải thích 1]",
-          "[đề xuất 2] + [bổ sung 2]"
+          "Đề / CLB",
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
-          "#01, #47 Art / #37 Fashion",
-          "the public art talk / fashion event",
-          "invite a local painter + everyone enjoys simple styles",
-          "choose daily art + add a short question time"
+          "#01 Art",
+          "the public art talk *(Bạn: inviting an artist)*",
+          "invite a famous local painter + many people enjoy simple styles",
+          "choose daily art as the topic + add a short question time at the end · *(Bạn: invite a local painter)*"
         ],
         [
-          "#20, #38 Language / English",
-          "the language lecture / English talk",
-          "invite an experienced teacher + she speaks clearly",
-          "pick speaking confidence + include group games"
+          "#20 Language  2",
+          "our upcoming language lecture *(Bạn: our upcoming lecture)*",
+          "invite an experienced English teacher + students trust clear practical advice",
+          "choose speaking confidence as our theme + add fun speaking games · *(Bạn: invite an experienced English teacher)*"
         ],
         [
-          "#24, #40 Nature (trẻ em)",
-          "the youth nature campaign",
-          "hold outdoor weekend games + kids enjoy fun trips",
-          "post short videos online + invite parents too"
+          "#24 Nature",
+          "our youth outdoor plan *(Bạn: our youth outdoor plans)*",
+          "organize weekend park team games + young people enjoy friendly challenges",
+          "hold short trips to green parks + post fun videos on social media · *(Bạn: organize weekend park games)*"
         ],
         [
-          "#26 Photo / #28 Science",
-          "the photo exhibition / science show",
-          "offer free entry tickets + families can join easily",
-          "add fun corners for all ages + give simple guides"
+          "#26 Photography",
+          "our upcoming photo exhibition *(Bạn: our photo exhibition)*",
+          "offer free weekend entry + more families can visit together",
+          "show both classic and modern photos + add cozy seating areas · *(Bạn: offer free entry tickets)*"
         ],
         [
-          "#27 Library / #29 Social",
-          "the new library design / monthly meetings",
-          "meet on Sunday mornings + everyone has free time",
-          "add a cozy coffee zone + host friendly games"
+          "#27 Reading",
+          "designing the national library *(Bạn: redesigning the national library)*",
+          "add bright study desks with fast Wi-Fi + young students need modern workspaces",
+          "create a quiet coffee corner + host weekend book talks · *(Bạn: add a cozy coffee zone)*"
         ],
         [
-          "#30 Sports / #32 TV / #43 Tech",
-          "the youth contest / tech workshop",
-          "keep activities beginner friendly + newcomers feel welcome",
-          "use clear English guides + give small prizes"
+          "#28 Science",
+          "next month's science exhibition *(Bạn: next month's science exhibition)*",
+          "issue free online tickets + more families can visit without cost worries",
+          "prepare simple live experiments + add clear tour guides · *(Bạn: issue free entry tickets)*"
+        ],
+        [
+          "#29 Social",
+          "our monthly face-to-face meetings *(Bạn: our monthly face-to-face meetings)*",
+          "meet on Sunday mornings + students and older members are free then",
+          "choose a quiet city park cafe + prepare light group games · *(Bạn: meet on Sunday mornings)*"
+        ],
+        [
+          "#30 Sports",
+          "our youth sports competition *(Bạn: our youth sports competition)*",
+          "include five-a-side football and running + many students enjoy these sports",
+          "divide teams fairly by skill + offer small winner medals · *(Bạn: organize five-a-side football matches)*"
+        ],
+        [
+          "#32 Television",
+          "our event for foreign guests *(Bạn: our event for foreigners)*",
+          "pick a central hotel hall in Hanoi + foreign visitors find it very easily",
+          "show Vietnamese shows with English subtitles + add English signs · *(Bạn: choose a central Hanoi hall)*"
+        ],
+        [
+          "#37 Fashion",
+          "our upcoming designer event *(Bạn: our famous designer event)*",
+          "show simple everyday outfits + both students and elders can wear them",
+          "include an open styling talk + add a photo booth · *(Bạn: showcase everyday comfortable styles)*"
+        ],
+        [
+          "#38 English  2",
+          "our upcoming English talk *(Bạn: our upcoming English talk)*",
+          "choose everyday travel topics + both students and elders find them useful",
+          "add simple group speaking games + offer tea breaks · *(Bạn: invite a friendly teacher)*"
+        ],
+        [
+          "#40 Nature  2",
+          "our youth nature campaign *(Bạn: our youth nature campaign)*",
+          "organize weekend park treasure hunts + kids love fun group games",
+          "reach families through short YouTube videos + partner with local schools · *(Bạn: share fun videos on YouTube)*"
+        ],
+        [
+          "#43 Technology  2",
+          "our upcoming tech workshop *(Bạn: our upcoming tech workshop)*",
+          "teach safe phone calls and scam safety + beginners need clear daily skills",
+          "pair each senior with a student + print big-font guides · *(Bạn: teach safe smartphone basics)*"
+        ],
+        [
+          "#47 Art",
+          "our public art talk *(Bạn: our public art talk)*",
+          "invite a respected local painter + everyone admires his clear style",
+          "pick daily street art as the topic + add a quick drawing corner · *(Bạn: invite a famous local painter)*"
         ]
       ],
       "appliedSets": [
@@ -1660,46 +1954,106 @@
       "vi": "Chào Nam, cậu khỏe không? Mình mong cậu ổn. Cậu đã đọc email từ [tên CLB] về [vấn đề] chưa? Mình thấy buồn vì [lý do]. Mình nghĩ CLB nên [giải pháp ngắn]. Còn cậu thì sao? Nhắn lại cho mình nhé. Yêu thương, Phat.",
       "keywordTable": [
         [
-          "Nhóm đề",
-          "[vấn đề / sự thay đổi]",
-          "[giải pháp 1] + [lý do 1]",
-          "[giải pháp 2] + [bổ sung]"
+          "Đề / CLB",
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
-          "#10 Cooking / #17 Healthy / #39 Eng 3",
-          "canceling next week classes",
-          "give makeup classes later + members already paid fees",
-          "invite a substitute teacher + inform us earlier"
+          "#02 Beautiful Homes",
+          "destroying old buildings *(Bạn: destroying old buildings)*",
+          "suggest repairing historic buildings + restored homes remain safe and charming",
+          "build modern blocks outside the center + collect member opinions first · *(Bạn: repair old houses safely instead)*"
         ],
         [
-          "#07 College (thi sớm)",
-          "moving our exam earlier",
-          "keep the original date + students need review time",
-          "share clear study guides + ask student views"
+          "#03 Book",
+          "stopping free books and slow delivery *(Bạn: stopping free monthly books)*",
+          "give a small book discount + many members are university students",
+          "use a faster delivery company + inform us earlier next time · *(Bạn: offer a discount and faster shipping)*"
         ],
         [
-          "#03 Book / #22 Museum / #42 Fitness 2",
-          "stopping free books / new fee / cutting services",
-          "keep a low student fee + many members are students",
-          "seek local sponsors + improve service speed"
+          "#06 Cinema",
+          "using phones during films *(Bạn: phone noise during films)*",
+          "keep a strict silent rule + some people need phones for emergencies",
+          "show polite reminder videos before movies + warn noisy guests kindly · *(Bạn: set a silent phone rule)*"
         ],
         [
-          "#06 Cinema / #41 Walk 2 (điện thoại)",
-          "using phones during activities",
-          "set a silent phone rule + everyone stays safe",
-          "remind members politely + add fun group talks"
+          "#07 College",
+          "moving our exam earlier *(Bạn: moving our exam earlier)*",
+          "keep the original exam date + many students have heavy schedules",
+          "receive extra online review notes + inform students earlier next time · *(Bạn: keep the original exam date)*"
         ],
         [
-          "#31 Tech / #36 Writing (lỗi web)",
-          "the website issues",
-          "check posts before publishing + it stops rude comments",
-          "redesign a simple menu + add a help guide"
+          "#10 Cooking",
+          "canceling next week classes *(Bạn: canceling next week's classes)*",
+          "keep our fees for makeup classes + members will not lose money",
+          "invite another chef to teach + inform us earlier next time · *(Bạn: give us makeup classes later)*"
         ],
         [
-          "#02 Homes / #16 Garden / #21 Movie / #35 Walk",
-          "destroying old houses / club repair / Europe walk",
-          "repair old homes safely / meet at a cafe / pick a closer route",
-          "collect member ideas + plan safely"
+          "#16 Garden",
+          "canceling Mr. Seiko's talk *(Bạn: canceling Mr. Seiko's talk)*",
+          "ask Mr. Jones for new garden tips + members want fresh ideas",
+          "add an open question session + reschedule Mr. Seiko later · *(Bạn: add new gardening topics)*"
+        ],
+        [
+          "#17 Healthy",
+          "our instructor's two-week absence *(Bạn: our trainer leaving two weeks)*",
+          "send workout videos to members + everyone can follow safe moves",
+          "ask experienced members to assist beginners + invite a temporary trainer · *(Bạn: send safe workout videos)*"
+        ],
+        [
+          "#19 Language",
+          "my registered English course *(Bạn: the lessons are super fun and helpful)*",
+          "move me to an evening class + I am free after university",
+          "keeping my fee for the next course is fair + confirm my options soon · *(Bạn: undefined)*"
+        ],
+        [
+          "#21 Movie",
+          "our club room repairs *(Bạn: repairing our club room)*",
+          "host online watch parties + everyone can join easily from home",
+          "meet at a local cafe weekly + share clear repair updates · *(Bạn: host online movie nights instead)*"
+        ],
+        [
+          "#22 Museum",
+          "charging a visit fee *(Bạn: charging a visit fee)*",
+          "offer free or low student tickets + young people need affordable cultural learning",
+          "seek local business sponsors + keep one free day monthly · *(Bạn: keep free entry for students)*"
+        ],
+        [
+          "#31 Technology",
+          "negative website comments *(Bạn: rude website comments)*",
+          "verify member accounts before posting + real names stop rude behavior quickly",
+          "set clear polite rules + remove harmful comments early · *(Bạn: check all comments before publishing)*"
+        ],
+        [
+          "#35 Walking",
+          "our planned Europe walk *(Bạn: walking across Europe)*",
+          "choose a shorter scenic route in Vietnam + more members can safely join",
+          "organize a weekend walk in Da Lat + vote with all members · *(Bạn: pick a shorter local trail)*"
+        ],
+        [
+          "#36 Writing",
+          "our club website problems *(Bạn: our confusing website)*",
+          "design a simple clear menu + visitors can find stories quickly",
+          "add a fast search bar + let IT students help test it · *(Bạn: build a cleaner simple menu)*"
+        ],
+        [
+          "#39 English  3",
+          "canceling this week's talk show *(Bạn: canceling this week's talk show)*",
+          "host a casual English game night + members can still practice speaking together",
+          "prepare backup local speakers + confirm the new date soon · *(Bạn: host a speaking game night)*"
+        ],
+        [
+          "#41 Walking  2",
+          "using phones during walks *(Bạn: using phones while walking)*",
+          "set a clear phone-free rule + members must watch busy roads carefully",
+          "add short photo stops + start friendly group chat games · *(Bạn: set a phone-free walk rule)*"
+        ],
+        [
+          "#42 Fitness  2",
+          "cutting club costs *(Bạn: cutting gym equipment and services)*",
+          "keep all popular workout machines + training quality keeps loyal members",
+          "save electricity during quiet hours + offer group student passes · *(Bạn: save power instead)*"
         ]
       ],
       "appliedSets": [
@@ -1747,46 +2101,106 @@
       "vi": "Kính gửi Quý Ông/Bà, tôi hy vọng email này đến khi ngài thật khỏe mạnh. Tôi tên là Nguyen The Phat, đã là thành viên [tên CLB] được 6 tháng. Tôi viết thư này để bày tỏ cảm xúc và đề xuất về [vấn đề]. Theo email gần nhất, [tóm tắt]. Tôi cảm thấy rất buồn và chán nản vì [ảnh hưởng]. Trước tiên, sẽ tốt hơn nếu CLB có thể [giải pháp 1] vì [lý do 1]. Thứ hai, tôi tin chắc rằng chúng ta nên [giải pháp 2], và sẽ thật tuyệt nếu ngài có thể [bổ sung]. Tôi mong nhận được phản hồi nếu đề xuất được chấp nhận. Trân trọng, Nguyen The Phat.",
       "keywordTable": [
         [
-          "Nhóm đề",
-          "[vấn đề / sự thay đổi]",
-          "[giải pháp 1] + [lý do 1]",
-          "[giải pháp 2] + [bổ sung]"
+          "Đề / CLB",
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
-          "#10 Cooking / #17 Healthy / #39 Eng 3",
-          "canceling next week classes",
-          "give makeup classes later + members already paid fees",
-          "invite a substitute teacher + inform us earlier"
+          "#02 Beautiful Homes",
+          "destroying old buildings *(Bạn: destroying old buildings)*",
+          "suggest repairing historic buildings + restored homes remain safe and charming",
+          "build modern blocks outside the center + collect member opinions first · *(Bạn: repair old houses safely instead)*"
         ],
         [
-          "#07 College (thi sớm)",
-          "moving our exam earlier",
-          "keep the original date + students need review time",
-          "share clear study guides + ask student views"
+          "#03 Book",
+          "stopping free books and slow delivery *(Bạn: stopping free monthly books)*",
+          "give a small book discount + many members are university students",
+          "use a faster delivery company + inform us earlier next time · *(Bạn: offer a discount and faster shipping)*"
         ],
         [
-          "#03 Book / #22 Museum / #42 Fitness 2",
-          "stopping free books / new fee / cutting services",
-          "keep a low student fee + many members are students",
-          "seek local sponsors + improve service speed"
+          "#06 Cinema",
+          "using phones during films *(Bạn: phone noise during films)*",
+          "keep a strict silent rule + some people need phones for emergencies",
+          "show polite reminder videos before movies + warn noisy guests kindly · *(Bạn: set a silent phone rule)*"
         ],
         [
-          "#06 Cinema / #41 Walk 2 (điện thoại)",
-          "using phones during activities",
-          "set a silent phone rule + everyone stays safe",
-          "remind members politely + add fun group talks"
+          "#07 College",
+          "moving our exam earlier *(Bạn: moving our exam earlier)*",
+          "keep the original exam date + many students have heavy schedules",
+          "receive extra online review notes + inform students earlier next time · *(Bạn: keep the original exam date)*"
         ],
         [
-          "#31 Tech / #36 Writing (lỗi web)",
-          "the website issues",
-          "check posts before publishing + it stops rude comments",
-          "redesign a simple menu + add a help guide"
+          "#10 Cooking",
+          "canceling next week classes *(Bạn: canceling next week's classes)*",
+          "keep our fees for makeup classes + members will not lose money",
+          "invite another chef to teach + inform us earlier next time · *(Bạn: give us makeup classes later)*"
         ],
         [
-          "#02 Homes / #16 Garden / #21 Movie / #35 Walk",
-          "destroying old houses / club repair / Europe walk",
-          "repair old homes safely / meet at a cafe / pick a closer route",
-          "collect member ideas + plan safely"
+          "#16 Garden",
+          "canceling Mr. Seiko's talk *(Bạn: canceling Mr. Seiko's talk)*",
+          "ask Mr. Jones for new garden tips + members want fresh ideas",
+          "add an open question session + reschedule Mr. Seiko later · *(Bạn: add new gardening topics)*"
+        ],
+        [
+          "#17 Healthy",
+          "our instructor's two-week absence *(Bạn: our trainer leaving two weeks)*",
+          "send workout videos to members + everyone can follow safe moves",
+          "ask experienced members to assist beginners + invite a temporary trainer · *(Bạn: send safe workout videos)*"
+        ],
+        [
+          "#19 Language",
+          "my registered English course *(Bạn: the lessons are super fun and helpful)*",
+          "move me to an evening class + I am free after university",
+          "keeping my fee for the next course is fair + confirm my options soon · *(Bạn: undefined)*"
+        ],
+        [
+          "#21 Movie",
+          "our club room repairs *(Bạn: repairing our club room)*",
+          "host online watch parties + everyone can join easily from home",
+          "meet at a local cafe weekly + share clear repair updates · *(Bạn: host online movie nights instead)*"
+        ],
+        [
+          "#22 Museum",
+          "charging a visit fee *(Bạn: charging a visit fee)*",
+          "offer free or low student tickets + young people need affordable cultural learning",
+          "seek local business sponsors + keep one free day monthly · *(Bạn: keep free entry for students)*"
+        ],
+        [
+          "#31 Technology",
+          "negative website comments *(Bạn: rude website comments)*",
+          "verify member accounts before posting + real names stop rude behavior quickly",
+          "set clear polite rules + remove harmful comments early · *(Bạn: check all comments before publishing)*"
+        ],
+        [
+          "#35 Walking",
+          "our planned Europe walk *(Bạn: walking across Europe)*",
+          "choose a shorter scenic route in Vietnam + more members can safely join",
+          "organize a weekend walk in Da Lat + vote with all members · *(Bạn: pick a shorter local trail)*"
+        ],
+        [
+          "#36 Writing",
+          "our club website problems *(Bạn: our confusing website)*",
+          "design a simple clear menu + visitors can find stories quickly",
+          "add a fast search bar + let IT students help test it · *(Bạn: build a cleaner simple menu)*"
+        ],
+        [
+          "#39 English  3",
+          "canceling this week's talk show *(Bạn: canceling this week's talk show)*",
+          "host a casual English game night + members can still practice speaking together",
+          "prepare backup local speakers + confirm the new date soon · *(Bạn: host a speaking game night)*"
+        ],
+        [
+          "#41 Walking  2",
+          "using phones during walks *(Bạn: using phones while walking)*",
+          "set a clear phone-free rule + members must watch busy roads carefully",
+          "add short photo stops + start friendly group chat games · *(Bạn: set a phone-free walk rule)*"
+        ],
+        [
+          "#42 Fitness  2",
+          "cutting club costs *(Bạn: cutting gym equipment and services)*",
+          "keep all popular workout machines + training quality keeps loyal members",
+          "save electricity during quiet hours + offer group student passes · *(Bạn: save power instead)*"
         ]
       ],
       "appliedSets": [
@@ -1835,51 +2249,51 @@
       "keywordTable": [
         [
           "Đề / CLB",
-          "[phương án chọn] vs [phương án kia]",
-          "[lý do 1]",
-          "[lợi ích 2] + [đề xuất bổ sung]"
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
           "#04 Business",
-          "free university courses vs a call center",
-          "students learn real startup skills",
-          "builds strong local networks + invite real founders"
+          "supporting local startups",
+          "free university courses vs a call center + students learn real startup skills",
+          "builds strong local networks + invite real founders to teach · *(Bạn: free university courses)*"
         ],
         [
           "#12 English",
-          "accepting new words vs strict rules",
-          "language grows with modern life",
-          "helps clear communication + teach polite usage"
+          "new words in English",
+          "accepting new words vs strict rules + language always grows with modern technology",
+          "helps people communicate easily + teach polite usage clearly · *(Bạn: accepting new words)*"
         ],
         [
           "#13 Film",
-          "holding the talk in March vs January",
-          "March has pleasant weather",
-          "gives everyone extra time + show a short film"
+          "rescheduling the actor's talk",
+          "March vs January + the spring weather is warm and pleasant",
+          "gives students extra preparation time + show his short film first · *(Bạn: March)*"
         ],
         [
           "#14 Fitness",
-          "a sponsorship event vs raising fees",
-          "higher fees burden students",
-          "brings fun and new members + promote it online"
+          "upgrading our gym equipment",
+          "a sponsorship event vs higher fees + many members are students on tight budgets",
+          "attracts new members + promote it online · *(Bạn: a sponsorship event)*"
         ],
         [
           "#25 Outdoor",
-          "the coast vs the mountains",
-          "beaches are safe for all ages",
-          "offers relaxing sea views + plan easy games"
+          "our summer club trip",
+          "the coast vs the mountains + flat beaches are safe for older members",
+          "young members can play beach football + add relaxing picnic spots · *(Bạn: the coast)*"
         ],
         [
-          "#45 Social V2",
-          "the live event vs the online meeting",
-          "members bond face to face",
-          "creates warm friendly energy + prepare fun quizzes"
+          "#45 Social",
+          "our evening club event",
+          "the live event vs the online meeting + members bond warmly face to face",
+          "team quizzes create lively energy + prepare light snacks · *(Bạn: the live event)*"
         ],
         [
-          "#46 Nature V3",
-          "planting city trees vs a wildlife park",
-          "trees give shade and fresh air",
-          "cools our city every day + invite students to plant"
+          "#46 Nature",
+          "our urban green project",
+          "planting city trees vs a wildlife park + trees give daily shade and clean air",
+          "green streets cool hot summers + invite students to plant · *(Bạn: planting city trees)*"
         ]
       ],
       "appliedSets": [
@@ -1919,51 +2333,51 @@
       "keywordTable": [
         [
           "Đề / CLB",
-          "[phương án chọn] vs [phương án kia]",
-          "[lý do 1]",
-          "[lợi ích 2] + [đề xuất bổ sung]"
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
           "#04 Business",
-          "free university courses vs a call center",
-          "students learn real startup skills",
-          "builds strong local networks + invite real founders"
+          "supporting local startups",
+          "free university courses vs a call center + students learn real startup skills",
+          "builds strong local networks + invite real founders to teach · *(Bạn: free university courses)*"
         ],
         [
           "#12 English",
-          "accepting new words vs strict rules",
-          "language grows with modern life",
-          "helps clear communication + teach polite usage"
+          "new words in English",
+          "accepting new words vs strict rules + language always grows with modern technology",
+          "helps people communicate easily + teach polite usage clearly · *(Bạn: accepting new words)*"
         ],
         [
           "#13 Film",
-          "holding the talk in March vs January",
-          "March has pleasant weather",
-          "gives everyone extra time + show a short film"
+          "rescheduling the actor's talk",
+          "March vs January + the spring weather is warm and pleasant",
+          "gives students extra preparation time + show his short film first · *(Bạn: March)*"
         ],
         [
           "#14 Fitness",
-          "a sponsorship event vs raising fees",
-          "higher fees burden students",
-          "brings fun and new members + promote it online"
+          "upgrading our gym equipment",
+          "a sponsorship event vs higher fees + many members are students on tight budgets",
+          "attracts new members + promote it online · *(Bạn: a sponsorship event)*"
         ],
         [
           "#25 Outdoor",
-          "the coast vs the mountains",
-          "beaches are safe for all ages",
-          "offers relaxing sea views + plan easy games"
+          "our summer club trip",
+          "the coast vs the mountains + flat beaches are safe for older members",
+          "young members can play beach football + add relaxing picnic spots · *(Bạn: the coast)*"
         ],
         [
-          "#45 Social V2",
-          "the live event vs the online meeting",
-          "members bond face to face",
-          "creates warm friendly energy + prepare fun quizzes"
+          "#45 Social",
+          "our evening club event",
+          "the live event vs the online meeting + members bond warmly face to face",
+          "team quizzes create lively energy + prepare light snacks · *(Bạn: the live event)*"
         ],
         [
-          "#46 Nature V3",
-          "planting city trees vs a wildlife park",
-          "trees give shade and fresh air",
-          "cools our city every day + invite students to plant"
+          "#46 Nature",
+          "our urban green project",
+          "planting city trees vs a wildlife park + trees give daily shade and clean air",
+          "green streets cool hot summers + invite students to plant · *(Bạn: planting city trees)*"
         ]
       ],
       "appliedSets": [
@@ -2003,63 +2417,69 @@
       "keywordTable": [
         [
           "Đề / CLB",
-          "[nội dung]",
-          "[đề xuất 1] + [giải thích 1]",
-          "[đề xuất 2] + [bổ sung]"
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
           "#05 Car",
-          "choosing Europe trip drivers",
-          "pick calm skilled drivers + long roads require safety",
-          "test driving skills early + plan clear rest stops"
+          "choosing Europe trip drivers *(Bạn: choosing two Europe drivers)*",
+          "pick calm and experienced drivers + long foreign roads require high safety",
+          "test their driving skills early + plan clear rest stops · *(Bạn: pick calm and skilled drivers)*"
         ],
         [
-          "#08, #44 Community",
-          "supporting club projects",
-          "organize a weekend cleanup day + students are free then",
-          "launch online campaigns + give small thank-you gifts"
+          "#08 Community",
+          "supporting our club projects *(Bạn: supporting our projects)*",
+          "organize a weekend cleanup day + students have free time then",
+          "launch online campaigns to collect ideas + give small thank-you gifts · *(Bạn: organize a weekend cleanup day)*"
         ],
         [
           "#09 Computer",
-          "improving our club website",
-          "build a clean modern homepage + visitors find news fast",
-          "add a tech forum + post weekly coding tips"
+          "adjusting our club website *(Bạn: improving our website)*",
+          "create a clean modern homepage + visitors find club news quickly",
+          "add an online tech forum + post weekly coding tips · *(Bạn: build a modern homepage)*"
         ],
         [
           "#11 Debate",
-          "benefits of learning debate",
-          "highlight sharp thinking skills + students need clear logic",
-          "show speaking confidence + share student success stories"
+          "benefits of learning debate *(Bạn: benefits of debate)*",
+          "highlight sharp thinking skills + students learn to make clear decisions",
+          "show strong speaking confidence + share short student videos online · *(Bạn: highlight thinking and speaking skills)*"
         ],
         [
           "#15 Food",
-          "volunteering as guest speakers",
-          "let me present Vietnamese dishes + everyone loves healthy food",
-          "share easy chicken recipes + hold a tasting corner"
+          "volunteering as a guest speaker *(Bạn: finding guest speakers)*",
+          "let me present healthy Vietnamese dishes + students need simple daily meals",
+          "share easy chicken recipes + add a quick tasting corner · *(Bạn: let me talk about healthy meals)*"
         ],
         [
           "#18 Home Living",
-          "helping young families buy homes",
-          "host a free housing workshop + couples avoid costly errors",
-          "list safe affordable areas + invite a housing expert"
+          "helping young families buy homes *(Bạn: helping young families buy homes)*",
+          "organize a free housing workshop + families can avoid costly mistakes",
+          "list safe affordable neighborhoods online + invite a trusted housing expert · *(Bạn: host a free housing workshop)*"
         ],
         [
           "#23 Music",
-          "finding evening event volunteers",
-          "accept me as a volunteer + I am free evenings",
-          "add live music sets + promote it on social media"
+          "volunteering for our event *(Bạn: finding evening volunteers)*",
+          "accept me as a volunteer + I enjoy organizing student activities",
+          "add live acoustic performances + include a fun music quiz · *(Bạn: add live acoustic sets)*"
         ],
         [
           "#33 Travel",
-          "encouraging polite tourists",
-          "place friendly rule signs + guests learn local habits",
-          "share short travel videos + train friendly local guides"
+          "encouraging polite tourism *(Bạn: encouraging polite tourists)*",
+          "place friendly bilingual signs + tourists can easily learn local customs",
+          "share short videos showing local beauty + train helpful young guides · *(Bạn: put up friendly rule signs)*"
         ],
         [
-          "#34 Travel 2",
-          "helping first-time travelers abroad",
-          "create a simple packing list + beginners stay well prepared",
-          "recommend free translation apps + share key English phrases"
+          "#34 Travel  2",
+          "helping first-time travelers abroad *(Bạn: first-time trips abroad)*",
+          "create a simple packing checklist + new travelers often forget key papers",
+          "recommend free phone translation apps + share common English phrases · *(Bạn: make a simple packing guide)*"
+        ],
+        [
+          "#44 Community  2",
+          "supporting our club projects *(Bạn: supporting our projects)*",
+          "organize a weekend cleanup day + students have free time then",
+          "launch online campaigns to collect ideas + give small thank-you gifts · *(Bạn: organize a weekend cleanup day)*"
         ]
       ],
       "appliedSets": [
@@ -2102,63 +2522,69 @@
       "keywordTable": [
         [
           "Đề / CLB",
-          "[nội dung]",
-          "[đề xuất 1] + [giải thích 1]",
-          "[đề xuất 2] + [bổ sung]"
+          "[chủ đề email] *(Quản lý)*",
+          "[đề xuất 1] + [lý do 1]",
+          "[đề xuất 2] + [bổ sung] *(Bạn)*"
         ],
         [
           "#05 Car",
-          "choosing Europe trip drivers",
-          "pick calm skilled drivers + long roads require safety",
-          "test driving skills early + plan clear rest stops"
+          "choosing Europe trip drivers *(Bạn: choosing two Europe drivers)*",
+          "pick calm and experienced drivers + long foreign roads require high safety",
+          "test their driving skills early + plan clear rest stops · *(Bạn: pick calm and skilled drivers)*"
         ],
         [
-          "#08, #44 Community",
-          "supporting club projects",
-          "organize a weekend cleanup day + students are free then",
-          "launch online campaigns + give small thank-you gifts"
+          "#08 Community",
+          "supporting our club projects *(Bạn: supporting our projects)*",
+          "organize a weekend cleanup day + students have free time then",
+          "launch online campaigns to collect ideas + give small thank-you gifts · *(Bạn: organize a weekend cleanup day)*"
         ],
         [
           "#09 Computer",
-          "improving our club website",
-          "build a clean modern homepage + visitors find news fast",
-          "add a tech forum + post weekly coding tips"
+          "adjusting our club website *(Bạn: improving our website)*",
+          "create a clean modern homepage + visitors find club news quickly",
+          "add an online tech forum + post weekly coding tips · *(Bạn: build a modern homepage)*"
         ],
         [
           "#11 Debate",
-          "benefits of learning debate",
-          "highlight sharp thinking skills + students need clear logic",
-          "show speaking confidence + share student success stories"
+          "benefits of learning debate *(Bạn: benefits of debate)*",
+          "highlight sharp thinking skills + students learn to make clear decisions",
+          "show strong speaking confidence + share short student videos online · *(Bạn: highlight thinking and speaking skills)*"
         ],
         [
           "#15 Food",
-          "volunteering as guest speakers",
-          "let me present Vietnamese dishes + everyone loves healthy food",
-          "share easy chicken recipes + hold a tasting corner"
+          "volunteering as a guest speaker *(Bạn: finding guest speakers)*",
+          "let me present healthy Vietnamese dishes + students need simple daily meals",
+          "share easy chicken recipes + add a quick tasting corner · *(Bạn: let me talk about healthy meals)*"
         ],
         [
           "#18 Home Living",
-          "helping young families buy homes",
-          "host a free housing workshop + couples avoid costly errors",
-          "list safe affordable areas + invite a housing expert"
+          "helping young families buy homes *(Bạn: helping young families buy homes)*",
+          "organize a free housing workshop + families can avoid costly mistakes",
+          "list safe affordable neighborhoods online + invite a trusted housing expert · *(Bạn: host a free housing workshop)*"
         ],
         [
           "#23 Music",
-          "finding evening event volunteers",
-          "accept me as a volunteer + I am free evenings",
-          "add live music sets + promote it on social media"
+          "volunteering for our event *(Bạn: finding evening volunteers)*",
+          "accept me as a volunteer + I enjoy organizing student activities",
+          "add live acoustic performances + include a fun music quiz · *(Bạn: add live acoustic sets)*"
         ],
         [
           "#33 Travel",
-          "encouraging polite tourists",
-          "place friendly rule signs + guests learn local habits",
-          "share short travel videos + train friendly local guides"
+          "encouraging polite tourism *(Bạn: encouraging polite tourists)*",
+          "place friendly bilingual signs + tourists can easily learn local customs",
+          "share short videos showing local beauty + train helpful young guides · *(Bạn: put up friendly rule signs)*"
         ],
         [
-          "#34 Travel 2",
-          "helping first-time travelers abroad",
-          "create a simple packing list + beginners stay well prepared",
-          "recommend free translation apps + share key English phrases"
+          "#34 Travel  2",
+          "helping first-time travelers abroad *(Bạn: first-time trips abroad)*",
+          "create a simple packing checklist + new travelers often forget key papers",
+          "recommend free phone translation apps + share common English phrases · *(Bạn: make a simple packing guide)*"
+        ],
+        [
+          "#44 Community  2",
+          "supporting our club projects *(Bạn: supporting our projects)*",
+          "organize a weekend cleanup day + students have free time then",
+          "launch online campaigns to collect ideas + give small thank-you gifts · *(Bạn: organize a weekend cleanup day)*"
         ]
       ],
       "appliedSets": [
@@ -2407,10 +2833,10 @@
       "part2": {
         "prompt": "I am a final year student so I need to find a research a lot of materials such as books and scientific journals.",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I want to join the **Book Club** because I have a passion for **reading study books**. Also, I enjoy **exchanging research notes** with students who **value useful knowledge**.",
-        "answer": "I want to join the Book Club because I have a passion for reading study books. Also, I enjoy exchanging research notes with students who value useful knowledge.",
+        "answerMarkup": "I want to join the **Book Club** because I have a passion for **reading useful books**. Also, I enjoy **exchanging study materials** with people who **value deep knowledge**.",
+        "answer": "I want to join the Book Club because I have a passion for reading useful books. Also, I enjoy exchanging study materials with people who value deep knowledge.",
         "wordCount": 28,
-        "vi": "Tôi muốn tham gia CLB Sách vì tôi đam mê đọc sách học thuật. Ngoài ra, tôi thích trao đổi ghi chú nghiên cứu với những sinh viên trân trọng kiến thức bổ ích."
+        "vi": "Tôi muốn tham gia CLB Sách vì tôi đam mê đọc những cuốn sách bổ ích. Ngoài ra, tôi thích trao đổi tài liệu học tập với những người trân trọng kiến thức sâu sắc."
       },
       "part3": [
         {
@@ -2498,10 +2924,10 @@
       "part2": {
         "prompt": "Where do you usually go shopping?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **go shopping at a local mall** **on weekends** because I am keen on **buying fresh chicken**. I enjoy it since it helps me **compare prices** and **save money**.",
-        "answer": "I usually go shopping at a local mall on weekends because I am keen on buying fresh chicken. I enjoy it since it helps me compare prices and save money.",
-        "wordCount": 30,
-        "vi": "Tôi thường đi mua sắm ở trung tâm thương mại địa phương vào cuối tuần vì thích mua thịt gà tươi. Tôi thích việc đó vì nó giúp tôi so sánh giá và tiết kiệm tiền."
+        "answerMarkup": "I usually **go shopping at local malls** **on weekends** because I am keen on **buying fresh food**. I enjoy it since it helps me **compare prices** and **save money**.",
+        "answer": "I usually go shopping at local malls on weekends because I am keen on buying fresh food. I enjoy it since it helps me compare prices and save money.",
+        "wordCount": 29,
+        "vi": "Tôi thường đi mua sắm ở trung tâm thương mại địa phương vào cuối tuần vì thích mua thực phẩm tươi. Tôi thích việc đó vì nó giúp tôi so sánh giá và tiết kiệm tiền."
       },
       "part3": [
         {
@@ -2589,19 +3015,19 @@
       "part2": {
         "prompt": "Do you usually travel by car?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "**Yes,** I usually **travel by car** **on holidays** because I am keen on **visiting Da Lat**. I enjoy it since **riding with family** feels **comfortable** and **saves time**.",
-        "answer": "Yes, I usually travel by car on holidays because I am keen on visiting Da Lat. I enjoy it since riding with family feels comfortable and saves time.",
-        "wordCount": 28,
-        "vi": "Có, tôi thường đi ô tô vào các kỳ nghỉ vì thích thăm Đà Lạt. Tôi thích việc đó vì đi cùng gia đình rất thoải mái và tiết kiệm thời gian."
+        "answerMarkup": "**Yes,** I usually **travel by car** **on long holidays** because I am keen on **visiting cool cities**. I enjoy it since it helps me **save time** and **stay comfortable**.",
+        "answer": "Yes, I usually travel by car on long holidays because I am keen on visiting cool cities. I enjoy it since it helps me save time and stay comfortable.",
+        "wordCount": 29,
+        "vi": "Có, tôi thường đi ô tô vào các kỳ nghỉ dài vì tôi rất thích ghé thăm những thành phố mát mẻ. Tôi thích việc đó vì nó giúp tiết kiệm thời gian và thoải mái."
       },
       "part3": [
         {
           "question": "Tell me about a time you traveled by car.",
           "templateTag": "Khung 3.4",
-          "answerMarkup": "I still remember when **my family drove to Da Lat** **last summer** while we **took a short break from Hanoi**. **The cool pine views were wonderful**, so I felt **truly happy** and **enjoyed every minute together**.",
-          "answer": "I still remember when my family drove to Da Lat last summer while we took a short break from Hanoi. The cool pine views were wonderful, so I felt truly happy and enjoyed every minute together.",
-          "wordCount": 36,
-          "vi": "Tôi vẫn nhớ mùa hè năm ngoái cả nhà lái xe đi Đà Lạt khi tạm rời Hà Nội. Khung cảnh rừng thông mát mẻ rất tuyệt nên tôi thấy thật vui và tận hưởng từng phút bên gia đình."
+          "answerMarkup": "I still remember when **my family drove to Da Lat** **last summer** while I was **enjoying a school break**. **The cool pine views were wonderful**, so I felt **truly happy** and **relaxed all day**.",
+          "answer": "I still remember when my family drove to Da Lat last summer while I was enjoying a school break. The cool pine views were wonderful, so I felt truly happy and relaxed all day.",
+          "wordCount": 34,
+          "vi": "Tôi vẫn nhớ mùa hè năm ngoái khi gia đình tôi lái xe lên Đà Lạt lúc tôi đang nghỉ hè. Khung cảnh rừng thông mát rượi thật tuyệt vời nên tôi cảm thấy rất vui và thư giãn cả ngày."
         },
         {
           "question": "Tell me about memories when traveling by car.",
@@ -2680,10 +3106,10 @@
       "part2": {
         "prompt": "When and how often do you watch films?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **watch films at home** **twice a week** because I am keen on **watching action movies**. I enjoy it since it helps me **unwind** and **reduce study stress**.",
-        "answer": "I usually watch films at home twice a week because I am keen on watching action movies. I enjoy it since it helps me unwind and reduce study stress.",
-        "wordCount": 29,
-        "vi": "Tôi thường xem phim ở nhà hai lần mỗi tuần vì thích xem phim hành động. Tôi thích việc đó vì nó giúp tôi thư giãn và giảm áp lực học tập."
+        "answerMarkup": "I usually **watch films at home** **on weekends** because I am keen on **watching action movies**. I enjoy it since it helps me **unwind** and **reduce study stress**.",
+        "answer": "I usually watch films at home on weekends because I am keen on watching action movies. I enjoy it since it helps me unwind and reduce study stress.",
+        "wordCount": 28,
+        "vi": "Tôi thường xem phim ở nhà vào cuối tuần vì tôi rất thích xem phim hành động. Tôi thích việc đó vì nó giúp tôi thư giãn và giảm áp lực học tập."
       },
       "part3": [
         {
@@ -2697,10 +3123,10 @@
         {
           "question": "I don’t like watching old black-and-white. They are boring. I prefer modern films, which do you prefer, and why?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **modern films** to **old black-and-white movies** because **modern films** are **colorful** and **exciting**. Although **old films** have some good points, I still enjoy **modern cinema** much more since **it has clear sound**.",
-          "answer": "I prefer modern films to old black-and-white movies because modern films are colorful and exciting. Although old films have some good points, I still enjoy modern cinema much more since it has clear sound.",
-          "wordCount": 34,
-          "vi": "Tôi thích phim hiện đại hơn phim đen trắng cũ vì phim hiện đại nhiều màu sắc và kịch tính. Dù phim cũ có vài điểm hay, tôi vẫn thích phim hiện đại hơn vì âm thanh rõ nét."
+          "answerMarkup": "I prefer **modern films** to **old films** because **modern films** are **colorful** and **very exciting**. Although **old films** have some good points, I still enjoy **modern films** much more since **they have clear sound and great action scenes**.",
+          "answer": "I prefer modern films to old films because modern films are colorful and very exciting. Although old films have some good points, I still enjoy modern films much more since they have clear sound and great action scenes.",
+          "wordCount": 38,
+          "vi": "Tôi thích phim hiện đại hơn phim cũ vì phim hiện đại rực rỡ và rất kịch tính. Dù phim cũ cũng có vài điểm hay, tôi vẫn thích phim hiện đại hơn nhiều vì âm thanh rõ nét và cảnh hành động mãn nhãn."
         },
         {
           "question": "Some people say we don’t need cinemas anymore. We can watch everything on TV or online at home? What do you think about this?",
@@ -2862,10 +3288,10 @@
       "part2": {
         "prompt": "Why did you join this Community club?",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I joined the **Community Club** because I have a passion for **helping local people**. Also, I enjoy **doing group projects** with members who **care about our society**.",
-        "answer": "I joined the Community Club because I have a passion for helping local people. Also, I enjoy doing group projects with members who care about our society.",
-        "wordCount": 27,
-        "vi": "Tôi tham gia CLB Cộng đồng vì tôi đam mê giúp đỡ người dân địa phương. Ngoài ra, tôi thích làm các dự án nhóm cùng những thành viên quan tâm đến cộng đồng."
+        "answerMarkup": "I joined the **Community Club** because I have a passion for **helping local people**. Also, I enjoy **joining group projects** with people who **care about society**.",
+        "answer": "I joined the Community Club because I have a passion for helping local people. Also, I enjoy joining group projects with people who care about society.",
+        "wordCount": 26,
+        "vi": "Tôi tham gia CLB Cộng đồng vì tôi đam mê giúp đỡ người dân địa phương. Ngoài ra, tôi thích tham gia các dự án nhóm cùng những người quan tâm tới xã hội."
       },
       "part3": [
         {
@@ -2970,10 +3396,10 @@
         {
           "question": "The last time you used your computer. Your purpose.",
           "templateTag": "Khung 3.4",
-          "answerMarkup": "I still remember when **I coded a small math project** **last night** while I was **at home in Hanoi**. **The program worked cleanly on the first try**, so I felt **truly proud of myself**.",
-          "answer": "I still remember when I coded a small math project last night while I was at home in Hanoi. The program worked cleanly on the first try, so I felt truly proud of myself.",
-          "wordCount": 34,
-          "vi": "Tôi nhớ tối qua tôi viết code cho bài tập Toán khi đang ở nhà tại Hà Nội. Chương trình chạy mượt ngay lần đầu nên tôi cảm thấy rất tự hào."
+          "answerMarkup": "I still remember when **I coded a math project** **last night** while I was **at home in Hanoi**. **The program ran cleanly right away**, so I felt **truly proud** and **gained coding confidence**.",
+          "answer": "I still remember when I coded a math project last night while I was at home in Hanoi. The program ran cleanly right away, so I felt truly proud and gained coding confidence.",
+          "wordCount": 33,
+          "vi": "Tôi vẫn nhớ tối qua tôi viết code cho bài tập Toán lúc đang ở nhà tại Hà Nội. Chương trình chạy mượt ngay lập tức nên tôi cảm thấy rất tự hào và tự tin lập trình hơn."
         },
         {
           "question": "Nowadays people use computers a lot. This is not good. Your opinion.",
@@ -3135,10 +3561,10 @@
       "part2": {
         "prompt": "What do you usually talk about with your friend?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **talk about video games** **with Nam** because I am keen on **sharing fun hobbies**. I enjoy it since it helps us **relax** and **keep a strong friendship**.",
-        "answer": "I usually talk about video games with Nam because I am keen on sharing fun hobbies. I enjoy it since it helps us relax and keep a strong friendship.",
-        "wordCount": 29,
-        "vi": "Tôi thường nói chuyện về trò chơi điện tử với Nam vì thích chia sẻ sở thích vui. Tôi thích điều đó vì nó giúp chúng tôi thư giãn và giữ tình bạn bền chặt."
+        "answerMarkup": "I usually **talk about video games** **with Nam daily** because I am keen on **sharing fun hobbies**. I enjoy it since it helps me **unwind** and **feel happy**.",
+        "answer": "I usually talk about video games with Nam daily because I am keen on sharing fun hobbies. I enjoy it since it helps me unwind and feel happy.",
+        "wordCount": 28,
+        "vi": "Tôi thường trò chuyện về trò chơi điện tử với Nam mỗi ngày vì tôi thích chia sẻ sở thích vui. Tôi thích điều đó vì nó giúp tôi thư giãn và thấy vui vẻ."
       },
       "part3": [
         {
@@ -3226,10 +3652,10 @@
       "part2": {
         "prompt": "What do you usually use the internet for?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **use the internet at home** **every evening** because I am keen on **learning coding skills**. I enjoy it since it helps me **study IT** and **watch English lessons**.",
-        "answer": "I usually use the internet at home every evening because I am keen on learning coding skills. I enjoy it since it helps me study IT and watch English lessons.",
-        "wordCount": 30,
-        "vi": "Tôi thường dùng internet ở nhà mỗi tối vì thích học kỹ năng lập trình. Tôi thích việc đó vì nó giúp tôi học CNTT và xem bài giảng tiếng Anh."
+        "answerMarkup": "I usually **use the internet at home** **every evening** because I am keen on **learning coding skills**. I enjoy it since it helps me **read documents** and **study faster**.",
+        "answer": "I usually use the internet at home every evening because I am keen on learning coding skills. I enjoy it since it helps me read documents and study faster.",
+        "wordCount": 29,
+        "vi": "Tôi thường dùng internet ở nhà mỗi tối vì tôi thích học kỹ năng lập trình. Tôi thích việc đó vì nó giúp tôi đọc tài liệu và học nhanh hơn."
       },
       "part3": [
         {
@@ -3320,7 +3746,7 @@
         "answerMarkup": "I am interested in **Titanic and action movies** because they are **exciting** and **touching**. I often **watch films with Nam**, which helps me **unwind after busy school days**.",
         "answer": "I am interested in Titanic and action movies because they are exciting and touching. I often watch films with Nam, which helps me unwind after busy school days.",
         "wordCount": 28,
-        "vi": "Tôi thích Titanic và phim hành động vì chúng kịch tính và cảm động. Tôi thường xem phim cùng Nam, điều này giúp tôi thư giãn sau những ngày học bận rộn."
+        "vi": "Tôi yêu thích phim Titanic và phim hành động vì chúng kịch tính và cảm động. Tôi thường xem phim cùng Nam, điều này giúp tôi thư giãn sau những ngày học bận rộn."
       },
       "part3": [
         {
@@ -3499,27 +3925,27 @@
       "part2": {
         "prompt": "When and where do you usually have meals?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **have meals at home** **every evening** because I am keen on **eating healthy chicken**. I enjoy it since it helps me **save money** and **stay fit**.",
-        "answer": "I usually have meals at home every evening because I am keen on eating healthy chicken. I enjoy it since it helps me save money and stay fit.",
+        "answerMarkup": "I usually **have meals with family** **at home** because I am keen on **eating healthy chicken**. I enjoy it since it helps me **save money** and **stay fit**.",
+        "answer": "I usually have meals with family at home because I am keen on eating healthy chicken. I enjoy it since it helps me save money and stay fit.",
         "wordCount": 28,
-        "vi": "Tôi thường ăn cơm ở nhà mỗi tối vì thích ăn thịt gà lành mạnh. Tôi thích việc đó vì nó giúp tôi tiết kiệm tiền và giữ vóc dáng khỏe mạnh."
+        "vi": "Tôi thường ăn cơm cùng gia đình tại nhà vì tôi thích ăn thịt gà lành mạnh. Tôi thích việc đó vì nó giúp tôi tiết kiệm tiền và giữ dáng khỏe mạnh."
       },
       "part3": [
         {
           "question": "Tell me the last time you had a good meal?",
           "templateTag": "Khung 3.4",
-          "answerMarkup": "I still remember when **we had roasted chicken** **last Sunday** while **my whole family gathered at home in Hanoi**. **All six of us talked and laughed happily**, so I felt **truly warm** and **relaxed**.",
-          "answer": "I still remember when we had roasted chicken last Sunday while my whole family gathered at home in Hanoi. All six of us talked and laughed happily, so I felt truly warm and relaxed.",
-          "wordCount": 34,
-          "vi": "Tôi vẫn nhớ Chủ nhật tuần trước cả nhà ăn gà quay ngon tuyệt khi sáu người quây quần ở Hà Nội. Mọi người trò chuyện cười đùa rất vui khiến tôi thấy vô cùng ấm áp và thư giãn."
+          "answerMarkup": "I still remember when **we had roasted chicken** **last Sunday** while I was **at home with my whole family**. **All six of us laughed happily**, so I felt **truly warm** and **very relaxed**.",
+          "answer": "I still remember when we had roasted chicken last Sunday while I was at home with my whole family. All six of us laughed happily, so I felt truly warm and very relaxed.",
+          "wordCount": 33,
+          "vi": "Tôi vẫn nhớ Chủ nhật tuần trước cả nhà ăn gà quay lúc tôi đang ở nhà cùng sáu thành viên. Mọi người trò chuyện cười đùa vui vẻ nên tôi thấy vô cùng ấm áp và thư giãn."
         },
         {
           "question": "I want to visit your country? Do you have any suggestions for me on what delicious food to eat?",
           "templateTag": "Khung 3.1",
-          "answerMarkup": "If I were you, I would **try Vietnamese pho first** because the soup is **warm** and **rich in flavor**. Also, it is a good idea to **taste crispy banh mi** at **famous stalls in Hanoi**.",
-          "answer": "If I were you, I would try Vietnamese pho first because the soup is warm and rich in flavor. Also, it is a good idea to taste crispy banh mi at famous stalls in Hanoi.",
-          "wordCount": 35,
-          "vi": "Nếu là bạn, tôi sẽ thử phở Việt Nam trước vì nước dùng nóng hổi và đậm đà. Ngoài ra, nếm thử bánh mì giòn ở các quán nổi tiếng tại Hà Nội cũng là ý hay."
+          "answerMarkup": "If I were you, I would **try Vietnamese pho** because it is **warm** and **rich in flavor**. Also, it is a good idea to **taste crispy banh mi** so that you can **enjoy authentic local meals**.",
+          "answer": "If I were you, I would try Vietnamese pho because it is warm and rich in flavor. Also, it is a good idea to taste crispy banh mi so that you can enjoy authentic local meals.",
+          "wordCount": 36,
+          "vi": "Nếu là bạn, tôi sẽ thử phở Việt Nam vì nước dùng nóng hổi và đậm đà. Ngoài ra, nếm thử bánh mì giòn cũng là ý hay để bạn thưởng thức trọn vẹn món ngon địa phương."
         },
         {
           "question": "Today, many people eat pizza. But it is not healthy and they should limit eating it. What is your opinion?",
@@ -3772,10 +4198,10 @@
       "part2": {
         "prompt": "Describe where you live?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I live in **a cozy house in Hanoi** because the area is **clean** and **convenient**. I often **study in my quiet room**, which helps me **focus on classes daily**.",
-        "answer": "I live in a cozy house in Hanoi because the area is clean and convenient. I often study in my quiet room, which helps me focus on classes daily.",
-        "wordCount": 29,
-        "vi": "Tôi sống trong ngôi nhà ấm cúng ở Hà Nội vì khu vực này sạch sẽ và tiện lợi. Tôi thường học trong căn phòng yên tĩnh, giúp tập trung học tập mỗi ngày."
+        "answerMarkup": "I live in **a cozy house in Hanoi** because it is **clean** and **quiet**. I often **study in my room**, which helps me **focus well on classes daily**.",
+        "answer": "I live in a cozy house in Hanoi because it is clean and quiet. I often study in my room, which helps me focus well on classes daily.",
+        "wordCount": 28,
+        "vi": "Tôi sống trong một ngôi nhà ấm cúng ở Hà Nội vì nơi này sạch sẽ và yên tĩnh. Tôi thường học trong phòng riêng, điều này giúp tôi tập trung tốt vào bài học."
       },
       "part3": [
         {
@@ -3863,10 +4289,10 @@
       "part2": {
         "prompt": "Tell me your free time and interests?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I am interested in **playing video games** because it is **exciting** and **fun**. In my free time, I also enjoy **working out**, which helps me **stay healthy daily**.",
-        "answer": "I am interested in playing video games because it is exciting and fun. In my free time, I also enjoy working out, which helps me stay healthy daily.",
-        "wordCount": 28,
-        "vi": "Tôi hứng thú với việc chơi trò chơi điện tử vì nó kịch tính và vui. Lúc rảnh rỗi, tôi cũng thích tập thể dục, điều này giúp tôi giữ sức khỏe mỗi ngày."
+        "answerMarkup": "I am interested in **playing video games** because it is **exciting** and **fun**. I often **work out after classes**, which helps me **stay fit and relaxed daily**.",
+        "answer": "I am interested in playing video games because it is exciting and fun. I often work out after classes, which helps me stay fit and relaxed daily.",
+        "wordCount": 27,
+        "vi": "Tôi thích chơi trò chơi điện tử vì nó kịch tính và vui vẻ. Tôi cũng thường tập thể dục sau giờ học, điều này giúp tôi giữ dáng và thư giãn mỗi ngày."
       },
       "part3": [
         {
@@ -3954,10 +4380,10 @@
       "part2": {
         "prompt": "In which cases do you often use foreign languages?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **use English at university** **every day** because I am keen on **reading IT documents**. I enjoy it since it helps me **study well** and **feel confident**.",
-        "answer": "I usually use English at university every day because I am keen on reading IT documents. I enjoy it since it helps me study well and feel confident.",
+        "answerMarkup": "I usually **use English at university** **every day** because I am keen on **reading IT documents**. I enjoy it since it helps me **study well** and **grow confident**.",
+        "answer": "I usually use English at university every day because I am keen on reading IT documents. I enjoy it since it helps me study well and grow confident.",
         "wordCount": 28,
-        "vi": "Tôi thường dùng tiếng Anh ở trường đại học mỗi ngày vì thích đọc tài liệu CNTT. Tôi thích việc đó vì nó giúp tôi học tốt và cảm thấy tự tin."
+        "vi": "Tôi thường sử dụng tiếng Anh ở trường đại học mỗi ngày vì tôi thích đọc tài liệu CNTT. Tôi thích điều đó vì nó giúp tôi học tốt và tự tin hơn."
       },
       "part3": [
         {
@@ -3979,10 +4405,10 @@
         {
           "question": "Some people learn English through videos and reading books. However, there are also many private classes and teachers. What do you think is the most effective way to learn?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **taking a class** to **studying alone** because **a good class** is **clear** and **well structured**. Although **self-study videos have some benefits**, I still enjoy **learning with teachers** since **they fix mistakes quickly**.",
-          "answer": "I prefer taking a class to studying alone because a good class is clear and well structured. Although self-study videos have some benefits, I still enjoy learning with teachers since they fix mistakes quickly.",
-          "wordCount": 34,
-          "vi": "Tôi thích học lớp có giáo viên hơn tự học vì lớp học rõ ràng và có lộ trình bài bản. Dù video tự học cũng có vài lợi ích, tôi vẫn thích học cùng thầy cô vì được sửa lỗi nhanh chóng."
+          "answerMarkup": "I prefer **taking a class** to **studying alone** because **taking a class** is **clear** and **helpful**. Although **studying alone** has some good points, I still enjoy **taking a class** much more since **teachers explain hard lessons and fix mistakes**.",
+          "answer": "I prefer taking a class to studying alone because taking a class is clear and helpful. Although studying alone has some good points, I still enjoy taking a class much more since teachers explain hard lessons and fix mistakes.",
+          "wordCount": 39,
+          "vi": "Tôi thích học theo lớp hơn tự học một mình vì học lớp có lộ trình rõ ràng và hữu ích. Dù tự học có vài ưu điểm, tôi vẫn thích học trên lớp hơn vì giảng viên giải thích kỹ và sửa lỗi cho học viên."
         }
       ],
       "part4": {
@@ -4045,10 +4471,10 @@
       "part2": {
         "prompt": "Why did you join the club?",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I joined the **Movie Club** because I have a passion for **watching action films**. Also, I enjoy **discussing great stories** with people who **love modern cinema**.",
-        "answer": "I joined the Movie Club because I have a passion for watching action films. Also, I enjoy discussing great stories with people who love modern cinema.",
+        "answerMarkup": "I joined the **Movie Club** because I have a passion for **watching action films**. Also, I enjoy **discussing great stories** with people who **enjoy modern cinema**.",
+        "answer": "I joined the Movie Club because I have a passion for watching action films. Also, I enjoy discussing great stories with people who enjoy modern cinema.",
         "wordCount": 26,
-        "vi": "Tôi đã tham gia CLB Phim vì tôi đam mê xem phim hành động. Ngoài ra, tôi thích bàn luận cốt truyện hay cùng những người yêu điện ảnh hiện đại."
+        "vi": "Tôi tham gia CLB Điện ảnh vì tôi đam mê xem phim hành động. Ngoài ra, tôi thích thảo luận những câu chuyện hay cùng những người yêu điện ảnh hiện đại."
       },
       "part3": [
         {
@@ -4227,10 +4653,10 @@
       "part2": {
         "prompt": "What do you usually do when you listen to music?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **listen to drill music** **when I work out at home** because it gives me **high energy**. I also enjoy **listening while coding**, which helps me **focus**.",
-        "answer": "I usually listen to drill music when I work out at home because it gives me high energy. I also enjoy listening while coding, which helps me focus.",
-        "wordCount": 28,
-        "vi": "Tôi thường nghe nhạc drill khi tập thể dục ở nhà vì nó mang lại năng lượng cao. Tôi cũng thích nghe nhạc khi lập trình để tăng khả năng tập trung."
+        "answerMarkup": "I usually **listen to drill music** **every evening** because I am keen on **training after school**. I enjoy it since it helps me **unwind** and **feel energetic**.",
+        "answer": "I usually listen to drill music every evening because I am keen on training after school. I enjoy it since it helps me unwind and feel energetic.",
+        "wordCount": 27,
+        "vi": "Tôi thường nghe nhạc drill mỗi tối vì tôi rất thích tập luyện sau giờ học. Tôi thích điều đó vì nó giúp tôi thư giãn và tràn đầy năng lượng."
       },
       "part3": [
         {
@@ -4318,10 +4744,10 @@
       "part2": {
         "prompt": "Please tell me about your free time and hobbies?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I am interested in **playing video games** because it is **exciting** and **really fun**. In my free time, I also enjoy **working out**, which helps me **stay healthy daily**.",
-        "answer": "I am interested in playing video games because it is exciting and really fun. In my free time, I also enjoy working out, which helps me stay healthy daily.",
-        "wordCount": 29,
-        "vi": "Tôi thích chơi trò chơi điện tử vì nó kịch tính và rất vui. Lúc rảnh rỗi, tôi cũng thích tập thể dục, điều này giúp tôi giữ sức khỏe mỗi ngày."
+        "answerMarkup": "I am interested in **playing video games** because it is **exciting** and **fun**. I often **work out after classes**, which helps me **stay fit and relaxed daily**.",
+        "answer": "I am interested in playing video games because it is exciting and fun. I often work out after classes, which helps me stay fit and relaxed daily.",
+        "wordCount": 27,
+        "vi": "Tôi thích chơi trò chơi điện tử vì nó kịch tính và vui vẻ. Tôi thường tập thể dục sau giờ học, điều này giúp tôi giữ dáng và thư giãn mỗi ngày."
       },
       "part3": [
         {
@@ -4409,10 +4835,10 @@
       "part2": {
         "prompt": "Which outdoor activities do you like? Why?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I am fond of **playing football outdoors** because it is **active** and **very healthy**. I often **run with my friend Nam**, which helps me **build strong stamina daily**.",
-        "answer": "I am fond of playing football outdoors because it is active and very healthy. I often run with my friend Nam, which helps me build strong stamina daily.",
-        "wordCount": 28,
-        "vi": "Tôi thích chơi bóng đá ngoài trời vì năng động và rất tốt cho sức khỏe. Tôi thường chạy bộ cùng bạn Nam, điều này giúp tôi rèn sức bền mỗi ngày."
+        "answerMarkup": "I am interested in **playing football outdoors** because it is **active** and **healthy**. I often **run with my friend Nam**, which helps me **build strong teamwork daily**.",
+        "answer": "I am interested in playing football outdoors because it is active and healthy. I often run with my friend Nam, which helps me build strong teamwork daily.",
+        "wordCount": 27,
+        "vi": "Tôi hứng thú với việc đá bóng ngoài trời vì nó năng động và tốt cho sức khỏe. Tôi thường chạy bộ cùng bạn Nam, điều này giúp tôi rèn tinh thần đồng đội."
       },
       "part3": [
         {
@@ -4426,10 +4852,10 @@
         {
           "question": "Hi! Please give your ideas and advice for hiking?",
           "templateTag": "Khung 3.1",
-          "answerMarkup": "If I were you, I would **wear strong hiking shoes** because they **keep your feet safe on rocky trails**. Also, it is a good idea to **pack water** and **check the weather forecast early**.",
-          "answer": "If I were you, I would wear strong hiking shoes because they keep your feet safe on rocky trails. Also, it is a good idea to pack water and check the weather forecast early.",
+          "answerMarkup": "If I were you, I would **wear hiking shoes** because they are **strong** and **safe on rocky trails**. Also, it is a good idea to **pack water** so that you can **stay energetic outside**.",
+          "answer": "If I were you, I would wear hiking shoes because they are strong and safe on rocky trails. Also, it is a good idea to pack water so that you can stay energetic outside.",
           "wordCount": 34,
-          "vi": "Nếu là bạn, tôi sẽ đi giày leo núi chắc chắn vì giúp bảo vệ chân trên đường đá. Ngoài ra, mang nước và xem dự báo thời tiết sớm cũng là ý hay."
+          "vi": "Nếu là bạn, tôi sẽ đi giày leo núi vì chúng chắc chắn và an toàn trên đường đá. Ngoài ra, mang theo nước là ý hay để bạn giữ năng lượng khi hoạt động ngoài trời."
         },
         {
           "question": "What are the most popular outdoor activities in your country?",
@@ -4591,10 +5017,10 @@
       "part2": {
         "prompt": "When was the last time you read a book and how was the book?",
         "templateTag": "(2030 từ)  Khung 2C",
-        "answerMarkup": "Last weekend, I **read an IT book** **at home** because I wanted to **improve my coding skills**. It was **clear**, and it helped me **understand hard university lessons**.",
-        "answer": "Last weekend, I read an IT book at home because I wanted to improve my coding skills. It was clear, and it helped me understand hard university lessons.",
-        "wordCount": 28,
-        "vi": "Cuối tuần trước, tôi đã đọc một cuốn sách CNTT ở nhà vì muốn cải thiện kỹ năng lập trình. Cuốn sách rất dễ hiểu và giúp tôi nắm vững các bài học khó ở trường."
+        "answerMarkup": "Last weekend, I **read an IT book** **at home** because I wanted to **improve my coding skills**. It was **clear**, and it helped me **understand hard lessons**.",
+        "answer": "Last weekend, I read an IT book at home because I wanted to improve my coding skills. It was clear, and it helped me understand hard lessons.",
+        "wordCount": 27,
+        "vi": "Cuối tuần trước, tôi đã đọc một cuốn sách CNTT ở nhà vì muốn cải thiện kỹ năng lập trình. Sách rất dễ hiểu và đã giúp tôi nắm vững các bài học khó."
       },
       "part3": [
         {
@@ -4682,10 +5108,10 @@
       "part2": {
         "prompt": "Why do you like science?",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I have **a passion for science** because I love **Math and Physics** at school. I enjoy **doing small experiments**, which helps me **think logically** and **solve hard problems**.",
-        "answer": "I have a passion for science because I love Math and Physics at school. I enjoy doing small experiments, which helps me think logically and solve hard problems.",
-        "wordCount": 28,
-        "vi": "Tôi có niềm đam mê với khoa học vì yêu thích môn Toán và Vật lý ở trường. Tôi thích làm các thí nghiệm nhỏ giúp tư duy logic và giải quyết bài toán khó."
+        "answerMarkup": "I **love studying science** because I have a passion for **learning new inventions**. Also, I enjoy **doing fun experiments** with people who **love scientific ideas**.",
+        "answer": "I love studying science because I have a passion for learning new inventions. Also, I enjoy doing fun experiments with people who love scientific ideas.",
+        "wordCount": 25,
+        "vi": "Tôi yêu việc học khoa học vì tôi đam mê tìm hiểu những phát minh mới. Ngoài ra, tôi thích làm các thí nghiệm thú vị cùng những người yêu ý tưởng khoa học."
       },
       "part3": [
         {
@@ -4773,10 +5199,10 @@
       "part2": {
         "prompt": "Tell me about your best friend?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "My **best friend is Nam** because he is **kind**, **honest**, and **funny**. We often **play video games together**, which helps me **feel happy** and **relaxed daily**.",
-        "answer": "My best friend is Nam because he is kind, honest, and funny. We often play video games together, which helps me feel happy and relaxed daily.",
+        "answerMarkup": "My best friend is **Nam** because he is **kind** and **funny**. We often **play video games together**, which helps me **feel happy after busy school days**.",
+        "answer": "My best friend is Nam because he is kind and funny. We often play video games together, which helps me feel happy after busy school days.",
         "wordCount": 26,
-        "vi": "Bạn thân nhất của tôi là Nam vì cậu ấy tốt bụng, chân thành và hài hước. Chúng tôi thường chơi trò chơi điện tử cùng nhau, giúp tôi cảm thấy vui vẻ và thư giãn mỗi ngày."
+        "vi": "Bạn thân nhất của tôi là Nam vì cậu ấy tốt bụng và hài hước. Chúng tôi thường chơi game cùng nhau, điều này giúp tôi thấy vui sau những ngày học bận rộn."
       },
       "part3": [
         {
@@ -4864,10 +5290,10 @@
       "part2": {
         "prompt": "Why did you decide to join the club?",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I **joined the Sports Club** because I have a passion for **playing football**. Also, I enjoy **working out regularly** with people who **want healthy and active lives**.",
-        "answer": "I joined the Sports Club because I have a passion for playing football. Also, I enjoy working out regularly with people who want healthy and active lives.",
-        "wordCount": 27,
-        "vi": "Tôi đã tham gia CLB Thể thao vì tôi đam mê chơi bóng đá. Ngoài ra, tôi thích tập luyện đều đặn cùng những người muốn có cuộc sống khỏe mạnh và năng động."
+        "answerMarkup": "I joined the **Sports Club** because I have a passion for **playing football**. Also, I enjoy **working out regularly** with people who **want healthy lives**.",
+        "answer": "I joined the Sports Club because I have a passion for playing football. Also, I enjoy working out regularly with people who want healthy lives.",
+        "wordCount": 25,
+        "vi": "Tôi tham gia CLB Thể thao vì tôi đam mê chơi bóng đá. Ngoài ra, tôi thích tập luyện đều đặn cùng những người mong muốn cuộc sống khỏe mạnh."
       },
       "part3": [
         {
@@ -4889,10 +5315,10 @@
         {
           "question": "I like playing sports with my friend but my brother likes playing sports alone. What do you think about this issue?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **playing sports with friends** to **playing alone** because **group games** are **lively** and **motivating**. Although **exercising alone is flexible**, I still enjoy **playing with teammates** since **it builds strong communication skills**.",
-          "answer": "I prefer playing sports with friends to playing alone because group games are lively and motivating. Although exercising alone is flexible, I still enjoy playing with teammates since it builds strong communication skills.",
-          "wordCount": 33,
-          "vi": "Tôi thích chơi thể thao cùng bạn bè hơn chơi một mình vì các trò chơi nhóm sôi động và tạo động lực. Dù tập một mình linh hoạt hơn, tôi vẫn thích chơi với đồng đội vì giúp rèn kỹ năng giao tiếp tốt."
+          "answerMarkup": "I prefer **team sports** to **exercising alone** because **team sports** are **lively** and **really motivating**. Although **exercising alone** has some good points, I still enjoy **team sports** much more since **players cheer together and build strong teamwork**.",
+          "answer": "I prefer team sports to exercising alone because team sports are lively and really motivating. Although exercising alone has some good points, I still enjoy team sports much more since players cheer together and build strong teamwork.",
+          "wordCount": 37,
+          "vi": "Tôi thích thể thao đồng đội hơn tập một mình vì thể thao nhóm sôi động và tạo nhiều động lực. Dù tập một mình có điểm hay, tôi vẫn thích chơi theo đội hơn vì mọi người cổ vũ nhau và rèn tinh thần đồng đội."
         }
       ],
       "part4": {
@@ -4955,19 +5381,19 @@
       "part2": {
         "prompt": "What do you usually use your laptop for?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **use my laptop at home** **every day** because I am keen on **practicing coding**. I also enjoy **playing video games**, which helps me **relax**.",
-        "answer": "I usually use my laptop at home every day because I am keen on practicing coding. I also enjoy playing video games, which helps me relax.",
-        "wordCount": 26,
-        "vi": "Tôi thường dùng laptop ở nhà mỗi ngày vì thích luyện lập trình CNTT. Lúc rảnh rỗi, tôi cũng thích chơi trò chơi điện tử, điều này giúp tôi thư giãn."
+        "answerMarkup": "I usually **use my laptop at home** **every evening** because I am keen on **practicing coding**. I enjoy it since it helps me **study IT** and **prepare for work**.",
+        "answer": "I usually use my laptop at home every evening because I am keen on practicing coding. I enjoy it since it helps me study IT and prepare for work.",
+        "wordCount": 29,
+        "vi": "Tôi thường dùng laptop ở nhà mỗi tối vì tôi rất thích luyện lập trình. Tôi thích việc đó vì nó giúp tôi học CNTT và chuẩn bị cho công việc."
       },
       "part3": [
         {
           "question": "Do you often watch movies on your laptop or go to the theater?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **going to cinemas** to **using my laptop** because **cinemas** are **lively** and **really exciting**. Although **watching at home is cheap**, I still enjoy **cinemas** much more since **huge screens make action films amazing**.",
-          "answer": "I prefer going to cinemas to using my laptop because cinemas are lively and really exciting. Although watching at home is cheap, I still enjoy cinemas much more since huge screens make action films amazing.",
-          "wordCount": 35,
-          "vi": "Tôi thích ra rạp hơn dùng laptop vì rạp phim sôi động và rất hào hứng. Dù xem ở nhà rẻ hơn, tôi vẫn thích rạp phim hơn vì màn hình lớn làm phim hành động cực kỳ ấn tượng."
+          "answerMarkup": "I prefer **going to cinemas** to **using laptops** because **going to cinemas** is **lively** and **really exciting**. Although **using laptops** has some good points, I still enjoy **going to cinemas** much more since **huge screens make films amazing**.",
+          "answer": "I prefer going to cinemas to using laptops because going to cinemas is lively and really exciting. Although using laptops has some good points, I still enjoy going to cinemas much more since huge screens make films amazing.",
+          "wordCount": 38,
+          "vi": "Tôi thích ra rạp chiếu phim hơn dùng laptop vì không khí rạp sôi động và rất hào hứng. Dù xem bằng laptop cũng tiện, tôi vẫn thích ra rạp hơn nhiều vì màn hình lớn khiến bộ phim thật ấn tượng."
         },
         {
           "question": "I used to work on a laptop and it stopped and I lost all my notes. Tell me about a bad time with your computer?",
@@ -5063,10 +5489,10 @@
         {
           "question": "Do you like watching TV alone or with others?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **watching TV with my family** to **watching alone** because **watching together** is **warm** and **fun**. Although **watching alone is quiet**, I still enjoy **sharing shows with others** since **we talk and laugh together**.",
-          "answer": "I prefer watching TV with my family to watching alone because watching together is warm and fun. Although watching alone is quiet, I still enjoy sharing shows with others since we talk and laugh together.",
+          "answerMarkup": "I prefer **watching with family** to **watching alone** because **watching with family** is **warm** and **fun**. Although **watching alone** has some good points, I still enjoy **watching with family** much more since **we chat together**.",
+          "answer": "I prefer watching with family to watching alone because watching with family is warm and fun. Although watching alone has some good points, I still enjoy watching with family much more since we chat together.",
           "wordCount": 35,
-          "vi": "Tôi thích xem TV cùng gia đình hơn xem một mình vì cùng xem rất ấm áp và vui. Dù xem một mình yên tĩnh, tôi vẫn thích xem chung để cả nhà cùng trò chuyện và cười vui."
+          "vi": "Tôi thích xem TV cùng gia đình hơn xem một mình vì không khí gia đình ấm áp và vui vẻ. Dù xem một mình yên tĩnh, tôi vẫn thích xem cùng gia đình hơn nhiều vì mọi người trò chuyện cùng nhau."
         },
         {
           "question": "Is it good for children to watch TV programs too much?",
@@ -5137,19 +5563,19 @@
       "part2": {
         "prompt": "Why are you interested in travel?",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I love **traveling to cool cities like Da Lat** because I have a passion for **exploring nature**. Also, I enjoy **seeing new places** with friends who **love scenic outdoor trips**.",
-        "answer": "I love traveling to cool cities like Da Lat because I have a passion for exploring nature. Also, I enjoy seeing new places with friends who love scenic outdoor trips.",
-        "wordCount": 30,
-        "vi": "Tôi thích du lịch tới các thành phố mát mẻ như Đà Lạt vì đam mê khám phá thiên nhiên. Ngoài ra, tôi thích ngắm nhìn những vùng đất mới cùng bạn bè yêu thích các chuyến đi phong cảnh đẹp."
+        "answerMarkup": "I **love traveling** because I have a passion for **visiting Da Lat**. Also, I enjoy **exploring new places** with people who **love scenic trips**.",
+        "answer": "I love traveling because I have a passion for visiting Da Lat. Also, I enjoy exploring new places with people who love scenic trips.",
+        "wordCount": 24,
+        "vi": "Tôi thích đi du lịch vì tôi đam mê ghé thăm Đà Lạt. Ngoài ra, tôi thích khám phá những địa điểm mới cùng những người yêu các chuyến đi cảnh đẹp."
       },
       "part3": [
         {
           "question": "Tell me a time you had a trip in bad weather.",
           "templateTag": "Khung 3.4",
-          "answerMarkup": "I still remember when **I visited Da Lat in heavy rain** **last summer** while I was **with my friend Nam**. **We stayed inside a warm cafe**, so we felt **relaxed** and **still enjoyed drinking hot tea together**.",
-          "answer": "I still remember when I visited Da Lat in heavy rain last summer while I was with my friend Nam. We stayed inside a warm cafe, so we felt relaxed and still enjoyed drinking hot tea together.",
-          "wordCount": 37,
-          "vi": "Tôi vẫn nhớ mùa hè năm ngoái khi tôi đi Đà Lạt gặp mưa lớn lúc đang đi cùng Nam. Chúng tôi ngồi trong một quán cà phê ấm áp nên vẫn thấy thư thái và thích thú thưởng thức trà nóng."
+          "answerMarkup": "I still remember when **I visited Da Lat in heavy rain** **last summer** while I was **with my friend Nam**. **We stayed inside a warm cafe**, so I felt **relaxed** and **still enjoyed hot tea**.",
+          "answer": "I still remember when I visited Da Lat in heavy rain last summer while I was with my friend Nam. We stayed inside a warm cafe, so I felt relaxed and still enjoyed hot tea.",
+          "wordCount": 35,
+          "vi": "Tôi vẫn nhớ mùa hè năm ngoái khi đi Đà Lạt gặp mưa lớn lúc đang đi cùng bạn Nam. Chúng tôi ngồi trong quán cà phê ấm áp nên tôi thấy thư thái và vẫn thích thú thưởng thức trà nóng."
         },
         {
           "question": "Traveling a long distance by some means of transportation is not good for the environment? Do you agree?",
@@ -5228,10 +5654,10 @@
       "part2": {
         "prompt": "Tell me a place you often visit?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I often **visit the city park in Hanoi** because the area is **green** and **very peaceful**. I enjoy **walking there after classes**, which helps me **refresh my mind daily**.",
-        "answer": "I often visit the city park in Hanoi because the area is green and very peaceful. I enjoy walking there after classes, which helps me refresh my mind daily.",
-        "wordCount": 29,
-        "vi": "Tôi thường đến công viên thành phố ở Hà Nội vì khu vực này xanh mát và rất yên bình. Tôi thích đi bộ ở đó sau giờ học, giúp tinh thần thư thái mỗi ngày."
+        "answerMarkup": "I often visit **the city park in Hanoi** because it is **green** and **peaceful**. I often **walk there after classes**, which helps me **refresh my mind daily**.",
+        "answer": "I often visit the city park in Hanoi because it is green and peaceful. I often walk there after classes, which helps me refresh my mind daily.",
+        "wordCount": 27,
+        "vi": "Tôi thường đến công viên thành phố ở Hà Nội vì nơi này xanh mát và yên bình. Tôi thường đi dạo ở đó sau giờ học, điều này giúp tôi thư thái đầu óc."
       },
       "part3": [
         {
@@ -5319,10 +5745,10 @@
       "part2": {
         "prompt": "The last time you went for a walk?",
         "templateTag": "(2030 từ)  Khung 2C",
-        "answerMarkup": "Last weekend, I **went for a walk** **around the park with Nam** because I wanted to **enjoy fresh air**. It was **relaxing**, and it helped me **reduce study stress**.",
-        "answer": "Last weekend, I went for a walk around the park with Nam because I wanted to enjoy fresh air. It was relaxing, and it helped me reduce study stress.",
-        "wordCount": 29,
-        "vi": "Cuối tuần trước, tôi đi dạo quanh công viên cùng Nam vì muốn tận hưởng không khí trong lành. Buổi đi bộ rất thư giãn và giúp tôi giảm căng thẳng học tập."
+        "answerMarkup": "Last weekend, I **went for a walk** **around the park** because I wanted to **enjoy fresh air**. It was **relaxing**, and it helped me **reduce study stress**.",
+        "answer": "Last weekend, I went for a walk around the park because I wanted to enjoy fresh air. It was relaxing, and it helped me reduce study stress.",
+        "wordCount": 27,
+        "vi": "Cuối tuần trước, tôi đã đi dạo quanh công viên vì muốn tận hưởng không khí trong lành. Việc đó thật thư giãn và đã giúp tôi giảm bớt căng thẳng học tập."
       },
       "part3": [
         {
@@ -5410,10 +5836,10 @@
       "part2": {
         "prompt": "Tell me about the last time you wrote something.",
         "templateTag": "(2030 từ)  Khung 2C",
-        "answerMarkup": "Last weekend, I **wrote a long email** **to my friend Nam** because I wanted to **share university news**. It was **easy**, and it helped me **practice my English writing**.",
-        "answer": "Last weekend, I wrote a long email to my friend Nam because I wanted to share university news. It was easy, and it helped me practice my English writing.",
-        "wordCount": 29,
-        "vi": "Cuối tuần trước, tôi đã viết một email dài cho bạn Nam vì muốn chia sẻ tin tức đại học. Việc viết khá dễ và giúp tôi luyện tập kỹ năng viết tiếng Anh."
+        "answerMarkup": "Last weekend, I **wrote a long email** **to my friend Nam** because I wanted to **share university news**. It was **easy**, and it helped me **practice English writing**.",
+        "answer": "Last weekend, I wrote a long email to my friend Nam because I wanted to share university news. It was easy, and it helped me practice English writing.",
+        "wordCount": 28,
+        "vi": "Cuối tuần trước, tôi đã viết một email dài cho bạn Nam vì muốn chia sẻ tin tức đại học. Việc đó khá dễ dàng và đã giúp tôi luyện viết tiếng Anh."
       },
       "part3": [
         {
@@ -5501,19 +5927,19 @@
       "part2": {
         "prompt": "When was the last time you went shopping for clothes?",
         "templateTag": "(2030 từ)  Khung 2C",
-        "answerMarkup": "Last weekend, I **bought a red shirt** **at a local mall** because I needed **neat clothes for university**. It was **comfortable**, and it helped me **feel much more confident**.",
-        "answer": "Last weekend, I bought a red shirt at a local mall because I needed neat clothes for university. It was comfortable, and it helped me feel much more confident.",
-        "wordCount": 29,
-        "vi": "Cuối tuần trước, tôi mua một chiếc áo sơ mi đỏ ở trung tâm thương mại địa phương vì cần trang phục gọn gàng đi học. Áo rất thoải mái và giúp tôi tự tin hơn nhiều."
+        "answerMarkup": "Last weekend, I **bought a red shirt** **at a local mall** because I wanted to **wear smart clothes**. It was **comfortable**, and it helped me **feel more confident**.",
+        "answer": "Last weekend, I bought a red shirt at a local mall because I wanted to wear smart clothes. It was comfortable, and it helped me feel more confident.",
+        "wordCount": 28,
+        "vi": "Cuối tuần trước, tôi đã mua một chiếc áo sơ mi đỏ ở trung tâm thương mại vì muốn mặc đồ lịch sự. Áo rất thoải mái và giúp tôi thấy tự tin hơn."
       },
       "part3": [
         {
           "question": "Some people like to buy clothes to try on themselves. Some prefer to buy online. How do you like it and why?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **buying clothes in stores** to **shopping online** because **in-store shopping** is **safe** and **accurate**. Although **buying online saves travel time**, I still enjoy **visiting shops** since **I can check fabric quality and try sizes**.",
-          "answer": "I prefer buying clothes in stores to shopping online because in-store shopping is safe and accurate. Although buying online saves travel time, I still enjoy visiting shops since I can check fabric quality and try sizes.",
-          "wordCount": 36,
-          "vi": "Tôi thích mua quần áo tại cửa hàng hơn mua online vì mua trực tiếp an toàn và chính xác. Dù mua online tiết kiệm thời gian đi lại, tôi vẫn thích đến tiệm để kiểm tra chất vải và thử cỡ."
+          "answerMarkup": "I prefer **in-store shopping** to **online shopping** because **in-store shopping** is **safe** and **accurate**. Although **online shopping** has some good points, I still enjoy **in-store shopping** much more since **I check quality and try sizes**.",
+          "answer": "I prefer in-store shopping to online shopping because in-store shopping is safe and accurate. Although online shopping has some good points, I still enjoy in-store shopping much more since I check quality and try sizes.",
+          "wordCount": 35,
+          "vi": "Tôi thích mua sắm tại cửa hàng hơn mua online vì mua trực tiếp an toàn và chọn chuẩn hơn. Dù mua online tiết kiệm thời gian, tôi vẫn thích ra cửa hàng hơn nhiều vì tự tay kiểm tra chất liệu và thử đúng cỡ."
         },
         {
           "question": "Hi! Why did you decide to join the club?",
@@ -5592,10 +6018,10 @@
       "part2": {
         "prompt": "When do you usually have to come into contact with English?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **come into contact with English** **every day at university** because **my IT textbooks use English**. I also **watch tech videos at night**, which helps me **improve fast**.",
-        "answer": "I usually come into contact with English every day at university because my IT textbooks use English. I also watch tech videos at night, which helps me improve fast.",
+        "answerMarkup": "I usually **come into contact with English** **at university** because I am keen on **reading IT documents**. I enjoy it since it helps me **study well** and **grow confident**.",
+        "answer": "I usually come into contact with English at university because I am keen on reading IT documents. I enjoy it since it helps me study well and grow confident.",
         "wordCount": 29,
-        "vi": "Tôi thường tiếp xúc với tiếng Anh mỗi ngày ở trường đại học vì giáo trình CNTT dùng tiếng Anh. Tôi cũng xem video công nghệ vào buổi tối, giúp tiến bộ nhanh chóng."
+        "vi": "Tôi thường tiếp xúc với tiếng Anh ở trường đại học vì tôi thích đọc tài liệu CNTT. Tôi thích điều đó vì nó giúp tôi học tốt và tự tin hơn."
       },
       "part3": [
         {
@@ -5683,10 +6109,10 @@
       "part2": {
         "prompt": "When do you usually use English?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **use English on weekdays** **when I read coding materials** for **university classes**. In the evening, I also enjoy **chatting in clubs**, which helps me **speak more fluently**.",
-        "answer": "I usually use English on weekdays when I read coding materials for university classes. In the evening, I also enjoy chatting in clubs, which helps me speak more fluently.",
-        "wordCount": 29,
-        "vi": "Tôi thường dùng tiếng Anh các ngày trong tuần khi đọc tài liệu lập trình cho các môn đại học. Buổi tối, tôi cũng thích trò chuyện ở CLB để nói trôi chảy hơn."
+        "answerMarkup": "I usually **use English at university** **on weekdays** because I am keen on **reading coding materials**. I enjoy it since it helps me **study well** and **grow confident**.",
+        "answer": "I usually use English at university on weekdays because I am keen on reading coding materials. I enjoy it since it helps me study well and grow confident.",
+        "wordCount": 28,
+        "vi": "Tôi thường dùng tiếng Anh ở đại học vào các ngày trong tuần vì tôi thích đọc tài liệu lập trình. Tôi thích điều đó vì nó giúp tôi học tốt và tự tin hơn."
       },
       "part3": [
         {
@@ -5774,10 +6200,10 @@
       "part2": {
         "prompt": "What do you like doing when you spend time outdoors?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "When I **spend time outdoors**, I enjoy **playing football in parks** **with Nam** because it is **exciting**. I also love **breathing fresh air**, which helps me **stay healthy daily**.",
-        "answer": "When I spend time outdoors, I enjoy playing football in parks with Nam because it is exciting. I also love breathing fresh air, which helps me stay healthy daily.",
-        "wordCount": 29,
-        "vi": "Khi dành thời gian ngoài trời, tôi thích đá bóng ở công viên cùng Nam vì rất hào hứng. Tôi cũng thích hít thở không khí trong lành giúp khỏe mạnh mỗi ngày."
+        "answerMarkup": "I usually **play football in parks** **on weekends** because I am keen on **working out outdoors**. I enjoy it since it helps me **stay healthy** and **feel relaxed**.",
+        "answer": "I usually play football in parks on weekends because I am keen on working out outdoors. I enjoy it since it helps me stay healthy and feel relaxed.",
+        "wordCount": 28,
+        "vi": "Tôi thường đá bóng ở công viên vào cuối tuần vì tôi thích tập luyện ngoài trời. Tôi thích điều đó vì nó giúp tôi khỏe mạnh và cảm thấy thư thái."
       },
       "part3": [
         {
@@ -5865,19 +6291,19 @@
       "part2": {
         "prompt": "Which walking route would you recommend?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I would recommend **walking around Hoan Kiem Lake in Hanoi** because the route is **flat**, **green**, and **safe**. I often **walk there after classes** so that **I relax daily**.",
-        "answer": "I would recommend walking around Hoan Kiem Lake in Hanoi because the route is flat, green, and safe. I often walk there after classes so that I relax daily.",
-        "wordCount": 29,
-        "vi": "Tôi muốn gợi ý cung đường đi bộ quanh hồ Hoàn Kiếm ở Hà Nội vì đường bằng phẳng, xanh mát và an toàn. Tôi thường đi dạo ở đó sau giờ học để thư giãn mỗi ngày."
+        "answerMarkup": "I recommend **Hoan Kiem Lake in Hanoi** because it is **green** and **peaceful**. I often **walk there after classes**, which helps me **refresh my mind daily**.",
+        "answer": "I recommend Hoan Kiem Lake in Hanoi because it is green and peaceful. I often walk there after classes, which helps me refresh my mind daily.",
+        "wordCount": 26,
+        "vi": "Tôi gợi ý cung đường quanh Hồ Hoàn Kiếm ở Hà Nội vì nơi này xanh mát và yên bình. Tôi thường đi dạo sau giờ học để đầu óc thư thái mỗi ngày."
       },
       "part3": [
         {
           "question": "I want to start walking to work twice a week. What should I prepare?",
           "templateTag": "Khung 3.1",
-          "answerMarkup": "If I were you, I would **wear soft running shoes** because they **protect your feet** and **make walking comfortable**. Also, it is a good idea to **pack water** and **leave ten minutes early**.",
-          "answer": "If I were you, I would wear soft running shoes because they protect your feet and make walking comfortable. Also, it is a good idea to pack water and leave ten minutes early.",
-          "wordCount": 33,
-          "vi": "Nếu là bạn, tôi sẽ đi giày chạy bộ êm vì bảo vệ chân và giúp đi lại thoải mái. Ngoài ra, mang theo nước và xuất phát sớm 10 phút là ý hay."
+          "answerMarkup": "If I were you, I would **wear soft running shoes** because they are **light** and **safe for long walks**. Also, it is a good idea to **pack water** so that you can **stay refreshed**.",
+          "answer": "If I were you, I would wear soft running shoes because they are light and safe for long walks. Also, it is a good idea to pack water so that you can stay refreshed.",
+          "wordCount": 34,
+          "vi": "Nếu là bạn, tôi sẽ đi giày chạy bộ êm vì chúng nhẹ và an toàn cho những quãng đi bộ dài. Ngoài ra, mang theo nước là ý hay để bạn luôn sảng khoái."
         },
         {
           "question": "I got lost during a countryside walk. Tell me about a problem you had on a walk.",
@@ -5956,10 +6382,10 @@
       "part2": {
         "prompt": "Describe a healthy habit you started recently.",
         "templateTag": "(2030 từ)  Khung 2C",
-        "answerMarkup": "I have recently started **working out every morning with Nam**. I enjoy it because it helps me **build good strength** and **reduce study stress** every day.",
-        "answer": "I have recently started working out every morning with Nam. I enjoy it because it helps me build good strength and reduce study stress every day.",
-        "wordCount": 26,
-        "vi": "Gần đây tôi mới bắt đầu tập thể dục mỗi sáng cùng Nam. Tôi thích thói quen này vì nó giúp tôi rèn sức khỏe tốt và giảm căng thẳng học tập mỗi ngày."
+        "answerMarkup": "I have recently started **working out with Nam** **every morning**. I enjoy it because it helps me **build good strength** and **reduce study stress daily**.",
+        "answer": "I have recently started working out with Nam every morning. I enjoy it because it helps me build good strength and reduce study stress daily.",
+        "wordCount": 25,
+        "vi": "Gần đây tôi mới bắt đầu tập thể dục cùng Nam mỗi sáng. Tôi thích thói quen này vì nó giúp tôi tăng sức bền và giảm căng thẳng học tập hằng ngày."
       },
       "part3": [
         {
@@ -6047,19 +6473,19 @@
       "part2": {
         "prompt": "Which technological device is most useful to you, and how does it help you in your daily life?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "My **most useful device is my laptop** because it is **fast** and **easy to carry**. I use it every day to **code IT projects** and **study English lessons online**.",
-        "answer": "My most useful device is my laptop because it is fast and easy to carry. I use it every day to code IT projects and study English lessons online.",
-        "wordCount": 29,
-        "vi": "Thiết bị hữu ích nhất với tôi là chiếc laptop vì nó nhanh và dễ mang theo. Tôi dùng nó hằng ngày để lập trình các dự án CNTT và học tiếng Anh trực tuyến."
+        "answerMarkup": "My most useful device is **my personal laptop** because it is **fast** and **useful**. I often **code IT projects**, which helps me **study faster and work well**.",
+        "answer": "My most useful device is my personal laptop because it is fast and useful. I often code IT projects, which helps me study faster and work well.",
+        "wordCount": 27,
+        "vi": "Thiết bị hữu ích nhất với tôi là chiếc laptop cá nhân vì nó nhanh và rất tiện dụng. Tôi thường lập trình dự án CNTT, điều này giúp tôi học nhanh và làm việc hiệu quả."
       },
       "part3": [
         {
           "question": "Tell me about a time you helped your grandparents or an older relative use technology. What did you help them do?",
           "templateTag": "Khung 3.4",
-          "answerMarkup": "I still remember when **I taught my grandpa how to make video calls** **last month** while I was **at home with my family**. **I wrote large simple phone steps**, so **he understood quickly**.",
-          "answer": "I still remember when I taught my grandpa how to make video calls last month while I was at home with my family. I wrote large simple phone steps, so he understood quickly.",
+          "answerMarkup": "I still remember when **I taught my grandpa video calls** **last month** while I was **at home with family**. **I wrote simple large-font steps**, so I felt **proud** and **my grandpa smiled happily**.",
+          "answer": "I still remember when I taught my grandpa video calls last month while I was at home with family. I wrote simple large-font steps, so I felt proud and my grandpa smiled happily.",
           "wordCount": 33,
-          "vi": "Tôi vẫn nhớ tháng trước khi tôi dạy ông nội cách gọi video lúc đang ở nhà cùng gia đình. Tôi viết các bước dùng điện thoại chữ to đơn giản nên ông hiểu rất nhanh."
+          "vi": "Tôi vẫn nhớ tháng trước khi tôi dạy ông nội gọi video lúc đang ở nhà cùng gia đình. Tôi viết từng bước đơn giản cỡ chữ lớn nên tôi rất tự hào và ông tôi cười thật tươi."
         },
         {
           "question": "How did the person you helped react, and how did the experience make you feel?",
@@ -6138,10 +6564,10 @@
       "part2": {
         "prompt": "What is your reason for joining the club?",
         "templateTag": "(2030 từ)  Khung 2A",
-        "answerMarkup": "I joined the **Community Club** because I have a passion for **helping local people**. Also, I enjoy **doing group projects** with members who **care about our city**.",
-        "answer": "I joined the Community Club because I have a passion for helping local people. Also, I enjoy doing group projects with members who care about our city.",
-        "wordCount": 27,
-        "vi": "Tôi tham gia CLB Cộng đồng vì đam mê giúp đỡ người dân địa phương. Ngoài ra, tôi thích làm các dự án nhóm cùng những thành viên quan tâm đến thành phố."
+        "answerMarkup": "I want to join the **Community Club** because I have a passion for **helping local people**. Also, I enjoy **joining group projects** with people who **care about society**.",
+        "answer": "I want to join the Community Club because I have a passion for helping local people. Also, I enjoy joining group projects with people who care about society.",
+        "wordCount": 28,
+        "vi": "Tôi muốn tham gia CLB Cộng đồng vì tôi đam mê giúp đỡ người dân địa phương. Ngoài ra, tôi thích tham gia dự án nhóm cùng những người quan tâm tới xã hội."
       },
       "part3": [
         {
@@ -6229,10 +6655,10 @@
       "part2": {
         "prompt": "What do you like to do with friends and where do you go?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **meet Nam at a quiet cafe** **on weekends** because we enjoy **playing video games together**. We also **talk about university classes**, which helps me **feel relaxed**.",
-        "answer": "I usually meet Nam at a quiet cafe on weekends because we enjoy playing video games together. We also talk about university classes, which helps me feel relaxed.",
-        "wordCount": 28,
-        "vi": "Tôi thường gặp Nam ở một quán cà phê yên tĩnh vào cuối tuần vì chúng tôi thích chơi game cùng nhau. Chúng tôi cũng trò chuyện về các lớp đại học giúp tinh thần thư giãn."
+        "answerMarkup": "I usually **meet Nam at cafes** **on weekends** because I am keen on **chatting about games**. I enjoy it since it helps me **unwind** and **feel relaxed**.",
+        "answer": "I usually meet Nam at cafes on weekends because I am keen on chatting about games. I enjoy it since it helps me unwind and feel relaxed.",
+        "wordCount": 27,
+        "vi": "Tôi thường gặp Nam ở quán cà phê vào cuối tuần vì tôi thích trò chuyện về trò chơi. Tôi thích điều đó vì nó giúp tôi giải tỏa và thư giãn."
       },
       "part3": [
         {
@@ -6320,10 +6746,10 @@
       "part2": {
         "prompt": "Tell us about a natural place you recently visited and what you did there.",
         "templateTag": "(2030 từ)  Khung 2C",
-        "answerMarkup": "Last month, I **visited a green park** **in Da Lat** because I wanted to **enjoy cool nature**. I **walked under pine trees** and **took bright flower photos** with Nam.",
-        "answer": "Last month, I visited a green park in Da Lat because I wanted to enjoy cool nature. I walked under pine trees and took bright flower photos with Nam.",
-        "wordCount": 29,
-        "vi": "Tháng trước, tôi đã thăm một công viên xanh ở Đà Lạt vì muốn tận hưởng thiên nhiên mát mẻ. Tôi đi dạo dưới rừng thông và chụp những bức ảnh hoa rực rỡ cùng Nam."
+        "answerMarkup": "Last month, I **visited a green valley** **in Da Lat** because I wanted to **enjoy cool weather**. It was **peaceful**, and it helped me **refresh my mind**.",
+        "answer": "Last month, I visited a green valley in Da Lat because I wanted to enjoy cool weather. It was peaceful, and it helped me refresh my mind.",
+        "wordCount": 27,
+        "vi": "Tháng trước, tôi đã ghé thăm một thung lũng xanh ở Đà Lạt vì muốn tận hưởng thời tiết mát mẻ. Nơi đó thật yên bình và đã giúp tôi làm mới tâm trí."
       },
       "part3": [
         {
@@ -6337,10 +6763,10 @@
         {
           "question": "I want to live a greener lifestyle, but I don't know where to start. Do you have any simple advice for me?",
           "templateTag": "Khung 3.1",
-          "answerMarkup": "If I were you, I would **carry a reusable water bottle** because **reducing plastic waste is easy** and **practical**. Also, it is a good idea to **turn off unused lights** so that you **save energy daily**.",
-          "answer": "If I were you, I would carry a reusable water bottle because reducing plastic waste is easy and practical. Also, it is a good idea to turn off unused lights so that you save energy daily.",
+          "answerMarkup": "If I were you, I would **use a cloth bag** because it is **durable** and **reduces plastic waste**. Also, it is a good idea to **turn off unused lights** so that you can **save energy daily**.",
+          "answer": "If I were you, I would use a cloth bag because it is durable and reduces plastic waste. Also, it is a good idea to turn off unused lights so that you can save energy daily.",
           "wordCount": 36,
-          "vi": "Nếu là bạn, tôi sẽ mang bình nước tái sử dụng vì giảm rác thải nhựa rất dễ và thiết thực. Ngoài ra, tắt đèn khi không dùng là thói quen hay để tiết kiệm điện mỗi ngày."
+          "vi": "Nếu là bạn, tôi sẽ dùng túi vải vì nó bền và giảm rác thải nhựa. Ngoài ra, tắt đèn khi không dùng là ý hay để bạn tiết kiệm điện mỗi ngày."
         },
         {
           "question": "Our city is planning to cut down some old trees in the center to build a new shopping mall. What is your opinion on this?",
@@ -6411,10 +6837,10 @@
       "part2": {
         "prompt": "Describe your favorite painting?",
         "templateTag": "(2030 từ)  Khung 2D",
-        "answerMarkup": "I am interested in **the Mona Lisa painting** because it is **famous** and **very unique**. Whenever I look at it, I enjoy **studying its soft colors**, which helps me **relax**.",
-        "answer": "I am interested in the Mona Lisa painting because it is famous and very unique. Whenever I look at it, I enjoy studying its soft colors, which helps me relax.",
-        "wordCount": 30,
-        "vi": "Tôi rất hứng thú với bức tranh Mona Lisa vì nó nổi tiếng và rất độc đáo. Mỗi khi ngắm bức tranh, tôi thích tìm hiểu gam màu dịu nhẹ của nó, giúp tôi thư giãn."
+        "answerMarkup": "I am interested in **the Mona Lisa painting** because it is **famous** and **unique**. I often **study its warm colors**, which helps me **relax after busy school days**.",
+        "answer": "I am interested in the Mona Lisa painting because it is famous and unique. I often study its warm colors, which helps me relax after busy school days.",
+        "wordCount": 28,
+        "vi": "Tôi rất hứng thú với bức tranh Mona Lisa vì nó nổi tiếng và độc đáo. Tôi thường ngắm những gam màu ấm của nó, điều này giúp tôi thư giãn sau những ngày học bận rộn."
       },
       "part3": [
         {
@@ -6436,10 +6862,10 @@
         {
           "question": "Should people learn to draw by reading books or at a local college?",
           "templateTag": "Khung 3.3",
-          "answerMarkup": "I prefer **taking local college classes** to **reading books alone** because **college classes** are **clear** and **practical**. Although **books explain basic steps**, I still enjoy **learning with teachers** since **they correct drawing mistakes quickly**.",
-          "answer": "I prefer taking local college classes to reading books alone because college classes are clear and practical. Although books explain basic steps, I still enjoy learning with teachers since they correct drawing mistakes quickly.",
-          "wordCount": 34,
-          "vi": "Tôi thích học lớp vẽ ở trường cao đẳng địa phương hơn tự đọc sách vì lớp học rõ ràng và thực tế. Dù sách hướng dẫn các bước cơ bản, tôi vẫn thích học cùng thầy cô vì được sửa lỗi nhanh chóng."
+          "answerMarkup": "I prefer **college classes** to **reading alone** because **college classes** are **clear** and **practical**. Although **reading alone** has some good points, I still enjoy **college classes** much more since **teachers explain steps and fix mistakes**.",
+          "answer": "I prefer college classes to reading alone because college classes are clear and practical. Although reading alone has some good points, I still enjoy college classes much more since teachers explain steps and fix mistakes.",
+          "wordCount": 35,
+          "vi": "Tôi thích học lớp cao đẳng hơn tự đọc sách vì lớp học dễ hiểu và thực tế. Dù tự đọc sách có ích, tôi vẫn thích học tại lớp hơn nhiều vì thầy cô hướng dẫn từng bước và sửa lỗi cho học viên."
         }
       ],
       "part4": {

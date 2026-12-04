@@ -62,10 +62,13 @@ export interface TopicVariant {
 }
 
 function formatClubTitle(raw: string): string {
-  const cleaned = raw.replace(/\(Bộ đề #\d+\)/i, "").trim();
+  const cleaned = raw
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[–-]\s*THÁNG\s*\d+/gi, "")
+    .trim();
   return cleaned
     .toLowerCase()
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    .replace(/(?:^|\s)\S/g, (ch) => ch.toUpperCase());
 }
 
 export function buildTopicVariants(
