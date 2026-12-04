@@ -549,6 +549,139 @@ const templates = parseCoreTemplates(templatesPath);
 const originalMap = fs.existsSync(origPath) ? parseOriginalPrompts(origPath) : {};
 const sets = parseSolvedSets(WRITING_DIR, originalMap);
 
+// Attach authentic English sample prompts + Vietnamese translations + exam clues to all Part 2-4 templates
+const trPath = path.join(ROOT, "src", "data", "promptTranslations.json");
+const trMap = fs.existsSync(trPath) ? JSON.parse(fs.readFileSync(trPath, "utf-8")) : {};
+const setById = new Map(sets.map((s) => [s.id, s]));
+
+const SAMPLE_PROMPT_SPEC = {
+  "P2-2A": {
+    setId: 2,
+    kind: "p2",
+    clues: "Why do you want to join / Why did you join / Why are you interested in / What is your reason for joining",
+  },
+  "P2-2B": {
+    setId: 31,
+    kind: "p2",
+    clues: "When / Where / How often do you... / Do you usually... / What do you usually use ... for?",
+  },
+  "P2-2B-LICH": {
+    setId: 7,
+    kind: "p2",
+    clues: "What days and times can you join / attend courses / classes suitable for you?",
+  },
+  "P2-2C": {
+    setId: 14,
+    kind: "p2",
+    clues: "the last time you... / When was the last time... / recently visited (Quá khứ) · started recently (HTHT → HTĐ)",
+  },
+  "P2-2D": {
+    setId: 1,
+    kind: "p2",
+    clues: "Tell me a... / Describe where you live / favorite... / Which ... do you like / recommend / most useful?",
+  },
+  "P3-3_1": {
+    setId: 1,
+    kind: "p3",
+    idx: 1,
+    clues: "give me some advice / What would you suggest? / Can you suggest? / tips / solutions / How can I...?",
+  },
+  "P3-3_2": {
+    setId: 2,
+    kind: "p3",
+    idx: 2,
+    clues: "Do you agree? / What is your opinion? / What do you think about this? / Is this a good idea? / Do you think...?",
+  },
+  "P3-3_3": {
+    setId: 36,
+    kind: "p3",
+    idx: 1,
+    clues: "Do you prefer A or B? / Should we A or B? / A or B, which do you prefer? / Some people like A, some prefer B",
+  },
+  "P3-3_4": {
+    setId: 13,
+    kind: "p3",
+    idx: 1,
+    clues: "Tell me about a time... / Can you remember the first time... / The last time... / memories / a bad time / a problem",
+  },
+  "P3-3_5": {
+    setId: 2,
+    kind: "p3",
+    idx: 0,
+    clues: "What about you? / When / Where / How often? / How do you feel about...? / Describe... / skills needed",
+  },
+  "P4-KB1-FRIEND": {
+    setId: 1,
+    kind: "p4f",
+    clues: "invite an artist / hold an event / attract young and elderly members / lecture / exhibition / talk show",
+  },
+  "P4-KB1-MANAGER": {
+    setId: 1,
+    kind: "p4m",
+    clues: "invite an artist / hold an event / attract young and elderly members / lecture / exhibition / talk show",
+  },
+  "P4-KB2-FRIEND": {
+    setId: 10,
+    kind: "p4f",
+    clues: "canceled / rescheduled / fees won't be refunded / closed / complaints / cut costs / repair",
+  },
+  "P4-KB2-MANAGER": {
+    setId: 10,
+    kind: "p4m",
+    clues: "canceled / rescheduled / fees won't be refunded / closed / complaints / cut costs / repair",
+  },
+  "P4-KB3-FRIEND": {
+    setId: 25,
+    kind: "p4f",
+    clues: "two proposals / option 1 ... option 2 ... / OR / mountains or the coast / increase 50% or sponsorship",
+  },
+  "P4-KB3-MANAGER": {
+    setId: 25,
+    kind: "p4m",
+    clues: "two proposals / option 1 ... option 2 ... / OR / mountains or the coast / increase 50% or sponsorship",
+  },
+  "P4-KB4-FRIEND": {
+    setId: 8,
+    kind: "p4f",
+    clues: "volunteers / ongoing projects / creative ideas / improve / attract more members / encourage",
+  },
+  "P4-KB4-MANAGER": {
+    setId: 8,
+    kind: "p4m",
+    clues: "volunteers / ongoing projects / creative ideas / improve / attract more members / encourage",
+  },
+};
+
+for (const tpl of templates) {
+  const spec = SAMPLE_PROMPT_SPEC[tpl.id];
+  if (!spec) continue;
+  const s = setById.get(spec.setId);
+  if (!s) continue;
+
+  const setRef = `Đề ${s.code} · ${s.title}${spec.kind === "p3" ? ` (Câu ${spec.idx + 1})` : ""}`;
+  let promptEn = "";
+  let noticeEn = "";
+  if (spec.kind === "p2") {
+    promptEn = s.part2.prompt;
+  } else if (spec.kind === "p3") {
+    promptEn = s.part3[spec.idx]?.question || "";
+  } else if (spec.kind === "p4f") {
+    noticeEn = s.part4.notice || "";
+    promptEn = s.part4.friendPrompt || "";
+  } else if (spec.kind === "p4m") {
+    noticeEn = s.part4.notice || "";
+    promptEn = s.part4.managerPrompt || "";
+  }
+
+  tpl.samplePrompt = {
+    setRef,
+    ...(noticeEn ? { noticeEn, noticeVi: trMap[noticeEn.trim()] || "" } : {}),
+    promptEn,
+    promptVi: trMap[promptEn.trim()] || "",
+    clues: spec.clues,
+  };
+}
+
 const payload = {
   generatedAt: new Date().toISOString(),
   stats: {

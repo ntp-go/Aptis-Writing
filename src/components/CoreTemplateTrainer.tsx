@@ -12,17 +12,20 @@ import {
   CopyCheck,
   Loader2,
   AlertTriangle,
+  Languages,
 } from "lucide-react";
 import type {
+  AptisSet,
   CoreTemplate,
   GradeResult,
   GradingMode,
+  SamplePromptInfo,
   SupportLevel,
   TaskKind,
   UserProgressStore,
 } from "../types";
 import { countWords, gradeHybridBatch } from "../utils/grader";
-import { buildFillInHint, parseBoldMarkup } from "../utils/hints";
+import { buildFillInHint, lookupPromptVi, parseBoldMarkup } from "../utils/hints";
 import { getStatus } from "../utils/storage";
 import { WordCounterBadge } from "./WordCounterBadge";
 import { GradeReport } from "./GradeReport";
@@ -30,6 +33,7 @@ import { GradeStatusBadge, GradingModeToggle } from "./GradingModeToggle";
 
 interface Props {
   templates: CoreTemplate[];
+  sets: AptisSet[];
   progress: UserProgressStore;
   selectedId: string;
   gradingMode: GradingMode;
@@ -44,6 +48,134 @@ interface Props {
     lastP1Drafts?: string[]
   ) => void;
   onJumpToSet: (setId: number) => void;
+}
+
+export interface TopicVariant {
+  key: string;
+  setId?: number;
+  chipLabel: string;
+  dropdownLabel: string;
+  samplePrompt?: SamplePromptInfo;
+  practiceMarkup?: string;
+  practiceTarget: string;
+  vi: string;
+}
+
+function formatClubTitle(raw: string): string {
+  const cleaned = raw.replace(/\(Bộ đề #\d+\)/i, "").trim();
+  return cleaned
+    .toLowerCase()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+export function buildTopicVariants(
+  tpl: CoreTemplate,
+  sets: AptisSet[]
+): TopicVariant[] {
+  const defaultVariant: TopicVariant = {
+    key: "default",
+    chipLabel: "Mẫu gốc khung",
+    dropdownLabel: `Mẫu chuẩn gốc (${tpl.code})`,
+    samplePrompt: tpl.samplePrompt,
+    practiceMarkup: tpl.practiceMarkup,
+    practiceTarget: tpl.practiceTarget,
+    vi: tpl.vi,
+  };
+
+  if (tpl.part === 1 || tpl.appliedSets.length === 0) {
+    return [defaultVariant];
+  }
+
+  const setById = new Map(sets.map((s) => [s.id, s]));
+  const variants: TopicVariant[] = [defaultVariant];
+  const clues = tpl.samplePrompt?.clues || tpl.subtitle || "";
+
+  for (const setId of tpl.appliedSets) {
+    const s = setById.get(setId);
+    if (!s) continue;
+    const clubName = formatClubTitle(s.title);
+
+    if (tpl.part === 2) {
+      variants.push({
+        key: `set:${s.id}`,
+        setId: s.id,
+        chipLabel: `${s.code} · ${clubName}`,
+        dropdownLabel: `${s.code} · ${clubName} — "${s.part2.prompt.slice(0, 48)}${s.part2.prompt.length > 48 ? "..." : ""}"`,
+        samplePrompt: {
+          setRef: `${s.code} · ${s.title}`,
+          promptEn: s.part2.prompt,
+          promptVi: lookupPromptVi(s.part2.prompt) || "",
+          clues,
+        },
+        practiceMarkup: s.part2.answerMarkup,
+        practiceTarget: s.part2.answer,
+        vi: s.part2.vi,
+      });
+    } else if (tpl.part === 3) {
+      const codeNum = tpl.id.replace("P3-", "").replace("_", ".");
+      const matching = s.part3
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => (q.templateTag || "").includes(codeNum));
+      const targets = matching.length > 0 ? matching : s.part3.map((q, idx) => ({ q, idx })).slice(0, 1);
+
+      for (const { q, idx } of targets) {
+        const suffix = targets.length > 1 ? ` (Câu ${idx + 1})` : "";
+        variants.push({
+          key: `set:${s.id}:q${idx}`,
+          setId: s.id,
+          chipLabel: `${s.code} · ${clubName}${suffix}`,
+          dropdownLabel: `${s.code} · ${clubName}${suffix} — "${q.question.slice(0, 44)}${q.question.length > 44 ? "..." : ""}"`,
+          samplePrompt: {
+            setRef: `${s.code} · ${s.title} (Câu ${idx + 1})`,
+            promptEn: q.question,
+            promptVi: lookupPromptVi(q.question) || "",
+            clues,
+          },
+          practiceMarkup: q.answerMarkup,
+          practiceTarget: q.answer,
+          vi: q.vi,
+        });
+      }
+    } else if (tpl.part === "4-friend") {
+      variants.push({
+        key: `set:${s.id}`,
+        setId: s.id,
+        chipLabel: `${s.code} · ${clubName}`,
+        dropdownLabel: `${s.code} · ${clubName} (${s.part4.scenarioTag || "Email Bạn"})`,
+        samplePrompt: {
+          setRef: `${s.code} · ${s.title}`,
+          noticeEn: s.part4.notice,
+          noticeVi: lookupPromptVi(s.part4.notice) || "",
+          promptEn: s.part4.friendPrompt,
+          promptVi: lookupPromptVi(s.part4.friendPrompt) || "",
+          clues,
+        },
+        practiceMarkup: s.part4.friend.answerMarkup,
+        practiceTarget: s.part4.friend.answer,
+        vi: s.part4.friend.vi,
+      });
+    } else if (tpl.part === "4-manager") {
+      variants.push({
+        key: `set:${s.id}`,
+        setId: s.id,
+        chipLabel: `${s.code} · ${clubName}`,
+        dropdownLabel: `${s.code} · ${clubName} (${s.part4.scenarioTag || "Email Quản lý"})`,
+        samplePrompt: {
+          setRef: `${s.code} · ${s.title}`,
+          noticeEn: s.part4.notice,
+          noticeVi: lookupPromptVi(s.part4.notice) || "",
+          promptEn: s.part4.managerPrompt,
+          promptVi: lookupPromptVi(s.part4.managerPrompt) || "",
+          clues,
+        },
+        practiceMarkup: s.part4.manager.answerMarkup,
+        practiceTarget: s.part4.manager.answer,
+        vi: s.part4.manager.vi,
+      });
+    }
+  }
+
+  return variants;
 }
 
 const PART_FILTERS: Array<{ id: string; label: string }> = [
@@ -69,6 +201,7 @@ function statusLabel(status: "not_started" | "practicing" | "mastered") {
 
 export function CoreTemplateTrainer({
   templates,
+  sets,
   progress,
   selectedId,
   gradingMode,
@@ -81,10 +214,23 @@ export function CoreTemplateTrainer({
   const [support, setSupport] = useState<SupportLevel>("shadow");
   const [showRef, setShowRef] = useState(false);
   const [showViInExam, setShowViInExam] = useState(true);
+  const [showPromptVi, setShowPromptVi] = useState(true);
+  const [selectedTopicKey, setSelectedTopicKey] = useState("default");
+  const [topicDrafts, setTopicDrafts] = useState<Record<string, string>>({});
 
   const current = useMemo(
     () => templates.find((t) => t.id === selectedId) || templates[0],
     [templates, selectedId]
+  );
+
+  const topicVariants = useMemo(
+    () => buildTopicVariants(current, sets),
+    [current, sets]
+  );
+
+  const activePractice = useMemo(
+    () => topicVariants.find((v) => v.key === selectedTopicKey) || topicVariants[0],
+    [topicVariants, selectedTopicKey]
   );
 
   // Typing states
@@ -101,6 +247,7 @@ export function CoreTemplateTrainer({
     setSingleResult(null);
     setP1Results(null);
     setGradeNotice(null);
+    setSelectedTopicKey("default");
     if (current.part === 1 && current.p1Items) {
       const initial = current.p1Items.map(
         (_, i) => saved?.lastP1Drafts?.[i] ?? ""
@@ -108,10 +255,30 @@ export function CoreTemplateTrainer({
       setP1Inputs(initial);
       setTextInput("");
     } else {
-      setTextInput(saved?.lastDraft ?? "");
+      setTextInput(topicDrafts[`${current.id}::default`] ?? saved?.lastDraft ?? "");
       setP1Inputs([]);
     }
   }, [current.id]);
+
+  const handleSelectTopic = (nextKey: string) => {
+    if (nextKey === selectedTopicKey) return;
+    setTopicDrafts((prev) => ({
+      ...prev,
+      [`${current.id}::${selectedTopicKey}`]: textInput,
+    }));
+    setSelectedTopicKey(nextKey);
+    setSingleResult(null);
+    setGradeNotice(null);
+    setTextInput(topicDrafts[`${current.id}::${nextKey}`] ?? "");
+  };
+
+  const handleTextChange = (nextText: string) => {
+    setTextInput(nextText);
+    setTopicDrafts((prev) => ({
+      ...prev,
+      [`${current.id}::${activePractice.key}`]: nextText,
+    }));
+  };
 
   const filteredTemplates = useMemo(() => {
     return templates.filter((t) => {
@@ -135,19 +302,22 @@ export function CoreTemplateTrainer({
     setIsGrading(true);
     setGradeNotice(null);
     try {
+      const questionContext =
+        activePractice.samplePrompt?.promptEn ||
+        `${current.title} (${activePractice.vi})`;
       const batch = await gradeHybridBatch(
         [
           {
-            id: current.id,
+            id: `${current.id}:${activePractice.key}`,
             taskType: getTaskKind(current.part),
-            question: `${current.title} (${current.vi})`,
-            expected: current.practiceTarget,
+            question: questionContext,
+            expected: activePractice.practiceTarget,
             userAnswer: textInput,
           },
         ],
         gradingMode
       );
-      const res = batch.results[current.id];
+      const res = batch.results[`${current.id}:${activePractice.key}`];
       if (!res) return;
       setSingleResult(res);
       setGradeNotice(batch.notice ?? null);
@@ -156,7 +326,7 @@ export function CoreTemplateTrainer({
         res.accuracy,
         res.formatErrorCount,
         res.mistakes,
-        textInput,
+        activePractice.key === "default" ? textInput : undefined,
         undefined
       );
     } finally {
@@ -213,13 +383,13 @@ export function CoreTemplateTrainer({
     if (current.part === 1 && current.p1Items) {
       setP1Inputs(current.p1Items.map(() => ""));
     } else {
-      setTextInput("");
+      handleTextChange("");
     }
   };
 
   const fillInText = useMemo(
-    () => buildFillInHint(current.practiceTarget),
-    [current.practiceTarget]
+    () => buildFillInHint(activePractice.practiceTarget),
+    [activePractice.practiceTarget]
   );
 
   const p1GroupAvg = useMemo(() => {
@@ -380,23 +550,52 @@ export function CoreTemplateTrainer({
             </div>
           </div>
 
-          {/* Applied sets quick pills */}
-          {current.appliedSets.length > 0 && (
-            <div className="row-gap small">
-              <span className="muted" style={{ fontWeight: 600 }}>
-                Áp dụng cho {current.appliedSets.length} đề:
-              </span>
-              {current.appliedSets.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  className="chip"
-                  title={`Chuyển sang thi thử Đề #${String(n).padStart(2, "0")}`}
-                  onClick={() => onJumpToSet(n)}
-                >
-                  #{String(n).padStart(2, "0")}
-                </button>
-              ))}
+          {/* Inline Topic / Club Switcher inside CoreTemplateTrainer */}
+          {current.part !== 1 && topicVariants.length > 1 && (
+            <div className="topic-picker-box">
+              <div className="row-between">
+                <span className="small" style={{ fontWeight: 700 }}>
+                  Chọn chủ đề / CLB để thử trực tiếp trên khung {current.code} ({current.appliedSets.length} đề):
+                </span>
+                <div className="row-gap">
+                  <select
+                    className="topic-select"
+                    aria-label="Chọn chủ đề luyện theo khung"
+                    value={activePractice.key}
+                    onChange={(e) => handleSelectTopic(e.target.value)}
+                  >
+                    {topicVariants.map((v) => (
+                      <option key={v.key} value={v.key}>
+                        {v.dropdownLabel}
+                      </option>
+                    ))}
+                  </select>
+                  {activePractice.setId !== undefined && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      title={`Chuyển sang làm cả Đề #${String(activePractice.setId).padStart(2, "0")} ở tab Thi thử 47 Đề`}
+                      onClick={() => onJumpToSet(activePractice.setId!)}
+                    >
+                      Mở Đề #{String(activePractice.setId).padStart(2, "0")} thi thử{" "}
+                      <ArrowRight size={13} />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="topic-pills-wrap">
+                {topicVariants.map((v) => (
+                  <button
+                    key={v.key}
+                    type="button"
+                    className={`topic-chip ${activePractice.key === v.key ? "active" : ""}`}
+                    onClick={() => handleSelectTopic(v.key)}
+                  >
+                    {v.chipLabel}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
@@ -632,12 +831,62 @@ export function CoreTemplateTrainer({
         ) : (
           /* PART 2, 3, 4 PRACTICE CARD */
           <div className="card card-pad stack-md">
+            {/* Authentic Sample English Prompt + Vietnamese Reading Aid */}
+            {activePractice.samplePrompt && (
+              <div className="prompt-sample-card">
+                <div className="row-between">
+                  <div className="row-gap">
+                    <strong style={{ fontSize: 14, color: "var(--primary)" }}>
+                      Câu hỏi / Đề bài tiếng Anh ({activePractice.chipLabel})
+                    </strong>
+                    <span className="chip">{activePractice.samplePrompt.setRef}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setShowPromptVi((v) => !v)}
+                  >
+                    <Languages size={14} />
+                    {showPromptVi ? "Ẩn dịch đề (tự đọc)" : "Hiện dịch đề tiếng Việt"}
+                  </button>
+                </div>
+
+                {activePractice.samplePrompt.noticeEn && (
+                  <div className="prompt-notice-en">
+                    <div className="small muted" style={{ fontWeight: 700, marginBottom: 3 }}>
+                      Thông báo CLB (Club Notice):
+                    </div>
+                    <div>{activePractice.samplePrompt.noticeEn}</div>
+                    {showPromptVi && activePractice.samplePrompt.noticeVi && (
+                      <div className="prompt-vi">
+                        <strong>Dịch thông báo:</strong> {activePractice.samplePrompt.noticeVi}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div>
+                  <div className="prompt-en-text">{activePractice.samplePrompt.promptEn}</div>
+                  {showPromptVi && activePractice.samplePrompt.promptVi && (
+                    <div className="prompt-vi">
+                      <strong>Dịch đề:</strong> {activePractice.samplePrompt.promptVi}
+                    </div>
+                  )}
+                </div>
+
+                <div className="clue-bar">
+                  <strong>Từ khóa nhận diện nhanh khi đi thi:</strong>{" "}
+                  <span>{activePractice.samplePrompt.clues}</span>
+                </div>
+              </div>
+            )}
+
             {/* Vietnamese Meaning Box */}
             {support !== "exam" || showViInExam ? (
               <div className="vi-box">
                 <div className="row-between">
                   <div>
-                    <strong>Nghĩa tiếng Việt để nhớ ý:</strong> {current.vi}
+                    <strong>Nghĩa tiếng Việt để nhớ ý:</strong> {activePractice.vi}
                   </div>
                   {support === "exam" && (
                     <button
@@ -668,12 +917,13 @@ export function CoreTemplateTrainer({
                 <div className="row-between small muted">
                   <span>
                     <strong>Văn mẫu để gõ theo</strong> (chữ thường = 80% khung cố định học thuộc;{" "}
-                    <span className="keyword-hl">chữ xanh</span> = 20% từ khóa thay theo đề):
+                    <span className="keyword-hl">chữ xanh</span> = 20% từ khóa thay theo đề{" "}
+                    <strong>{activePractice.chipLabel}</strong>):
                   </span>
                 </div>
                 <div className="hint-box shadow-text">
-                  {current.practiceMarkup
-                    ? parseBoldMarkup(current.practiceMarkup).map((seg, i) =>
+                  {activePractice.practiceMarkup
+                    ? parseBoldMarkup(activePractice.practiceMarkup).map((seg, i) =>
                         seg.isKeyword ? (
                           <span key={i} className="keyword-hl">
                             {seg.text}
@@ -682,7 +932,7 @@ export function CoreTemplateTrainer({
                           <span key={i}>{seg.text}</span>
                         )
                       )
-                    : current.practiceTarget}
+                    : activePractice.practiceTarget}
                 </div>
               </div>
             )}
@@ -737,7 +987,7 @@ export function CoreTemplateTrainer({
                     : "Bắt đầu gõ câu tiếng Anh của bạn vào đây..."
                 }
                 value={textInput}
-                onChange={(e) => setTextInput(e.target.value)}
+                onChange={(e) => handleTextChange(e.target.value)}
               />
             </div>
 
@@ -750,7 +1000,7 @@ export function CoreTemplateTrainer({
                   type="button"
                   className="btn"
                   title="Điền mẫu chuẩn vào ô để xem thử cách bộ chấm hoạt động"
-                  onClick={() => setTextInput(current.practiceTarget)}
+                  onClick={() => handleTextChange(activePractice.practiceTarget)}
                 >
                   <CopyCheck size={15} /> Điền mẫu để test
                 </button>
@@ -796,10 +1046,10 @@ export function CoreTemplateTrainer({
         {singleResult && (
           <GradeReport
             result={singleResult}
-            targetMarkup={current.practiceMarkup}
-            targetPlain={current.practiceTarget}
-            vi={current.vi}
-            title={`Kết quả chấm: ${current.code}`}
+            targetMarkup={activePractice.practiceMarkup}
+            targetPlain={activePractice.practiceTarget}
+            vi={activePractice.vi}
+            title={`Kết quả chấm: ${current.code} · ${activePractice.chipLabel}`}
           />
         )}
       </section>

@@ -1,4 +1,43 @@
 // Utilities for 3 support levels: Shadowing, Fill-in (partial hide), Exam (hidden)
+import rawPromptTranslations from "../data/promptTranslations.json";
+
+const promptViMap = rawPromptTranslations as Record<string, string>;
+
+const normalizedPromptViMap: Record<string, string> = Object.fromEntries(
+  Object.entries(promptViMap).map(([k, v]) => [
+    k
+      .replace(/[\u2018\u2019\u2032]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase(),
+    v,
+  ])
+);
+
+/**
+ * Look up accurate Vietnamese translation for any APTIS exam prompt, question, or club notice.
+ */
+export function lookupPromptVi(englishPrompt: string): string | null {
+  const raw = String(englishPrompt || "").trim();
+  if (!raw) return null;
+  if (promptViMap[raw]) return promptViMap[raw];
+
+  const norm = raw
+    .replace(/[\u2018\u2019\u2032]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+  if (normalizedPromptViMap[norm]) return normalizedPromptViMap[norm];
+
+  const withoutEndPunct = norm.replace(/[?.!]+$/, "");
+  return (
+    normalizedPromptViMap[`${withoutEndPunct}?`] ||
+    normalizedPromptViMap[`${withoutEndPunct}.`] ||
+    normalizedPromptViMap[withoutEndPunct] ||
+    null
+  );
+}
 
 const KEEP_CONNECTORS = new Set([
   "hi",

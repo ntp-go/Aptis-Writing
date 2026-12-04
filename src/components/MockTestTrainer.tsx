@@ -10,6 +10,7 @@ import {
   Send,
   Loader2,
   AlertTriangle,
+  Languages,
 } from "lucide-react";
 import type {
   AptisSet,
@@ -24,6 +25,7 @@ import {
   gradeHybridBatch,
   type HybridGradeItemInput,
 } from "../utils/grader";
+import { lookupPromptVi } from "../utils/hints";
 import { getStatus } from "../utils/storage";
 import { WordCounterBadge } from "./WordCounterBadge";
 import { GradeReport } from "./GradeReport";
@@ -122,6 +124,7 @@ export function MockTestTrainer({
   const [fullGrade, setFullGrade] = useState<FullGradeBundle | null>(null);
   const [isGrading, setIsGrading] = useState(false);
   const [gradeNotice, setGradeNotice] = useState<string | null>(null);
+  const [showPromptVi, setShowPromptVi] = useState(false);
 
   // Load saved drafts when switching set
   useEffect(() => {
@@ -146,6 +149,7 @@ export function MockTestTrainer({
     setPartGrade({});
     setFullGrade(null);
     setGradeNotice(null);
+    setShowPromptVi(false);
     setActivePart(1);
     setSecondsLeft(50 * 60);
     setTimerRunning(false);
@@ -508,6 +512,16 @@ export function MockTestTrainer({
               {timerVisible ? <EyeOff size={14} /> : <Eye size={14} />}
               {timerVisible ? "Ẩn giờ" : "Hiện giờ"}
             </button>
+
+            <button
+              type="button"
+              className={`btn btn-sm ${showPromptVi ? "btn-primary" : ""}`}
+              onClick={() => setShowPromptVi((v) => !v)}
+              title="Chỉ dịch đề bài/thông báo sang tiếng Việt nếu đọc chưa hiểu (không lộ đáp án mẫu)"
+            >
+              <Languages size={14} />
+              {showPromptVi ? "Ẩn dịch đề (Thi thật)" : "Dịch đề TV"}
+            </button>
           </div>
         </div>
 
@@ -670,6 +684,7 @@ export function MockTestTrainer({
             {currentSet.part1.map((item, idx) => {
               const val = drafts.p1[idx] || "";
               const res = partGrade.p1?.[idx];
+              const qVi = showPromptVi ? lookupPromptVi(item.question) : null;
               return (
                 <div key={idx} className="stack-sm">
                   <div className="row-between">
@@ -685,6 +700,11 @@ export function MockTestTrainer({
                       />
                     </div>
                   </div>
+                  {qVi && (
+                    <div className="prompt-vi" style={{ marginTop: 0 }}>
+                      <strong>Dịch câu hỏi:</strong> {qVi}
+                    </div>
+                  )}
                   <input
                     type="text"
                     className="writing-input"
@@ -723,6 +743,11 @@ export function MockTestTrainer({
 
             <div className="notice-box">
               <strong>Đề bài Part 2:</strong> {currentSet.part2.prompt}
+              {showPromptVi && lookupPromptVi(currentSet.part2.prompt) && (
+                <div className="prompt-vi">
+                  <strong>Dịch đề:</strong> {lookupPromptVi(currentSet.part2.prompt)}
+                </div>
+              )}
             </div>
 
             <textarea
@@ -764,7 +789,14 @@ export function MockTestTrainer({
                     />
                   </div>
 
-                  <div className="notice-box">{item.question}</div>
+                  <div className="notice-box">
+                    {item.question}
+                    {showPromptVi && lookupPromptVi(item.question) && (
+                      <div className="prompt-vi">
+                        <strong>Dịch câu hỏi:</strong> {lookupPromptVi(item.question)}
+                      </div>
+                    )}
+                  </div>
 
                   <textarea
                     className="writing-textarea"
@@ -802,7 +834,15 @@ export function MockTestTrainer({
                 <div className="row-between">
                   <h3 className="sub-title">Thông báo của CLB (Club Notice)</h3>
                 </div>
-                <div className="notice-box">{currentSet.part4.notice}</div>
+                <div className="notice-box">
+                  {currentSet.part4.notice}
+                  {showPromptVi && lookupPromptVi(currentSet.part4.notice) && (
+                    <div className="prompt-vi">
+                      <strong>Dịch thông báo:</strong>{" "}
+                      {lookupPromptVi(currentSet.part4.notice)}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 
@@ -814,6 +854,12 @@ export function MockTestTrainer({
                     Part 4A: Email cho bạn (~50 từ)
                   </h3>
                   <div className="small muted">{currentSet.part4.friendPrompt}</div>
+                  {showPromptVi && lookupPromptVi(currentSet.part4.friendPrompt) && (
+                    <div className="prompt-vi">
+                      <strong>Dịch yêu cầu:</strong>{" "}
+                      {lookupPromptVi(currentSet.part4.friendPrompt)}
+                    </div>
+                  )}
                 </div>
                 <WordCounterBadge
                   count={countWords(drafts.p4Friend)}
@@ -851,6 +897,12 @@ export function MockTestTrainer({
                     Part 4B: Email cho Quản lý CLB (120–150 từ)
                   </h3>
                   <div className="small muted">{currentSet.part4.managerPrompt}</div>
+                  {showPromptVi && lookupPromptVi(currentSet.part4.managerPrompt) && (
+                    <div className="prompt-vi">
+                      <strong>Dịch yêu cầu:</strong>{" "}
+                      {lookupPromptVi(currentSet.part4.managerPrompt)}
+                    </div>
+                  )}
                 </div>
                 <WordCounterBadge
                   count={countWords(drafts.p4Manager)}

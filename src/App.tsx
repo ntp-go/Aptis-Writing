@@ -362,6 +362,7 @@ export function App() {
         {tab === "templates" && (
           <CoreTemplateTrainer
             templates={dataset.templates}
+            sets={dataset.sets}
             progress={progress}
             selectedId={selectedTemplateId}
             gradingMode={gradingMode}

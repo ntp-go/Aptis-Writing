@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T00:52:49.882Z",
+  "generatedAt": "2026-12-04T12:53:00.127Z",
   "stats": {
     "totalTemplates": 26,
     "totalPart1Questions": 64,
@@ -696,7 +696,13 @@
         30,
         33,
         44
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #02 · BEAUTIFUL HOMES CLUB",
+        "promptEn": "Why do you want to join beautiful homes club?",
+        "promptVi": "Tại sao bạn muốn tham gia Câu lạc bộ Nhà đẹp (Beautiful Homes Club)?",
+        "clues": "Why do you want to join / Why did you join / Why are you interested in / What is your reason for joining"
+      }
     },
     {
       "id": "P2-2B",
@@ -792,7 +798,13 @@
         39,
         40,
         45
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #31 · TECHNOLOGY CLUB",
+        "promptEn": "What do you usually use your laptop for?",
+        "promptVi": "Bạn thường dùng laptop của mình để làm gì?",
+        "clues": "When / Where / How often do you... / Do you usually... / What do you usually use ... for?"
+      }
     },
     {
       "id": "P2-2B-LICH",
@@ -822,7 +834,13 @@
         7,
         10,
         17
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #07 · COLLEGE CLUB",
+        "promptEn": "Please tell us about the days and times you can attend courses and what you would like to study?",
+        "promptVi": "Vui lòng cho chúng tôi biết những ngày và khung giờ bạn có thể tham gia khóa học cũng như bạn muốn học gì?",
+        "clues": "What days and times can you join / attend courses / classes suitable for you?"
+      }
     },
     {
       "id": "P2-2C",
@@ -912,7 +930,13 @@
         37,
         42,
         46
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #14 · FITNESS CLUB",
+        "promptEn": "Please talk about the last time you went for a run?",
+        "promptVi": "Hãy kể về lần gần nhất bạn đi chạy bộ?",
+        "clues": "the last time you... / When was the last time... / recently visited (Quá khứ) · started recently (HTHT → HTĐ)"
+      }
     },
     {
       "id": "P2-2D",
@@ -998,7 +1022,13 @@
         41,
         43,
         47
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #01 · ART CLUB",
+        "promptEn": "Tell me a painting or a photo that you like.",
+        "promptVi": "Hãy kể về một bức tranh hoặc một bức ảnh mà bạn thích.",
+        "clues": "Tell me a... / Describe where you live / favorite... / Which ... do you like / recommend / most useful?"
+      }
     },
     {
       "id": "P3-3_1",
@@ -1075,7 +1105,13 @@
         44,
         45,
         46
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #01 · ART CLUB (Câu 2)",
+        "promptEn": "I would like to learn painting, but I have not found an effective way. Should I take a course at my local college? Please, give me some advice.",
+        "promptVi": "Tôi muốn học vẽ nhưng chưa tìm được cách hiệu quả. Tôi có nên đăng ký một khóa ở trường cao đẳng địa phương không? Xin hãy cho tôi vài lời khuyên.",
+        "clues": "give me some advice / What would you suggest? / Can you suggest? / tips / solutions / How can I...?"
+      }
     },
     {
       "id": "P3-3_2",
@@ -1164,7 +1200,13 @@
         45,
         46,
         47
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #02 · BEAUTIFUL HOMES CLUB (Câu 3)",
+        "promptEn": "The house should be designed in a way that is good for the environment. Do you agree?",
+        "promptVi": "Ngôi nhà nên được thiết kế theo hướng thân thiện với môi trường. Bạn có đồng ý không?",
+        "clues": "Do you agree? / What is your opinion? / What do you think about this? / Is this a good idea? / Do you think...?"
+      }
     },
     {
       "id": "P3-3_3",
@@ -1249,7 +1291,13 @@
         36,
         37,
         47
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #36 · WRITING CLUB (Câu 2)",
+        "promptEn": "Do you prefer handwriting or typing?",
+        "promptVi": "Bạn thích viết tay hay đánh máy hơn?",
+        "clues": "Do you prefer A or B? / Should we A or B? / A or B, which do you prefer? / Some people like A, some prefer B"
+      }
     },
     {
       "id": "P3-3_4",
@@ -1327,7 +1375,13 @@
         43,
         45,
         47
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #13 · FILM CLUB (Câu 2)",
+        "promptEn": "Hi. Can you remember the first film you watched? What was it like?",
+        "promptVi": "Bạn có nhớ bộ phim đầu tiên mình từng xem không? Bộ phim đó như thế nào?",
+        "clues": "Tell me about a time... / Can you remember the first time... / The last time... / memories / a bad time / a problem"
+      }
     },
     {
       "id": "P3-3_5",
@@ -1410,7 +1464,13 @@
         39,
         40,
         46
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #02 · BEAUTIFUL HOMES CLUB (Câu 1)",
+        "promptEn": "I have a bad relationship with my neighbors because they often make noise. Tell me how is your relationship with your neighbors?",
+        "promptVi": "Tôi không hòa thuận với hàng xóm vì họ hay làm ồn. Hãy kể mối quan hệ của bạn với hàng xóm như thế nào?",
+        "clues": "What about you? / When / Where / How often? / How do you feel about...? / Describe... / skills needed"
+      }
     },
     {
       "id": "P4-KB1-FRIEND",
@@ -1487,7 +1547,15 @@
         40,
         43,
         47
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #01 · ART CLUB",
+        "noticeEn": "Dear all members, The Art Club is organizing a talk to the public to attract more attention. We are going to invite an artist to give a talk to members. As a member of our club, could you give us an artist to join our talk and what topic should they share to gain more attention. We would like to have more both young and elderly members.",
+        "noticeVi": "Gửi toàn thể hội viên, CLB Nghệ thuật dự định tổ chức một buổi trò chuyện công khai để thu hút thêm sự chú ý và sẽ mời một nghệ sĩ đến chia sẻ. Là thành viên CLB, bạn hãy gợi ý một nghệ sĩ và chủ đề chia sẻ phù hợp để thu hút cả người trẻ lẫn người lớn tuổi tham gia.",
+        "promptEn": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
+        "promptVi": "Email Bạn (~50 từ): Kể cho bạn cảm xúc của bạn về thông tin này và dự định bạn sẽ làm gì.",
+        "clues": "invite an artist / hold an event / attract young and elderly members / lecture / exhibition / talk show"
+      }
     },
     {
       "id": "P4-KB1-MANAGER",
@@ -1564,7 +1632,15 @@
         40,
         43,
         47
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #01 · ART CLUB",
+        "noticeEn": "Dear all members, The Art Club is organizing a talk to the public to attract more attention. We are going to invite an artist to give a talk to members. As a member of our club, could you give us an artist to join our talk and what topic should they share to gain more attention. We would like to have more both young and elderly members.",
+        "noticeVi": "Gửi toàn thể hội viên, CLB Nghệ thuật dự định tổ chức một buổi trò chuyện công khai để thu hút thêm sự chú ý và sẽ mời một nghệ sĩ đến chia sẻ. Là thành viên CLB, bạn hãy gợi ý một nghệ sĩ và chủ đề chia sẻ phù hợp để thu hút cả người trẻ lẫn người lớn tuổi tham gia.",
+        "promptEn": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
+        "promptVi": "Email Chủ nhiệm (120–150 từ): Nêu suy nghĩ của bạn về vấn đề này và điều bạn muốn CLB thực hiện.",
+        "clues": "invite an artist / hold an event / attract young and elderly members / lecture / exhibition / talk show"
+      }
     },
     {
       "id": "P4-KB2-FRIEND",
@@ -1643,7 +1719,15 @@
         39,
         41,
         42
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #10 · COOKING CLUB",
+        "noticeEn": "Dear member, All classes will be canceled next week. Because the instructor will go on holiday. Classes will be announced later. Fees won’t be refunded to the participants.",
+        "noticeVi": "Thân gửi hội viên, Toàn bộ các lớp học tuần tới sẽ bị hủy vì giảng viên đi nghỉ. Lịch học bù sẽ thông báo sau và học phí sẽ không được hoàn lại cho học viên.",
+        "promptEn": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
+        "promptVi": "Email Bạn (~50 từ): Kể cho bạn cảm xúc của bạn về thông tin này và dự định bạn sẽ làm gì.",
+        "clues": "canceled / rescheduled / fees won't be refunded / closed / complaints / cut costs / repair"
+      }
     },
     {
       "id": "P4-KB2-MANAGER",
@@ -1722,7 +1806,15 @@
         39,
         41,
         42
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #10 · COOKING CLUB",
+        "noticeEn": "Dear member, All classes will be canceled next week. Because the instructor will go on holiday. Classes will be announced later. Fees won’t be refunded to the participants.",
+        "noticeVi": "Thân gửi hội viên, Toàn bộ các lớp học tuần tới sẽ bị hủy vì giảng viên đi nghỉ. Lịch học bù sẽ thông báo sau và học phí sẽ không được hoàn lại cho học viên.",
+        "promptEn": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
+        "promptVi": "Email Chủ nhiệm (120–150 từ): Nêu suy nghĩ của bạn về vấn đề này và điều bạn muốn CLB thực hiện.",
+        "clues": "canceled / rescheduled / fees won't be refunded / closed / complaints / cut costs / repair"
+      }
     },
     {
       "id": "P4-KB3-FRIEND",
@@ -1798,7 +1890,15 @@
         25,
         45,
         46
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #25 · OUTDOOR CLUB",
+        "noticeEn": "Dear member, The club organizes travel in the summer. Do you want to go to the mountains or the coast? Please give a suggestion for both young and old people.",
+        "noticeVi": "Thân gửi hội viên, CLB tổ chức du lịch mùa hè. Bạn muốn đi vùng núi hay vùng biển? Hãy đưa ra gợi ý phù hợp cho cả người trẻ lẫn người lớn tuổi.",
+        "promptEn": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
+        "promptVi": "Viết một email ngắn cho bạn (~50 từ) và một email trang trọng cho Chủ nhiệm CLB (120–150 từ).",
+        "clues": "two proposals / option 1 ... option 2 ... / OR / mountains or the coast / increase 50% or sponsorship"
+      }
     },
     {
       "id": "P4-KB3-MANAGER",
@@ -1874,7 +1974,15 @@
         25,
         45,
         46
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #25 · OUTDOOR CLUB",
+        "noticeEn": "Dear member, The club organizes travel in the summer. Do you want to go to the mountains or the coast? Please give a suggestion for both young and old people.",
+        "noticeVi": "Thân gửi hội viên, CLB tổ chức du lịch mùa hè. Bạn muốn đi vùng núi hay vùng biển? Hãy đưa ra gợi ý phù hợp cho cả người trẻ lẫn người lớn tuổi.",
+        "promptEn": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
+        "promptVi": "Viết email trang trọng gửi Quản lý / Chủ nhiệm CLB (120–150 từ) về suy nghĩ và đề xuất của bạn.",
+        "clues": "two proposals / option 1 ... option 2 ... / OR / mountains or the coast / increase 50% or sponsorship"
+      }
     },
     {
       "id": "P4-KB4-FRIEND",
@@ -1965,7 +2073,15 @@
         33,
         34,
         44
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #08 · COMMUNITY CLUB",
+        "noticeEn": "Dear Member, Our club needs support with several tasks this year. First, we need more members who can actively participate in our ongoing projects. Second, we are looking for creative ideas to develop new activities. Could you share some suggestions with us to help support our projects this year?",
+        "noticeVi": "Thân gửi hội viên, Năm nay CLB cần hỗ trợ ở hai việc: cần thêm thành viên tích cực tham gia các dự án đang triển khai và tìm kiếm các ý tưởng sáng tạo để phát triển hoạt động mới. Bạn hãy chia sẻ các đề xuất giúp hỗ trợ dự án năm nay.",
+        "promptEn": "Friend (~50 words) & President (120-150 words): Write about your feelings and what you would like to do.",
+        "promptVi": "Email Bạn (~50 từ) & Chủ nhiệm (120–150 từ): Viết về cảm xúc của bạn và điều bạn muốn làm.",
+        "clues": "volunteers / ongoing projects / creative ideas / improve / attract more members / encourage"
+      }
     },
     {
       "id": "P4-KB4-MANAGER",
@@ -2056,7 +2172,15 @@
         33,
         34,
         44
-      ]
+      ],
+      "samplePrompt": {
+        "setRef": "Đề #08 · COMMUNITY CLUB",
+        "noticeEn": "Dear Member, Our club needs support with several tasks this year. First, we need more members who can actively participate in our ongoing projects. Second, we are looking for creative ideas to develop new activities. Could you share some suggestions with us to help support our projects this year?",
+        "noticeVi": "Thân gửi hội viên, Năm nay CLB cần hỗ trợ ở hai việc: cần thêm thành viên tích cực tham gia các dự án đang triển khai và tìm kiếm các ý tưởng sáng tạo để phát triển hoạt động mới. Bạn hãy chia sẻ các đề xuất giúp hỗ trợ dự án năm nay.",
+        "promptEn": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
+        "promptVi": "Viết email trang trọng gửi Quản lý / Chủ nhiệm CLB (120–150 từ) về suy nghĩ và đề xuất của bạn.",
+        "clues": "volunteers / ongoing projects / creative ideas / improve / attract more members / encourage"
+      }
     }
   ],
   "sets": [

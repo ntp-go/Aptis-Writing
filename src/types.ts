@@ -23,6 +23,15 @@ export interface Part1TemplateItem {
   vi: string;
 }
 
+export interface SamplePromptInfo {
+  setRef: string;
+  noticeEn?: string;
+  noticeVi?: string;
+  promptEn: string;
+  promptVi: string;
+  clues: string;
+}
+
 export interface CoreTemplate {
   id: string;
   part: 1 | 2 | 3 | "4-friend" | "4-manager";
@@ -31,6 +40,7 @@ export interface CoreTemplate {
   subtitle: string;
   wordLimit: WordLimit;
   p1Items?: Part1TemplateItem[];
+  samplePrompt?: SamplePromptInfo;
   skeleton: string;
   practiceMarkup?: string;
   practiceTarget: string;
