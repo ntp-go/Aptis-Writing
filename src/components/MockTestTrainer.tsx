@@ -8,23 +8,33 @@ import {
   EyeOff,
   CheckCircle2,
   Send,
+  Loader2,
+  AlertTriangle,
 } from "lucide-react";
 import type {
   AptisSet,
   GradeResult,
+  GradingMode,
   SetDrafts,
   UserProgressStore,
   WordLimit,
 } from "../types";
-import { countWords, gradeSubmission } from "../utils/grader";
+import {
+  countWords,
+  gradeHybridBatch,
+  type HybridGradeItemInput,
+} from "../utils/grader";
 import { getStatus } from "../utils/storage";
 import { WordCounterBadge } from "./WordCounterBadge";
 import { GradeReport } from "./GradeReport";
+import { GradeStatusBadge, GradingModeToggle } from "./GradingModeToggle";
 
 interface Props {
   sets: AptisSet[];
   progress: UserProgressStore;
   selectedSetId: number;
+  gradingMode: GradingMode;
+  onChangeGradingMode: (mode: GradingMode) => void;
   onSelectSet: (id: number) => void;
   onSaveDrafts: (setId: number, drafts: SetDrafts) => void;
   onSubmitFullSet: (
@@ -88,6 +98,8 @@ export function MockTestTrainer({
   sets,
   progress,
   selectedSetId,
+  gradingMode,
+  onChangeGradingMode,
   onSelectSet,
   onSaveDrafts,
   onSubmitFullSet,
@@ -108,6 +120,8 @@ export function MockTestTrainer({
   const [drafts, setDrafts] = useState<SetDrafts>(EMPTY_DRAFTS);
   const [partGrade, setPartGrade] = useState<Partial<FullGradeBundle>>({});
   const [fullGrade, setFullGrade] = useState<FullGradeBundle | null>(null);
+  const [isGrading, setIsGrading] = useState(false);
+  const [gradeNotice, setGradeNotice] = useState<string | null>(null);
 
   // Load saved drafts when switching set
   useEffect(() => {
@@ -131,6 +145,7 @@ export function MockTestTrainer({
     );
     setPartGrade({});
     setFullGrade(null);
+    setGradeNotice(null);
     setActivePart(1);
     setSecondsLeft(50 * 60);
     setTimerRunning(false);
@@ -167,24 +182,54 @@ export function MockTestTrainer({
     );
   }, [sets, search]);
 
-  const computeFullGrade = (): FullGradeBundle => {
-    const p1 = currentSet.part1.map((item, i) =>
-      gradeSubmission(item.answer, drafts.p1[i] || "", "p1")
-    );
-    const p2 = gradeSubmission(currentSet.part2.answer, drafts.p2 || "", "p2");
-    const p3 = currentSet.part3.map((item, i) =>
-      gradeSubmission(item.answer, drafts.p3[i] || "", "p3")
-    );
-    const p4Friend = gradeSubmission(
-      currentSet.part4.friend.answer,
-      drafts.p4Friend || "",
-      "p4-friend"
-    );
-    const p4Manager = gradeSubmission(
-      currentSet.part4.manager.answer,
-      drafts.p4Manager || "",
-      "p4-manager"
-    );
+  const computeFullGrade = async (): Promise<{
+    bundle: FullGradeBundle;
+    notice?: string;
+  }> => {
+    const items: HybridGradeItemInput[] = [
+      ...currentSet.part1.map((item, i) => ({
+        id: `p1_${i}`,
+        taskType: "p1" as const,
+        question: item.question,
+        expected: item.answer,
+        userAnswer: drafts.p1[i] || "",
+      })),
+      {
+        id: "p2",
+        taskType: "p2",
+        question: currentSet.part2.prompt,
+        expected: currentSet.part2.answer,
+        userAnswer: drafts.p2 || "",
+      },
+      ...currentSet.part3.map((item, i) => ({
+        id: `p3_${i}`,
+        taskType: "p3" as const,
+        question: item.question,
+        expected: item.answer,
+        userAnswer: drafts.p3[i] || "",
+      })),
+      {
+        id: "p4_friend",
+        taskType: "p4-friend",
+        question: currentSet.part4.friendPrompt,
+        expected: currentSet.part4.friend.answer,
+        userAnswer: drafts.p4Friend || "",
+      },
+      {
+        id: "p4_manager",
+        taskType: "p4-manager",
+        question: currentSet.part4.managerPrompt,
+        expected: currentSet.part4.manager.answer,
+        userAnswer: drafts.p4Manager || "",
+      },
+    ];
+
+    const { results, notice } = await gradeHybridBatch(items, gradingMode);
+    const p1 = currentSet.part1.map((_, i) => results[`p1_${i}`]);
+    const p2 = results.p2;
+    const p3 = currentSet.part3.map((_, i) => results[`p3_${i}`]);
+    const p4Friend = results.p4_friend;
+    const p4Manager = results.p4_manager;
 
     const avg = (arr: number[]) =>
       Math.round((arr.reduce((a, b) => a + b, 0) / Math.max(arr.length, 1)) * 10) / 10;
@@ -212,66 +257,128 @@ export function MockTestTrainer({
     );
 
     return {
-      p1,
-      p2,
-      p3,
-      p4Friend,
-      p4Manager,
-      partScores,
-      overallAccuracy,
-      totalFormatErrors,
+      bundle: {
+        p1,
+        p2,
+        p3,
+        p4Friend,
+        p4Manager,
+        partScores,
+        overallAccuracy,
+        totalFormatErrors,
+      },
+      notice,
     };
   };
 
-  const handleGradeCurrentPart = () => {
-    if (activePart === 1) {
-      const p1 = currentSet.part1.map((item, i) =>
-        gradeSubmission(item.answer, drafts.p1[i] || "", "p1")
-      );
-      setPartGrade((prev) => ({ ...prev, p1 }));
-    } else if (activePart === 2) {
-      const p2 = gradeSubmission(currentSet.part2.answer, drafts.p2 || "", "p2");
-      setPartGrade((prev) => ({ ...prev, p2 }));
-    } else if (activePart === 3) {
-      const p3 = currentSet.part3.map((item, i) =>
-        gradeSubmission(item.answer, drafts.p3[i] || "", "p3")
-      );
-      setPartGrade((prev) => ({ ...prev, p3 }));
-    } else {
-      const p4Friend = gradeSubmission(
-        currentSet.part4.friend.answer,
-        drafts.p4Friend || "",
-        "p4-friend"
-      );
-      const p4Manager = gradeSubmission(
-        currentSet.part4.manager.answer,
-        drafts.p4Manager || "",
-        "p4-manager"
-      );
-      setPartGrade((prev) => ({ ...prev, p4Friend, p4Manager }));
+  const handleGradeCurrentPart = async () => {
+    if (isGrading) return;
+    setIsGrading(true);
+    setGradeNotice(null);
+    try {
+      if (activePart === 1) {
+        const { results, notice } = await gradeHybridBatch(
+          currentSet.part1.map((item, i) => ({
+            id: `p1_${i}`,
+            taskType: "p1",
+            question: item.question,
+            expected: item.answer,
+            userAnswer: drafts.p1[i] || "",
+          })),
+          gradingMode
+        );
+        const p1 = currentSet.part1.map((_, i) => results[`p1_${i}`]);
+        setPartGrade((prev) => ({ ...prev, p1 }));
+        setGradeNotice(notice ?? null);
+      } else if (activePart === 2) {
+        const { results, notice } = await gradeHybridBatch(
+          [
+            {
+              id: "p2",
+              taskType: "p2",
+              question: currentSet.part2.prompt,
+              expected: currentSet.part2.answer,
+              userAnswer: drafts.p2 || "",
+            },
+          ],
+          gradingMode
+        );
+        setPartGrade((prev) => ({ ...prev, p2: results.p2 }));
+        setGradeNotice(notice ?? null);
+      } else if (activePart === 3) {
+        const { results, notice } = await gradeHybridBatch(
+          currentSet.part3.map((item, i) => ({
+            id: `p3_${i}`,
+            taskType: "p3",
+            question: item.question,
+            expected: item.answer,
+            userAnswer: drafts.p3[i] || "",
+          })),
+          gradingMode
+        );
+        const p3 = currentSet.part3.map((_, i) => results[`p3_${i}`]);
+        setPartGrade((prev) => ({ ...prev, p3 }));
+        setGradeNotice(notice ?? null);
+      } else {
+        const { results, notice } = await gradeHybridBatch(
+          [
+            {
+              id: "p4_friend",
+              taskType: "p4-friend",
+              question: currentSet.part4.friendPrompt,
+              expected: currentSet.part4.friend.answer,
+              userAnswer: drafts.p4Friend || "",
+            },
+            {
+              id: "p4_manager",
+              taskType: "p4-manager",
+              question: currentSet.part4.managerPrompt,
+              expected: currentSet.part4.manager.answer,
+              userAnswer: drafts.p4Manager || "",
+            },
+          ],
+          gradingMode
+        );
+        setPartGrade((prev) => ({
+          ...prev,
+          p4Friend: results.p4_friend,
+          p4Manager: results.p4_manager,
+        }));
+        setGradeNotice(notice ?? null);
+      }
+    } finally {
+      setIsGrading(false);
     }
   };
 
-  const handleSubmitFull = () => {
+  const handleSubmitFull = async () => {
+    if (isGrading) return;
     setTimerRunning(false);
-    const bundle = computeFullGrade();
-    setFullGrade(bundle);
-    setPartGrade(bundle);
-    const allMistakes = [
-      ...bundle.p1.flatMap((r) => r.mistakes),
-      ...bundle.p2.mistakes,
-      ...bundle.p3.flatMap((r) => r.mistakes),
-      ...bundle.p4Friend.mistakes,
-      ...bundle.p4Manager.mistakes,
-    ];
-    onSubmitFullSet(
-      currentSet.id,
-      bundle.overallAccuracy,
-      bundle.totalFormatErrors,
-      bundle.partScores,
-      allMistakes,
-      drafts
-    );
+    setIsGrading(true);
+    setGradeNotice(null);
+    try {
+      const { bundle, notice } = await computeFullGrade();
+      setFullGrade(bundle);
+      setPartGrade(bundle);
+      setGradeNotice(notice ?? null);
+      const allMistakes = [
+        ...bundle.p1.flatMap((r) => r.mistakes),
+        ...bundle.p2.mistakes,
+        ...bundle.p3.flatMap((r) => r.mistakes),
+        ...bundle.p4Friend.mistakes,
+        ...bundle.p4Manager.mistakes,
+      ];
+      onSubmitFullSet(
+        currentSet.id,
+        bundle.overallAccuracy,
+        bundle.totalFormatErrors,
+        bundle.partScores,
+        allMistakes,
+        drafts
+      );
+    } finally {
+      setIsGrading(false);
+    }
   };
 
   const handleClearSet = () => {
@@ -285,6 +392,7 @@ export function MockTestTrainer({
     updateDrafts(empty);
     setPartGrade({});
     setFullGrade(null);
+    setGradeNotice(null);
   };
 
   const setProg = progress.sets[currentSet.id];
@@ -439,58 +547,115 @@ export function MockTestTrainer({
           </div>
         )}
 
-        {/* Part Switcher Bar */}
-        <div className="row-between">
-          <div className="part-tabs">
-            <button
-              type="button"
-              className={`part-tab ${activePart === 1 ? "active" : ""}`}
-              onClick={() => setActivePart(1)}
-            >
-              Part 1 (5 câu)
-            </button>
-            <button
-              type="button"
-              className={`part-tab ${activePart === 2 ? "active" : ""}`}
-              onClick={() => setActivePart(2)}
-            >
-              Part 2 (20–30 từ)
-            </button>
-            <button
-              type="button"
-              className={`part-tab ${activePart === 3 ? "active" : ""}`}
-              onClick={() => setActivePart(3)}
-            >
-              Part 3 (3 câu)
-            </button>
-            <button
-              type="button"
-              className={`part-tab ${activePart === 4 ? "active" : ""}`}
-              onClick={() => setActivePart(4)}
-            >
-              Part 4 (2 Email)
-            </button>
+        {/* Part Switcher Bar & Grading Mode */}
+        <div className="stack-sm">
+          <div className="row-between">
+            <div className="part-tabs">
+              <button
+                type="button"
+                className={`part-tab ${activePart === 1 ? "active" : ""}`}
+                onClick={() => setActivePart(1)}
+              >
+                Part 1 (5 câu)
+              </button>
+              <button
+                type="button"
+                className={`part-tab ${activePart === 2 ? "active" : ""}`}
+                onClick={() => setActivePart(2)}
+              >
+                Part 2 (20–30 từ)
+              </button>
+              <button
+                type="button"
+                className={`part-tab ${activePart === 3 ? "active" : ""}`}
+                onClick={() => setActivePart(3)}
+              >
+                Part 3 (3 câu)
+              </button>
+              <button
+                type="button"
+                className={`part-tab ${activePart === 4 ? "active" : ""}`}
+                onClick={() => setActivePart(4)}
+              >
+                Part 4 (2 Email)
+              </button>
+            </div>
+
+            <GradingModeToggle
+              mode={gradingMode}
+              onChange={(m) => {
+                setGradeNotice(null);
+                onChangeGradingMode(m);
+              }}
+              disabled={isGrading}
+            />
           </div>
 
-          <div className="row-gap">
-            <button type="button" className="btn btn-sm" onClick={handleClearSet}>
-              <RotateCcw size={14} /> Xóa nháp đề này
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={handleGradeCurrentPart}
-            >
-              <CheckCircle2 size={14} /> Chấm riêng Part {activePart}
-            </button>
-            <button
-              type="button"
-              className="btn btn-success btn-sm"
-              onClick={handleSubmitFull}
-            >
-              <Send size={14} /> Nộp & Chấm cả bộ đề
-            </button>
+          <div className="row-between">
+            <span className="small muted">
+              {gradingMode === "hybrid"
+                ? "Chế độ AI chấm linh hoạt: khớp văn mẫu chấm tức thì (Tier 1), câu diễn đạt khác được gom chấm 1 lượt bằng Gemini."
+                : "Chế độ Chấm gắt: chỉ công nhận 100% đúng từng từ với đáp án mẫu."}
+            </span>
+            <div className="row-gap">
+              <button
+                type="button"
+                className="btn btn-sm"
+                disabled={isGrading}
+                onClick={handleClearSet}
+              >
+                <RotateCcw size={14} /> Xóa nháp đề này
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                disabled={isGrading}
+                onClick={handleGradeCurrentPart}
+              >
+                {isGrading ? (
+                  <>
+                    <Loader2 size={14} className="spin" /> Đang chấm...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={14} /> Chấm riêng Part {activePart}
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                className="btn btn-success btn-sm"
+                disabled={isGrading}
+                onClick={handleSubmitFull}
+              >
+                {isGrading ? (
+                  <>
+                    <Loader2 size={14} className="spin" /> Đang chấm cả đề...
+                  </>
+                ) : (
+                  <>
+                    <Send size={14} /> Nộp & Chấm cả bộ đề
+                  </>
+                )}
+              </button>
+            </div>
           </div>
+
+          {gradeNotice && (
+            <div className="fallback-toast">
+              <div className="row-gap">
+                <AlertTriangle size={15} />
+                <span>{gradeNotice}</span>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => setGradeNotice(null)}
+              >
+                Đóng
+              </button>
+            </div>
+          )}
         </div>
 
         {/* PART 1 TAB */}
@@ -511,11 +676,14 @@ export function MockTestTrainer({
                     <strong>
                       {idx + 1}. {item.question}
                     </strong>
-                    <WordCounterBadge
-                      count={countWords(val)}
-                      limit={LIMITS.p1}
-                      compact
-                    />
+                    <div className="row-gap">
+                      {res && <GradeStatusBadge status={res.status} />}
+                      <WordCounterBadge
+                        count={countWords(val)}
+                        limit={LIMITS.p1}
+                        compact
+                      />
+                    </div>
                   </div>
                   <input
                     type="text"

@@ -10,24 +10,30 @@ import {
   ChevronUp,
   ArrowRight,
   CopyCheck,
+  Loader2,
+  AlertTriangle,
 } from "lucide-react";
 import type {
   CoreTemplate,
   GradeResult,
+  GradingMode,
   SupportLevel,
   TaskKind,
   UserProgressStore,
 } from "../types";
-import { countWords, gradeSubmission } from "../utils/grader";
+import { countWords, gradeHybridBatch } from "../utils/grader";
 import { buildFillInHint, parseBoldMarkup } from "../utils/hints";
 import { getStatus } from "../utils/storage";
 import { WordCounterBadge } from "./WordCounterBadge";
 import { GradeReport } from "./GradeReport";
+import { GradeStatusBadge, GradingModeToggle } from "./GradingModeToggle";
 
 interface Props {
   templates: CoreTemplate[];
   progress: UserProgressStore;
   selectedId: string;
+  gradingMode: GradingMode;
+  onChangeGradingMode: (mode: GradingMode) => void;
   onSelectTemplate: (id: string) => void;
   onSaveAttempt: (
     templateId: string,
@@ -65,6 +71,8 @@ export function CoreTemplateTrainer({
   templates,
   progress,
   selectedId,
+  gradingMode,
+  onChangeGradingMode,
   onSelectTemplate,
   onSaveAttempt,
   onJumpToSet,
@@ -84,12 +92,15 @@ export function CoreTemplateTrainer({
   const [p1Inputs, setP1Inputs] = useState<string[]>([]);
   const [singleResult, setSingleResult] = useState<GradeResult | null>(null);
   const [p1Results, setP1Results] = useState<GradeResult[] | null>(null);
+  const [isGrading, setIsGrading] = useState(false);
+  const [gradeNotice, setGradeNotice] = useState<string | null>(null);
 
   // Load saved draft when switching template
   useEffect(() => {
     const saved = progress.templates[current.id];
     setSingleResult(null);
     setP1Results(null);
+    setGradeNotice(null);
     if (current.part === 1 && current.p1Items) {
       const initial = current.p1Items.map(
         (_, i) => saved?.lastP1Drafts?.[i] ?? ""
@@ -119,53 +130,86 @@ export function CoreTemplateTrainer({
   const currentProg = progress.templates[current.id];
   const currentStatus = getStatus(currentProg);
 
-  const handleGradeSingle = () => {
-    const res = gradeSubmission(
-      current.practiceTarget,
-      textInput,
-      getTaskKind(current.part)
-    );
-    setSingleResult(res);
-    onSaveAttempt(
-      current.id,
-      res.accuracy,
-      res.formatErrorCount,
-      res.mistakes,
-      textInput,
-      undefined
-    );
+  const handleGradeSingle = async () => {
+    if (isGrading) return;
+    setIsGrading(true);
+    setGradeNotice(null);
+    try {
+      const batch = await gradeHybridBatch(
+        [
+          {
+            id: current.id,
+            taskType: getTaskKind(current.part),
+            question: `${current.title} (${current.vi})`,
+            expected: current.practiceTarget,
+            userAnswer: textInput,
+          },
+        ],
+        gradingMode
+      );
+      const res = batch.results[current.id];
+      if (!res) return;
+      setSingleResult(res);
+      setGradeNotice(batch.notice ?? null);
+      onSaveAttempt(
+        current.id,
+        res.accuracy,
+        res.formatErrorCount,
+        res.mistakes,
+        textInput,
+        undefined
+      );
+    } finally {
+      setIsGrading(false);
+    }
   };
 
-  const handleGradeP1Group = () => {
-    if (!current.p1Items) return;
-    const results = current.p1Items.map((item, idx) =>
-      gradeSubmission(item.answer, p1Inputs[idx] || "", "p1")
-    );
-    setP1Results(results);
+  const handleGradeP1Group = async () => {
+    if (!current.p1Items || isGrading) return;
+    setIsGrading(true);
+    setGradeNotice(null);
+    try {
+      const batch = await gradeHybridBatch(
+        current.p1Items.map((item, idx) => ({
+          id: `p1_${idx}`,
+          taskType: "p1",
+          question: item.question,
+          expected: item.answer,
+          userAnswer: p1Inputs[idx] || "",
+        })),
+        gradingMode
+      );
+      const results = current.p1Items.map((_, idx) => batch.results[`p1_${idx}`]);
+      setP1Results(results);
+      setGradeNotice(batch.notice ?? null);
 
-    const avgAcc =
-      Math.round(
-        (results.reduce((s, r) => s + r.accuracy, 0) / results.length) * 10
-      ) / 10;
-    const totalFormatErrors = results.reduce(
-      (s, r) => s + r.formatErrorCount,
-      0
-    );
-    const allMistakes = results.flatMap((r) => r.mistakes);
+      const avgAcc =
+        Math.round(
+          (results.reduce((s, r) => s + r.accuracy, 0) / results.length) * 10
+        ) / 10;
+      const totalFormatErrors = results.reduce(
+        (s, r) => s + r.formatErrorCount,
+        0
+      );
+      const allMistakes = results.flatMap((r) => r.mistakes);
 
-    onSaveAttempt(
-      current.id,
-      avgAcc,
-      totalFormatErrors,
-      allMistakes,
-      undefined,
-      p1Inputs
-    );
+      onSaveAttempt(
+        current.id,
+        avgAcc,
+        totalFormatErrors,
+        allMistakes,
+        undefined,
+        p1Inputs
+      );
+    } finally {
+      setIsGrading(false);
+    }
   };
 
   const handleReset = () => {
     setSingleResult(null);
     setP1Results(null);
+    setGradeNotice(null);
     if (current.part === 1 && current.p1Items) {
       setP1Inputs(current.p1Items.map(() => ""));
     } else {
@@ -185,7 +229,8 @@ export function CoreTemplateTrainer({
         (p1Results.reduce((s, r) => s + r.accuracy, 0) / p1Results.length) * 10
       ) / 10;
     const errCount = p1Results.reduce((s, r) => s + r.formatErrorCount, 0);
-    return { avg, errCount };
+    const passedCount = p1Results.filter((r) => r.passed).length;
+    return { avg, errCount, passedCount, total: p1Results.length };
   }, [p1Results]);
 
   return (
@@ -278,10 +323,20 @@ export function CoreTemplateTrainer({
             )}
           </div>
 
-          {/* 3 Support Level Switcher */}
+          {/* 3 Support Level Switcher + Grading Mode */}
           <div className="stack-sm">
-            <div className="small muted" style={{ fontWeight: 700 }}>
-              Chọn mức hỗ trợ khi gõ:
+            <div className="row-between">
+              <span className="small muted" style={{ fontWeight: 700 }}>
+                Chọn mức hỗ trợ khi gõ:
+              </span>
+              <GradingModeToggle
+                mode={gradingMode}
+                onChange={(m) => {
+                  setGradeNotice(null);
+                  onChangeGradingMode(m);
+                }}
+                disabled={isGrading}
+              />
             </div>
             <div className="support-bar">
               <button
@@ -417,32 +472,63 @@ export function CoreTemplateTrainer({
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
+                  disabled={isGrading}
                   onClick={handleGradeP1Group}
                 >
-                  <CheckCircle2 size={15} /> Kiểm tra cả nhóm ({current.p1Items.length} câu)
+                  {isGrading ? (
+                    <>
+                      <Loader2 size={15} className="spin" /> Đang chấm...
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 size={15} /> Kiểm tra cả nhóm ({current.p1Items.length} câu)
+                    </>
+                  )}
                 </button>
               </div>
             </div>
+
+            {gradeNotice && (
+              <div className="fallback-toast">
+                <div className="row-gap">
+                  <AlertTriangle size={15} />
+                  <span>{gradeNotice}</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setGradeNotice(null)}
+                >
+                  Đóng
+                </button>
+              </div>
+            )}
 
             {p1GroupAvg && (
               <div
                 className="vi-box"
                 style={{
                   borderLeftColor:
-                    p1GroupAvg.avg >= 95 && p1GroupAvg.errCount === 0
+                    p1GroupAvg.passedCount === p1GroupAvg.total &&
+                    p1GroupAvg.errCount === 0
                       ? "var(--green)"
                       : "var(--amber)",
                   background:
-                    p1GroupAvg.avg >= 95 && p1GroupAvg.errCount === 0
+                    p1GroupAvg.passedCount === p1GroupAvg.total &&
+                    p1GroupAvg.errCount === 0
                       ? "var(--green-bg)"
                       : "var(--amber-bg)",
                 }}
               >
                 <strong>
-                  Kết quả nhóm: {p1GroupAvg.avg}% chính xác ·{" "}
-                  {p1GroupAvg.errCount === 0
-                    ? "0 lỗi trình bày — ĐÃ THUỘC NHÓM NÀY! 🎉"
-                    : `${p1GroupAvg.errCount} lỗi trình bày cần sửa`}
+                  Kết quả nhóm: Đạt {p1GroupAvg.passedCount}/{p1GroupAvg.total} câu ·{" "}
+                  {p1GroupAvg.avg}% ·{" "}
+                  {p1GroupAvg.passedCount === p1GroupAvg.total &&
+                  p1GroupAvg.errCount === 0
+                    ? "ĐÃ THUỘC NHÓM NÀY! 🎉"
+                    : p1GroupAvg.errCount > 0
+                    ? `${p1GroupAvg.errCount} lỗi trình bày/cần rà soát`
+                    : "Còn câu cần chỉnh thêm"}
                 </strong>
               </div>
             )}
@@ -470,11 +556,14 @@ export function CoreTemplateTrainer({
                           ({item.vi})
                         </span>
                       </div>
-                      <WordCounterBadge
-                        count={wc}
-                        limit={current.wordLimit}
-                        compact
-                      />
+                      <div className="row-gap">
+                        {res && <GradeStatusBadge status={res.status} />}
+                        <WordCounterBadge
+                          count={wc}
+                          limit={current.wordLimit}
+                          compact
+                        />
+                      </div>
                     </div>
 
                     {support === "shadow" && (
@@ -525,9 +614,18 @@ export function CoreTemplateTrainer({
               <button
                 type="button"
                 className="btn btn-primary"
+                disabled={isGrading}
                 onClick={handleGradeP1Group}
               >
-                <CheckCircle2 size={16} /> Kiểm tra cả nhóm
+                {isGrading ? (
+                  <>
+                    <Loader2 size={16} className="spin" /> Đang chấm...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={16} /> Kiểm tra cả nhóm
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -661,11 +759,36 @@ export function CoreTemplateTrainer({
               <button
                 type="button"
                 className="btn btn-primary"
+                disabled={isGrading}
                 onClick={handleGradeSingle}
               >
-                <CheckCircle2 size={16} /> Kiểm tra & Chấm chính tả
+                {isGrading ? (
+                  <>
+                    <Loader2 size={16} className="spin" /> Đang chấm...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={16} /> Kiểm tra & Chấm bài
+                  </>
+                )}
               </button>
             </div>
+
+            {gradeNotice && (
+              <div className="fallback-toast">
+                <div className="row-gap">
+                  <AlertTriangle size={15} />
+                  <span>{gradeNotice}</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setGradeNotice(null)}
+                >
+                  Đóng
+                </button>
+              </div>
+            )}
           </div>
         )}
 

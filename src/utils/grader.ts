@@ -2,6 +2,9 @@ import type {
   DiffToken,
   FormatRuleResult,
   GradeResult,
+  GradeSource,
+  GradeStatus,
+  GradingMode,
   SpellingMistake,
   TaskKind,
 } from "../types";
@@ -59,6 +62,34 @@ export function normalizeQuotes(text: string): string {
     .replace(/[\u2018\u2019\u2032]/g, "'")
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/\r\n/g, "\n");
+}
+
+/**
+ * Normalize redundant whitespace per line while preserving line breaks
+ * (used for Tier 1 exact-match fast path).
+ */
+export function normalizeExcessWhitespace(text: string): string {
+  return normalizeQuotes(text)
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .filter((line, idx, arr) => line.length > 0 || (idx > 0 && idx < arr.length - 1))
+    .join("\n")
+    .trim();
+}
+
+export function getWordRange(kind: TaskKind): { min: number; max: number } {
+  switch (kind) {
+    case "p1":
+      return { min: 2, max: 10 };
+    case "p2":
+      return { min: 20, max: 30 };
+    case "p3":
+      return { min: 30, max: 40 };
+    case "p4-friend":
+      return { min: 45, max: 60 };
+    case "p4-manager":
+      return { min: 120, max: 150 };
+  }
 }
 
 export function countWords(text: string): number {
@@ -331,11 +362,9 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
       severity: "error",
     });
 
-    const hasVerb =
-      wc >= 3 &&
-      /\b(am|is|are|was|were|have|has|had|enjoy|love|prefer|want|need|live|go|went|ride|wear|walk|carry|watch|watched|listen|play|played|work|drink|meet|use|taught|visit)\b/i.test(
-        clean
-      );
+    const P1_VERB_RE =
+      /\b(?:am|is|are|was|were|be|have|has|had|do|does|did|can|could|will|would|like|likes|liked|enjoy|enjoys|enjoyed|love|loves|loved|adore|adores|prefer|prefers|preferred|want|wants|wanted|need|needs|needed|live|lives|lived|go|goes|went|ride|rides|rode|wear|wears|wore|walk|walks|walked|carry|carries|carried|watch|watches|watched|listen|listens|listened|play|plays|played|work|works|worked|study|studies|studied|learn|learns|learned|drink|drinks|drank|eat|eats|ate|cook|cooks|cooked|read|reads|write|writes|wrote|meet|meets|met|use|uses|used|teach|teaches|taught|visit|visits|visited|feel|feels|felt|stay|stays|stayed|travel|travels|traveled|drive|drives|drove|take|takes|took|wake|wakes|woke|sleep|sleeps|slept|get|gets|got|buy|buys|bought|help|helps|helped|rain|rains|rained|shine|shines|make|makes|made|spend|spends|spent|find|finds|found|think|thinks|thought|know|knows|knew|born|i'm|he's|she's|it's|we're|they're|i've|we've|they've|i'll|don't|doesn't|didn't|can't|won't|isn't|aren't)\b/i;
+    const hasVerb = wc >= 2 && P1_VERB_RE.test(clean);
     rules.push({
       id: "subject_verb",
       label: "Đủ Chủ ngữ – Vị ngữ (Slide 4 PPTX)",
@@ -682,6 +711,44 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
   return rules;
 }
 
+const SURFACE_RULE_IDS = new Set([
+  "cap_start",
+  "end_dot",
+  "end_punct",
+  "sentence_caps",
+  "punctuation_spacing",
+]);
+
+const HARD_CONTENT_RULE_IDS = new Set([
+  "wc",
+  "subject_verb",
+  "greeting",
+  "signoff",
+  "no_contractions",
+  "no_like_ving",
+  "no_heavy_connectors",
+  "paragraphs",
+]);
+
+function buildSurfaceFixSuggestion(
+  typedText: string,
+  targetText: string,
+  kind: TaskKind
+): string {
+  const clean = normalizeExcessWhitespace(typedText)
+    .replace(/\s+([.,!?])/g, "$1")
+    .trim();
+  if (!clean) return normalizeExcessWhitespace(targetText);
+  let fixed = clean;
+  if (/^[a-z]/.test(fixed)) {
+    fixed = fixed[0].toUpperCase() + fixed.slice(1);
+  }
+  if ((kind === "p1" || kind === "p2" || kind === "p3") && !/[.!?]$/.test(fixed)) {
+    fixed += ".";
+  }
+  return fixed;
+}
+
 export function gradeSubmission(
   targetText: string,
   typedText: string,
@@ -703,8 +770,57 @@ export function gradeSubmission(
   const formatWarningCount = rules.filter((r) => !r.passed && r.severity === "warning").length;
   const passedMastery = accuracy >= 95 && formatErrorCount === 0;
 
+  const isExactNormalized =
+    wordCount > 0 &&
+    normalizeExcessWhitespace(typedText) === normalizeExcessWhitespace(targetText) &&
+    !/\s+[.,!?]/.test(normalizeQuotes(typedText).trim());
+
+  const firstFailedError = rules.find((r) => !r.passed && r.severity === "error");
+  const hasCoreStructFail = rules.some(
+    (r) => !r.passed && r.severity === "error" && !SURFACE_RULE_IDS.has(r.id)
+  );
+
+  let status: GradeStatus;
+  let passed: boolean;
+  let feedback: string;
+  let suggestion = "";
+
+  if (wordCount === 0) {
+    status = "wrong";
+    passed = false;
+    feedback = "Bạn chưa nhập nội dung câu trả lời.";
+    suggestion = kind === "p1" ? normalizeExcessWhitespace(targetText) : "";
+  } else if (isExactNormalized && formatErrorCount === 0) {
+    status = "exact";
+    passed = true;
+    feedback = "Chuẩn xác 100% theo văn mẫu!";
+  } else if (passedMastery) {
+    status = "accepted";
+    passed = true;
+    feedback = "Đạt chuẩn theo mẫu (chỉ chênh chi tiết rất nhỏ).";
+  } else if (accuracy >= 82 && !hasCoreStructFail) {
+    status = "warning";
+    passed = false;
+    feedback = firstFailedError
+      ? firstFailedError.detail
+      : `Gần đúng theo mẫu (${wrongCount + missingCount + extraCount} từ khác biệt nhẹ).`;
+    suggestion = kind === "p1" ? normalizeExcessWhitespace(targetText) : buildSurfaceFixSuggestion(typedText, targetText, kind);
+  } else {
+    status = "wrong";
+    passed = false;
+    feedback = firstFailedError
+      ? firstFailedError.detail
+      : `Chưa khớp văn mẫu (độ chính xác ${accuracy}%, sai/thiếu ${wrongCount + missingCount} từ).`;
+    suggestion = kind === "p1" ? normalizeExcessWhitespace(targetText) : "";
+  }
+
   return {
-    accuracy,
+    status,
+    passed,
+    source: "strict-local",
+    feedback,
+    suggestion,
+    accuracy: isExactNormalized && formatErrorCount === 0 ? 100 : accuracy,
     wordCount,
     targetWordCount,
     correctCount,
@@ -718,4 +834,595 @@ export function gradeSubmission(
     passedMastery,
     mistakes,
   };
+}
+
+// ============================================================================
+// TIER 1 + TIER 2 HYBRID GRADING ENGINE & LOCAL SYNONYM FALLBACK
+// ============================================================================
+
+export interface HybridGradeItemInput {
+  id: string;
+  taskType: TaskKind;
+  question: string;
+  expected: string;
+  userAnswer: string;
+}
+
+export interface HybridBatchResponse {
+  results: Record<string, GradeResult>;
+  notice?: string;
+}
+
+interface ApiGradeItemResult {
+  id: string;
+  status: GradeStatus;
+  passed: boolean;
+  score: number;
+  feedback: string;
+  suggestion: string;
+}
+
+interface ApiGradePayload {
+  ok?: boolean;
+  results?: ApiGradeItemResult[];
+  error?: string;
+  reason?: string;
+  fallback?: boolean;
+  fallbackReason?: string;
+  message?: string;
+}
+
+/**
+ * Filter diff mistakes so accepted/paraphrased answers don't flood the mistake log,
+ * keeping likely typo pairs when a submission fails or receives a warning.
+ */
+function extractLikelyTypoMistakes(diff: DiffToken[]): SpellingMistake[] {
+  const result: SpellingMistake[] = [];
+  for (const tok of diff) {
+    if (tok.type === "wrong" && tok.expected && tok.typed) {
+      const exp = stripEdgePunct(tok.expected);
+      const typ = stripEdgePunct(tok.typed);
+      if (exp && typ && exp.toLowerCase() !== typ.toLowerCase() && wordSimilarity(exp, typ) >= 0.55) {
+        result.push({ expected: exp, typed: typ });
+      }
+    }
+  }
+  return result;
+}
+
+const PHRASE_SYNONYMS: Array<[RegExp, string]> = [
+  [/\bplay video games\b/g, "play games"],
+  [/\bplaying video games\b/g, "playing games"],
+  [/\bplay computer games\b/g, "play games"],
+  [/\bplaying computer games\b/g, "playing games"],
+  [/\ba lot of\b/g, "many"],
+  [/\blots of\b/g, "many"],
+  [/\bin my free time\b/g, "in free time"],
+  [/\bin my spare time\b/g, "in free time"],
+  [/\bduring my free time\b/g, "in free time"],
+  [/\bwork out\b/g, "exercise"],
+  [/\bworking out\b/g, "exercising"],
+  [/\bdo exercise\b/g, "exercise"],
+  [/\bmeet my friends?\b/g, "meet friends"],
+  [/\bhang out with my friends?\b/g, "meet friends"],
+  [/\bwatch films?\b/g, "watch movies"],
+  [/\bsee movies?\b/g, "watch movies"],
+  [/\bsee films?\b/g, "watch movies"],
+  [/\bgo for a walk\b/g, "walk"],
+  [/\btake a bus\b/g, "go by bus"],
+  [/\btravel by bus\b/g, "go by bus"],
+  [/\bride a bike\b/g, "cycle"],
+  [/\bgo by bike\b/g, "cycle"],
+  [/\b(?:go|travel|commute) by (?:my )?(?:electric )?motorbike\b/g, "ride motorbike"],
+  [/\bride (?:my |an |a )?(?:electric )?motorbike\b/g, "ride motorbike"],
+  [/\bi am from\b/g, "i come from"],
+  [/\bhow are you\b/g, "how things"],
+  [/\bhow's it going\b/g, "how things"],
+  [/\bi hope you(?:'re| are) well\b/g, "hope well"],
+  [/\bi'm\b/g, "i am"],
+  [/\bit's\b/g, "it is"],
+  [/\byou're\b/g, "you are"],
+  [/\bwe're\b/g, "we are"],
+  [/\bdon't\b/g, "do not"],
+  [/\bdoesn't\b/g, "does not"],
+  [/\bcan't\b/g, "cannot"],
+  [/\bi've\b/g, "i have"],
+  [/\bcan not\b/g, "cannot"],
+  [/\bfavourite\b/g, "favorite"],
+  [/\bcolour\b/g, "color"],
+  [/\bcentre\b/g, "center"],
+  [/\btravelling\b/g, "traveling"],
+  [/\bprogramme\b/g, "program"],
+];
+
+const WORD_SYNONYMS: Record<string, string> = {
+  enjoy: "like",
+  enjoys: "likes",
+  enjoyed: "liked",
+  love: "like",
+  loves: "likes",
+  loved: "liked",
+  adore: "like",
+  often: "usually",
+  normally: "usually",
+  frequently: "usually",
+  happy: "glad",
+  excited: "glad",
+  pleased: "glad",
+  delighted: "glad",
+  helpful: "useful",
+  beneficial: "useful",
+  nice: "good",
+  great: "good",
+  wonderful: "good",
+  amazing: "good",
+  fantastic: "good",
+  awesome: "good",
+  important: "essential",
+  necessary: "essential",
+  big: "large",
+  huge: "large",
+  small: "little",
+  tiny: "little",
+  friend: "friends",
+  movie: "movies",
+  film: "movies",
+  films: "movies",
+  game: "games",
+  delicious: "tasty",
+  yummy: "tasty",
+  calm: "relaxed",
+  comfortable: "relaxed",
+  motorbike: "motorcycle",
+};
+
+function canonicalizeForFlex(text: string): string {
+  let lower = normalizeQuotes(text)
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+  for (const [pattern, replacement] of PHRASE_SYNONYMS) {
+    lower = lower.replace(pattern, replacement);
+  }
+  const tokens = lower
+    .split(" ")
+    .map((t) => stripEdgePunct(t))
+    .filter(Boolean)
+    .map((t) => WORD_SYNONYMS[t] ?? t);
+  return tokens.join(" ");
+}
+
+/**
+ * Tier 2 offline/quota fallback grader: evaluates synonym equivalence,
+ * typo similarity (e.g., "coffe" -> warning), punctuation, and APTIS rules locally.
+ */
+export function gradeFlexibleLocal(
+  targetText: string,
+  typedText: string,
+  kind: TaskKind,
+  source: GradeSource = "fallback-local"
+): GradeResult {
+  const base = gradeSubmission(targetText, typedText, kind);
+  const clean = normalizeQuotes(typedText).trim();
+  const cleanTarget = normalizeExcessWhitespace(targetText);
+
+  if (!clean) {
+    return {
+      ...base,
+      status: "wrong",
+      passed: false,
+      source,
+      accuracy: 0,
+      feedback: "Bạn chưa nhập câu trả lời.",
+      suggestion: kind === "p1" ? cleanTarget : "",
+    };
+  }
+
+  // Exact match check first
+  if (
+    normalizeExcessWhitespace(typedText) === cleanTarget &&
+    !/\s+[.,!?]/.test(clean) &&
+    base.formatErrorCount === 0
+  ) {
+    return {
+      ...base,
+      status: "exact",
+      passed: true,
+      source: source === "fallback-local" ? "tier1-exact" : source,
+      accuracy: 100,
+      feedback: "Chuẩn xác 100% theo văn mẫu!",
+      suggestion: "",
+      mistakes: [],
+    };
+  }
+
+  // Check mandatory structural rules first
+  const wcRule = base.rules.find((r) => r.id === "wc");
+  const svRule = base.rules.find((r) => r.id === "subject_verb");
+  if (svRule && !svRule.passed) {
+    return {
+      ...base,
+      status: "wrong",
+      passed: false,
+      source,
+      accuracy: Math.min(base.accuracy, 45),
+      feedback: "Câu Part 1 thiếu Chủ ngữ hoặc Vị ngữ — không trả lời cụm từ cộc lốc.",
+      suggestion: cleanTarget,
+    };
+  }
+  if (wcRule && !wcRule.passed) {
+    return {
+      ...base,
+      status: "wrong",
+      passed: false,
+      source,
+      accuracy: Math.min(base.accuracy, 55),
+      feedback: wcRule.detail,
+      suggestion: "",
+    };
+  }
+
+  const canonTarget = canonicalizeForFlex(targetText);
+  const canonTyped = canonicalizeForFlex(typedText);
+  const canonDiff = computeWordDiff(canonTarget, canonTyped);
+  const canonTargetLen = canonTarget ? canonTarget.split(" ").length : 0;
+  const canonTypedLen = canonTyped ? canonTyped.split(" ").length : 0;
+  const canonDenom = Math.max(canonTargetLen, canonTypedLen);
+  const canonAccuracy =
+    canonDenom === 0 ? 0 : Math.round((canonDiff.correctCount / canonDenom) * 1000) / 10;
+
+  // Detect minor surface & APTIS style warnings
+  const failedRules = base.rules.filter((r) => !r.passed && r.severity === "error");
+  const surfaceFails = failedRules.filter((r) => SURFACE_RULE_IDS.has(r.id));
+  const styleFails = failedRules.filter((r) => HARD_CONTENT_RULE_IDS.has(r.id));
+
+  // Detect near-miss typos (e.g. "coffe" vs "coffee")
+  const typoPairs: SpellingMistake[] = [];
+  for (const tok of canonDiff.diff) {
+    if (tok.type === "wrong" && tok.expected && tok.typed) {
+      const exp = stripEdgePunct(tok.expected);
+      const typ = stripEdgePunct(tok.typed);
+      const dist = levenshtein(exp, typ);
+      const sim = wordSimilarity(exp, typ);
+      if (exp && typ && dist >= 1 && dist <= 2 && sim >= 0.72) {
+        typoPairs.push({ expected: exp, typed: typ });
+      }
+    }
+  }
+
+  // Case A: Synonym / paraphrase matches canonical target >= 88% with no typos or hard fails
+  if (canonAccuracy >= 88 && typoPairs.length === 0 && styleFails.length === 0) {
+    if (surfaceFails.length === 0) {
+      return {
+        ...base,
+        status: "accepted",
+        passed: true,
+        source,
+        accuracy: Math.max(95, Math.min(99, Math.round(canonAccuracy))),
+        formatErrorCount: 0,
+        passedMastery: true,
+        mistakes: [],
+        feedback:
+          canonAccuracy >= 99
+            ? "Đúng ý & đúng cấu trúc (chấp nhận từ đồng nghĩa/diễn đạt tương đương)."
+            : "Đạt chuẩn B1 (diễn đạt linh hoạt, giữ đúng trọng tâm và ngữ pháp).",
+        suggestion: "",
+      };
+    }
+
+    return {
+      ...base,
+      status: "warning",
+      passed: false,
+      source,
+      accuracy: 85,
+      passedMastery: false,
+      mistakes: [],
+      feedback: `Đúng ý nhưng cần sửa lỗi nhỏ: ${surfaceFails[0].detail}`,
+      suggestion: buildSurfaceFixSuggestion(typedText, targetText, kind),
+    };
+  }
+
+  // Case B: Core words match nicely EXCEPT 1-2 spelling typos (e.g. "coffe" instead of "coffee")
+  const effectiveHits = canonDiff.correctCount + typoPairs.length;
+  const effectiveRatio = canonDenom === 0 ? 0 : effectiveHits / canonDenom;
+  if (typoPairs.length > 0 && effectiveRatio >= 0.75 && styleFails.length === 0) {
+    const firstTypo = typoPairs[0];
+    return {
+      ...base,
+      status: "warning",
+      passed: false,
+      source,
+      accuracy: Math.max(72, Math.min(89, Math.round(canonAccuracy))),
+      passedMastery: false,
+      mistakes: typoPairs,
+      feedback: `Đúng ý nhưng sai chính tả nhẹ ở từ "${firstTypo.typed}" (sửa thành "${firstTypo.expected}").`,
+      suggestion: buildTypoFixSuggestion(typedText, typoPairs, kind),
+    };
+  }
+
+  // Case C: Style violation on an otherwise good answer (e.g. contraction in Manager email, like+Ving)
+  if (styleFails.length > 0 && canonAccuracy >= 72) {
+    return {
+      ...base,
+      status: "warning",
+      passed: false,
+      source,
+      accuracy: Math.max(68, Math.min(84, Math.round(canonAccuracy))),
+      passedMastery: false,
+      mistakes: typoPairs,
+      feedback: styleFails[0].detail,
+      suggestion: kind === "p1" ? cleanTarget : "",
+    };
+  }
+
+  // Case D: Moderate overlap (>= 65%) -> warning for minor gap, otherwise wrong
+  if (canonAccuracy >= 72 && styleFails.length === 0 && (surfaceFails.length > 0 || canonDiff.wrongCount + canonDiff.missingCount <= 2)) {
+    return {
+      ...base,
+      status: "warning",
+      passed: false,
+      source,
+      accuracy: Math.round(canonAccuracy),
+      passedMastery: false,
+      mistakes: extractLikelyTypoMistakes(base.diff),
+      feedback: surfaceFails[0]?.detail || "Gần đúng ý nhưng còn lỗi nhỏ về diễn đạt hoặc chi tiết.",
+      suggestion: kind === "p1" ? cleanTarget : "",
+    };
+  }
+
+  return {
+    ...base,
+    status: "wrong",
+    passed: false,
+    source,
+    accuracy: Math.min(base.accuracy, Math.round(canonAccuracy)),
+    passedMastery: false,
+    mistakes: extractLikelyTypoMistakes(base.diff),
+    feedback:
+      styleFails[0]?.detail ||
+      surfaceFails[0]?.detail ||
+      "Chưa khớp trọng tâm hoặc còn lỗi ngữ pháp/cấu trúc câu.",
+    suggestion: kind === "p1" ? cleanTarget : "",
+  };
+}
+
+function buildTypoFixSuggestion(
+  typedText: string,
+  typos: SpellingMistake[],
+  kind: TaskKind
+): string {
+  let next = normalizeExcessWhitespace(typedText);
+  for (const t of typos) {
+    const escaped = t.typed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    next = next.replace(new RegExp(`\\b${escaped}\\b`, "i"), t.expected);
+  }
+  return buildSurfaceFixSuggestion(next, next, kind);
+}
+
+function applyDeterministicGuardrails(
+  rawAi: ApiGradeItemResult,
+  base: GradeResult,
+  typedText: string,
+  targetText: string,
+  kind: TaskKind
+): GradeResult {
+  const wcRule = base.rules.find((r) => r.id === "wc");
+  const svRule = base.rules.find((r) => r.id === "subject_verb");
+  const failedErrors = base.rules.filter((r) => !r.passed && r.severity === "error");
+  const surfaceFails = failedErrors.filter((r) => SURFACE_RULE_IDS.has(r.id));
+  const styleFails = failedErrors.filter(
+    (r) => HARD_CONTENT_RULE_IDS.has(r.id) && r.id !== "wc" && r.id !== "subject_verb"
+  );
+
+  let status: GradeStatus = rawAi.status;
+  let score = Math.max(0, Math.min(100, Math.round(rawAi.score)));
+  let feedback = (rawAi.feedback || "").trim();
+  let suggestion = (rawAi.suggestion || "").trim();
+
+  // Hard deterministic overrides for core APTIS structural requirements
+  if (svRule && !svRule.passed) {
+    status = "wrong";
+    score = Math.min(score, 45);
+    feedback = "Câu Part 1 thiếu Chủ ngữ hoặc Vị ngữ — không trả lời cụm từ trống không.";
+    suggestion = suggestion || normalizeExcessWhitespace(targetText);
+  } else if (wcRule && !wcRule.passed) {
+    status = "wrong";
+    score = Math.min(score, 55);
+    feedback = wcRule.detail;
+  } else if ((status === "exact" || status === "accepted") && styleFails.length > 0) {
+    status = "warning";
+    score = Math.min(score, 82);
+    feedback = styleFails[0].detail;
+  } else if ((status === "exact" || status === "accepted") && surfaceFails.length > 0) {
+    status = "warning";
+    score = Math.min(score, 88);
+    feedback = surfaceFails[0].detail;
+    suggestion = suggestion || buildSurfaceFixSuggestion(typedText, targetText, kind);
+  }
+
+  const passed = status === "exact" || status === "accepted";
+  const normalizedAccuracy =
+    status === "exact"
+      ? 100
+      : status === "accepted"
+      ? Math.max(95, score)
+      : Math.min(89, score);
+
+  return {
+    ...base,
+    status,
+    passed,
+    source: "tier2-ai",
+    feedback:
+      feedback ||
+      (passed
+        ? "Đạt chuẩn APTIS B1 (chấp nhận diễn đạt linh hoạt)."
+        : "Cần rà soát lại lỗi nhỏ được gợi ý."),
+    suggestion: passed ? "" : suggestion,
+    accuracy: normalizedAccuracy,
+    formatErrorCount: passed ? 0 : Math.max(base.formatErrorCount, 1),
+    passedMastery: passed,
+    mistakes: passed ? [] : extractLikelyTypoMistakes(base.diff),
+  };
+}
+
+function formatFallbackNotice(reason?: string, httpStatus?: number): string {
+  const code = (reason || "").toUpperCase();
+  if (code === "MISSING_API_KEY" || httpStatus === 503) {
+    return "Chưa cấu hình GEMINI_API_KEY trên server — đang chấm bằng bộ đối chiếu đồng nghĩa tại máy.";
+  }
+  if (code === "RATE_LIMIT" || httpStatus === 429) {
+    return "AI tạm hết lượt (429) — đã tự chuyển sang bộ chấm linh hoạt tại máy.";
+  }
+  return "Không kết nối được Gemini AI — đã tự chuyển sang bộ chấm linh hoạt tại máy.";
+}
+
+/**
+ * 2-tier Hybrid Batched Grader:
+ * - Strict mode: runs exact-match deterministic grader locally.
+ * - Hybrid mode: Tier 1 exact fast-pass -> sends ONLY non-empty non-exact answers
+ *   in 1 batch request to `/api/grade` -> auto-falls back to local synonym grader on error/429.
+ */
+export async function gradeHybridBatch(
+  items: HybridGradeItemInput[],
+  mode: GradingMode
+): Promise<HybridBatchResponse> {
+  const results: Record<string, GradeResult> = {};
+
+  if (mode === "strict") {
+    for (const item of items) {
+      results[item.id] = gradeSubmission(item.expected, item.userAnswer, item.taskType);
+    }
+    return { results };
+  }
+
+  const tier2Queue: HybridGradeItemInput[] = [];
+  const baseMap = new Map<string, GradeResult>();
+
+  // TIER 1: Client fast exact comparison
+  for (const item of items) {
+    const cleanTyped = normalizeQuotes(item.userAnswer).trim();
+    const base = gradeSubmission(item.expected, item.userAnswer, item.taskType);
+    baseMap.set(item.id, base);
+
+    if (!cleanTyped) {
+      results[item.id] = {
+        ...base,
+        status: "wrong",
+        passed: false,
+        source: "tier1-exact",
+        accuracy: 0,
+        feedback: "Bạn chưa nhập nội dung câu trả lời.",
+        suggestion: item.taskType === "p1" ? normalizeExcessWhitespace(item.expected) : "",
+        passedMastery: false,
+      };
+      continue;
+    }
+
+    const normTyped = normalizeExcessWhitespace(item.userAnswer);
+    const normTarget = normalizeExcessWhitespace(item.expected);
+    const hasSpaceBeforePunct = /\s+[.,!?]/.test(cleanTyped);
+    const nonSpacingFormatErrors = base.rules.filter(
+      (r) => !r.passed && r.severity === "error" && r.id !== "punctuation_spacing"
+    ).length;
+
+    if (normTyped === normTarget && !hasSpaceBeforePunct && nonSpacingFormatErrors === 0) {
+      results[item.id] = {
+        ...base,
+        status: "exact",
+        passed: true,
+        source: "tier1-exact",
+        accuracy: 100,
+        formatErrorCount: 0,
+        passedMastery: true,
+        mistakes: [],
+        feedback: "Chuẩn xác 100% theo văn mẫu (Tier 1)!",
+        suggestion: "",
+      };
+    } else {
+      tier2Queue.push(item);
+    }
+  }
+
+  if (tier2Queue.length === 0) {
+    return { results };
+  }
+
+  // TIER 2: Single batched request to /api/grade
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
+
+    const response = await fetch("/api/grade", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        items: tier2Queue.map((item) => {
+          const range = getWordRange(item.taskType);
+          return {
+            id: item.id,
+            taskType: item.taskType,
+            question: item.question,
+            expected: item.expected,
+            userAnswer: item.userAnswer,
+            wordMin: range.min,
+            wordMax: range.max,
+          };
+        }),
+      }),
+    });
+    clearTimeout(timeoutId);
+
+    let payload: ApiGradePayload | null = null;
+    try {
+      payload = (await response.json()) as ApiGradePayload;
+    } catch {
+      payload = null;
+    }
+
+    if (
+      response.ok &&
+      payload?.ok !== false &&
+      Array.isArray(payload?.results) &&
+      !payload.fallback &&
+      !payload.fallbackReason
+    ) {
+      const apiById = new Map(payload.results.map((r) => [r.id, r]));
+      for (const q of tier2Queue) {
+        const aiItem = apiById.get(q.id);
+        const base = baseMap.get(q.id)!;
+        if (aiItem) {
+          results[q.id] = applyDeterministicGuardrails(
+            aiItem,
+            base,
+            q.userAnswer,
+            q.expected,
+            q.taskType
+          );
+        } else {
+          results[q.id] = gradeFlexibleLocal(q.expected, q.userAnswer, q.taskType);
+        }
+      }
+      return { results };
+    }
+
+    const notice = formatFallbackNotice(
+      payload?.reason || payload?.error || payload?.fallbackReason,
+      response.status
+    );
+    for (const q of tier2Queue) {
+      results[q.id] = gradeFlexibleLocal(q.expected, q.userAnswer, q.taskType);
+    }
+    return { results, notice };
+  } catch {
+    for (const q of tier2Queue) {
+      results[q.id] = gradeFlexibleLocal(q.expected, q.userAnswer, q.taskType);
+    }
+    return {
+      results,
+      notice: formatFallbackNotice("network"),
+    };
+  }
 }

@@ -2,6 +2,12 @@ export type TaskKind = "p1" | "p2" | "p3" | "p4-friend" | "p4-manager";
 
 export type SupportLevel = "shadow" | "fill" | "exam";
 
+export type GradingMode = "hybrid" | "strict";
+
+export type GradeStatus = "exact" | "accepted" | "warning" | "wrong";
+
+export type GradeSource = "tier1-exact" | "tier2-ai" | "fallback-local" | "strict-local";
+
 export interface WordLimit {
   min: number;
   max: number;
@@ -117,6 +123,11 @@ export interface SpellingMistake {
 }
 
 export interface GradeResult {
+  status: GradeStatus;
+  passed: boolean;
+  source: GradeSource;
+  feedback: string;
+  suggestion: string;
   accuracy: number;
   wordCount: number;
   targetWordCount: number;
@@ -196,6 +207,7 @@ export type CloudSyncState =
 export interface UserProgressStore {
   version: number;
   theme: "light" | "dark";
+  gradingMode?: GradingMode;
   templates: Record<string, TemplateProgress>;
   sets: Record<number, SetProgress>;
   mistakes: Record<string, MistakeRecord>;

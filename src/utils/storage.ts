@@ -12,6 +12,7 @@ export function createEmptyStore(): UserProgressStore {
   return {
     version: 1,
     theme: "light",
+    gradingMode: "hybrid",
     templates: {},
     sets: {},
     mistakes: {},
@@ -27,6 +28,7 @@ export function loadProgress(): UserProgressStore {
     return {
       version: 1,
       theme: parsed.theme === "dark" ? "dark" : "light",
+      gradingMode: parsed.gradingMode === "strict" ? "strict" : "hybrid",
       templates: parsed.templates || {},
       sets: parsed.sets || {},
       mistakes: parsed.mistakes || {},
@@ -200,6 +202,7 @@ export function parseImportedProgress(raw: string): UserProgressStore | null {
     return {
       version: 1,
       theme: parsed.theme === "dark" ? "dark" : "light",
+      gradingMode: parsed.gradingMode === "strict" ? "strict" : "hybrid",
       templates: parsed.templates || {},
       sets: parsed.sets || {},
       mistakes: parsed.mistakes || {},
@@ -318,6 +321,7 @@ export function mergeProgressStores(
   return {
     version: 1,
     theme: local.theme,
+    gradingMode: local.gradingMode ?? r.gradingMode ?? "hybrid",
     templates,
     sets,
     mistakes,

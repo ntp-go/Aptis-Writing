@@ -14,6 +14,7 @@ import type {
   ActivityLogItem,
   AptisDataset,
   CloudSyncState,
+  GradingMode,
   SetDrafts,
   SpellingMistake,
   UserProgressStore,
@@ -251,6 +252,15 @@ export function App() {
     setProgress((prev) => ({
       ...createEmptyStore(),
       theme: prev.theme,
+      gradingMode: prev.gradingMode ?? "hybrid",
+    }));
+  };
+
+  const gradingMode: GradingMode = progress.gradingMode === "strict" ? "strict" : "hybrid";
+  const handleChangeGradingMode = (nextMode: GradingMode) => {
+    setProgress((prev) => ({
+      ...prev,
+      gradingMode: nextMode,
     }));
   };
 
@@ -354,6 +364,8 @@ export function App() {
             templates={dataset.templates}
             progress={progress}
             selectedId={selectedTemplateId}
+            gradingMode={gradingMode}
+            onChangeGradingMode={handleChangeGradingMode}
             onSelectTemplate={setSelectedTemplateId}
             onSaveAttempt={handleTemplateAttempt}
             onJumpToSet={handleOpenSet}
@@ -365,6 +377,8 @@ export function App() {
             sets={dataset.sets}
             progress={progress}
             selectedSetId={selectedSetId}
+            gradingMode={gradingMode}
+            onChangeGradingMode={handleChangeGradingMode}
             onSelectSet={setSelectedSetId}
             onSaveDrafts={handleSaveSetDrafts}
             onSubmitFullSet={handleSubmitFullSet}
