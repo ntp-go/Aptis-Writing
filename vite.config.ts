@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 
 interface IncomingStreamLike {
   method?: string;
+  body?: unknown;
   setEncoding?: (encoding: string) => void;
   on?: (event: string, listener: (chunk?: unknown) => void) => void;
 }
@@ -11,18 +12,34 @@ function localApiGradePlugin(env: Record<string, string>): Plugin {
   return {
     name: "local-api-grade",
     configureServer(server) {
+      // Inject .env / .env.local keys into runtime env if not already set in shell
+      const procEnv = (
+        globalThis as { process?: { env?: Record<string, string | undefined> } }
+      ).process?.env;
+      if (procEnv) {
+        if (env.GEMINI_API_KEY !== undefined && procEnv.GEMINI_API_KEY === undefined) {
+          procEnv.GEMINI_API_KEY = env.GEMINI_API_KEY;
+        }
+        if (env.GEMINI_MODEL !== undefined && procEnv.GEMINI_MODEL === undefined) {
+          procEnv.GEMINI_MODEL = env.GEMINI_MODEL;
+        }
+      }
+
       server.middlewares.use("/api/grade", (rawReq, res, next) => {
         const req = rawReq as unknown as IncomingStreamLike;
-        if (req.method !== "POST") {
-          res.statusCode = 405;
-          res.setHeader("Content-Type", "application/json; charset=utf-8");
-          res.end(
-            JSON.stringify({
-              ok: false,
-              error: "METHOD_NOT_ALLOWED",
-              message: "Method Not Allowed. Use POST.",
-            })
-          );
+        const method = req.method || "GET";
+
+        if (method === "GET" || method === "HEAD" || method === "OPTIONS") {
+          void (async () => {
+            try {
+              const mod = (await server.ssrLoadModule("/api/grade.js")) as {
+                default: (r: unknown, s: unknown) => Promise<void>;
+              };
+              await mod.default(req, res);
+            } catch {
+              next();
+            }
+          })();
           return;
         }
 
@@ -33,57 +50,20 @@ function localApiGradePlugin(env: Record<string, string>): Plugin {
         });
         req.on?.("end", async () => {
           try {
-            const parsed = JSON.parse(chunks.join("") || "{}") as { items?: unknown[] };
-            const items = Array.isArray(parsed.items) ? parsed.items : [];
-
-            const mod = (await server.ssrLoadModule("/api/_gemini.ts")) as {
-              gradeItemsWithGemini: (
-                items: unknown[],
-                envOverride?: Record<string, string | undefined>
-              ) => Promise<{
-                ok: boolean;
-                httpStatus: number;
-                model: string;
-                results?: unknown[];
-                fallback?: boolean;
-                reason?: string;
-                message?: string;
-              }>;
+            req.body = chunks.join("");
+            const mod = (await server.ssrLoadModule("/api/grade.js")) as {
+              default: (r: unknown, s: unknown) => Promise<void>;
             };
-
-            const outcome = await mod.gradeItemsWithGemini(items, env);
-            res.statusCode = outcome.httpStatus;
-            res.setHeader("Content-Type", "application/json; charset=utf-8");
-            res.end(
-              JSON.stringify(
-                outcome.ok
-                  ? {
-                      ok: true,
-                      model: outcome.model,
-                      results: outcome.results || [],
-                    }
-                  : {
-                      ok: false,
-                      error: outcome.reason || "UPSTREAM_ERROR",
-                      reason: outcome.reason || "UPSTREAM_ERROR",
-                      fallback: Boolean(outcome.fallback),
-                      model: outcome.model,
-                      message:
-                        outcome.message ||
-                        "Không thể chấm bằng AI, chuyển sang local.",
-                      results: [],
-                    }
-              )
-            );
-          } catch {
-            res.statusCode = 400;
+            await mod.default(req, res);
+          } catch (err) {
+            res.statusCode = 500;
             res.setHeader("Content-Type", "application/json; charset=utf-8");
             res.end(
               JSON.stringify({
+                error: true,
                 ok: false,
-                error: "INVALID_JSON",
                 fallback: true,
-                message: "Payload JSON không hợp lệ.",
+                message: err instanceof Error ? err.message : "Dev server error",
                 results: [],
               })
             );

@@ -864,8 +864,8 @@ interface ApiGradeItemResult {
 
 interface ApiGradePayload {
   ok?: boolean;
+  error?: boolean | string;
   results?: ApiGradeItemResult[];
-  error?: string;
   reason?: string;
   fallback?: boolean;
   fallbackReason?: string;
@@ -1385,6 +1385,7 @@ export async function gradeHybridBatch(
     if (
       response.ok &&
       payload?.ok !== false &&
+      payload?.error !== true &&
       Array.isArray(payload?.results) &&
       !payload.fallback &&
       !payload.fallbackReason
@@ -1409,7 +1410,7 @@ export async function gradeHybridBatch(
     }
 
     const notice = formatFallbackNotice(
-      payload?.reason || payload?.error || payload?.fallbackReason,
+      payload?.reason || (typeof payload?.error === "string" ? payload.error : "") || payload?.fallbackReason,
       response.status
     );
     for (const q of tier2Queue) {
