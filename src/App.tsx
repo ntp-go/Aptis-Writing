@@ -8,6 +8,7 @@ import {
   PenTool,
   Cloud,
   CloudOff,
+  Zap,
 } from "lucide-react";
 import rawData from "./data/aptisData.json";
 import type {
@@ -42,10 +43,11 @@ import { CoreTemplateTrainer } from "./components/CoreTemplateTrainer";
 import { MockTestTrainer } from "./components/MockTestTrainer";
 import { DashboardView } from "./components/DashboardView";
 import { CloudSyncModal } from "./components/CloudSyncModal";
+import { CrashCourseView } from "./components/CrashCourseView";
 
 const dataset = rawData as AptisDataset;
 
-type MainTab = "templates" | "mock" | "dashboard";
+type MainTab = "templates" | "mock" | "crash" | "dashboard";
 
 export function App() {
   const [tab, setTab] = useState<MainTab>("templates");
@@ -312,11 +314,20 @@ export function App() {
             </button>
             <button
               type="button"
+              className={`nav-tab nav-tab-crash ${tab === "crash" ? "active" : ""}`}
+              onClick={() => setTab("crash")}
+              title="Lộ trình rút gọn cấp tốc 10 ngày + Bộ bổ nghĩa vạn năng dùng chung"
+            >
+              <Zap size={16} />
+              3. Cấp tốc 10 Ngày
+            </button>
+            <button
+              type="button"
               className={`nav-tab ${tab === "dashboard" ? "active" : ""}`}
               onClick={() => setTab("dashboard")}
             >
               <BarChart3 size={16} />
-              3. Tiến độ & Lịch sử
+              4. Tiến độ & Lịch sử
             </button>
           </nav>
 
@@ -384,6 +395,10 @@ export function App() {
             onSaveDrafts={handleSaveSetDrafts}
             onSubmitFullSet={handleSubmitFullSet}
           />
+        )}
+
+        {tab === "crash" && (
+          <CrashCourseView sets={dataset.sets} onJumpToSet={handleOpenSet} />
         )}
 
         {tab === "dashboard" && (

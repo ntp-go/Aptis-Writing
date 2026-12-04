@@ -1209,3 +1209,21 @@ select {
   border-color: var(--primary);
   color: #ffffff;
 }
+
+/* 10-Day Crash Course Tab & Banner */
+.nav-tab-crash {
+  color: var(--teal);
+}
+
+.nav-tab-crash.active {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.crash-banner {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--teal-bg) 0%, var(--primary-soft) 100%);
+  border: 1px solid var(--teal-border);
+  box-shadow: var(--shadow-sm);
+}
