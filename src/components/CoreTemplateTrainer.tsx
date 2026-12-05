@@ -664,8 +664,7 @@ export function CoreTemplateTrainer({
           <div className="card card-pad stack-md">
             <div className="row-between">
               <div className="small muted">
-                <strong>Hướng dẫn:</strong> Gõ đúng từng đáp án chốt (viết hoa chữ cái đầu, có dấu chấm{" "}
-                <code>.</code> cuối câu).
+                <strong>Hướng dẫn:</strong> Part 1 chỉ cần 1–5 từ (từ hoặc cụm từ ngắn gọn, không cần câu dài).
               </div>
               <div className="row-gap">
                 <button type="button" className="btn btn-sm" onClick={handleReset}>
@@ -787,7 +786,7 @@ export function CoreTemplateTrainer({
                       placeholder={
                         support === "shadow"
                           ? item.answer
-                          : "Gõ câu đủ Chủ – Vị (viết hoa chữ đầu, kết thúc dấu chấm)..."
+                          : "Gõ từ hoặc cụm từ ngắn gọn (1–5 từ)..."
                       }
                       value={val}
                       onChange={(e) => {
@@ -986,7 +985,7 @@ export function CoreTemplateTrainer({
                     : current.part === "4-manager"
                     ? "Dear Sir/Madam,\n\nI hope this email reaches you in the best health. My name is Nguyen The Phat...\n\nYours sincerely,\nNguyen The Phat."
                     : current.part === "4-friend"
-                    ? "Hi Nam,\n\nHow are you? I hope you're well...\n\nLove,\nPhat."
+                    ? "Hi Nam,\n\nHope you're well. Have you read..."
                     : "Bắt đầu gõ câu tiếng Anh của bạn vào đây..."
                 }
                 value={textInput}

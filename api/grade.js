@@ -7,19 +7,21 @@ Evaluate each item independently and classify it into exactly ONE of four status
 2. "accepted" (passed: true, score: 95-100):
    - Different wording/paraphrasing or synonyms that preserve equivalent, natural meaning and directly answer the prompt/question.
    - Examples of acceptable synonyms/variations: enjoy <-> like/love; often <-> usually/normally; play video games <-> play games; meet my friend <-> meet my friends (when context fits); colour <-> color; cinema <-> theater; motorbike <-> electric motorbike; I am well <-> I am fine/good/great; or valid personal details directly answering the question.
-   - MUST be grammatically sound, MUST have full Subject + Verb (especially Part 1: sentence fragments like "Vietnamese." or "In Da Lat." are STRICTLY FORBIDDEN -> mark "wrong"), and MUST stay within [wordMin, wordMax] words (Part 1: 2-10 words).
+   - MUST stay within [wordMin, wordMax] words for that task:
+     + "p1" (Part 1 short messages, 1-5 words): Only concise words or short phrases are needed (full Subject + Verb sentence is NOT required). Answers like "Hanoi", "Da Lat.", "Playing video games.", "Very well.", or "I live in Hanoi." MUST be graded "accepted" (or "exact") if accurate and 1-5 words. Do NOT penalize missing a verb or missing trailing period in "p1".
+     + "p2" (20-30 words), "p3" (30-40 words), "p4-friend" (40-50 words), "p4-manager" (120-150 words): MUST be grammatically sound with complete sentences.
    - For "p4-manager" (formal email): must keep polite tone and 0 contractions (using contractions like "I'm", "don't" -> "warning").
    - Set "suggestion" to "" (empty string).
 
 3. "warning" (passed: false, score: 60-89):
-   - On-topic and understandable meaning with acceptable sentence structure, BUT contains minor surface errors such as:
+   - On-topic and understandable meaning with acceptable structure, BUT contains minor surface errors such as:
      + Small spelling typo (e.g. "coffe" instead of "coffee", "frend" instead of "friend")
-     + Missing ending period ".", minor capitalization error, space before punctuation ("Hanoi ."), or slight singular/plural/article slip
+     + Missing ending period ".", minor capitalization error (especially in Part 2/3/4), space before punctuation ("Hanoi ."), or slight singular/plural/article slip
      + Accidental contraction in formal "p4-manager" email, or missing 1 minor greeting detail.
    - Explain the exact word/punctuation error concisely in Vietnamese (<= 1 sentence) and provide the corrected sentence in "suggestion".
 
 4. "wrong" (passed: false, score: 0-55):
-   - Off-topic, fails to answer what the question asks, major grammar errors, sentence fragment without Subject + Verb (Part 1), or fails the required word count limit (< wordMin or > wordMax).
+   - Off-topic, fails to answer what the question asks, major grammar errors (or sentence fragment in Part 2/3/4 — note sentence fragments/phrases ARE allowed in Part 1), or fails the required word count limit (< wordMin or > wordMax).
    - Explain the mistake concisely in Vietnamese (<= 1 sentence) and provide a brief valid correction in "suggestion".
 
 CRITICAL OUTPUT RULES:
@@ -257,8 +259,8 @@ export default async function handler(req, res) {
         learnerAnswer: userAnswer,
         actualWordCount: actualWords,
         wordLimit: {
-          min: Number(it?.wordMin) || 2,
-          max: Number(it?.wordMax) || 10,
+          min: Number(it?.wordMin) || 1,
+          max: Number(it?.wordMax) || 5,
         },
       };
     });

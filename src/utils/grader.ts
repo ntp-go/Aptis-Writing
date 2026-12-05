@@ -80,13 +80,13 @@ export function normalizeExcessWhitespace(text: string): string {
 export function getWordRange(kind: TaskKind): { min: number; max: number } {
   switch (kind) {
     case "p1":
-      return { min: 2, max: 10 };
+      return { min: 1, max: 5 };
     case "p2":
       return { min: 20, max: 30 };
     case "p3":
       return { min: 30, max: 40 };
     case "p4-friend":
-      return { min: 45, max: 60 };
+      return { min: 40, max: 50 };
     case "p4-manager":
       return { min: 120, max: 150 };
   }
@@ -349,52 +349,30 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
   }
 
   if (kind === "p1") {
-    const wcOk = wc >= 2 && wc <= 10;
+    const wcOk = wc >= 1 && wc <= 5;
     rules.push({
       id: "wc",
-      label: "Số từ Part 1 (chuẩn Slide 3: tối đa 10 từ)",
+      label: "Số từ Part 1 (1–5 từ/câu)",
       passed: wcOk,
       detail: wcOk
-        ? `Đạt chuẩn (${wc} từ, nằm gọn trong giới hạn ≤ 10 từ).`
-        : wc < 2
-        ? `Quá ngắn (${wc} từ) — Slide 4 yêu cầu viết đủ Chủ ngữ + Vị ngữ, không trả lời trống không!`
-        : `Quá dài (${wc} từ) — Giới hạn hệ thống tối đa 10 từ/câu.`,
+        ? `Đạt chuẩn (${wc} từ — gọn trong giới hạn 1–5 từ).`
+        : wc < 1
+        ? "Chưa có nội dung trả lời."
+        : `Quá dài (${wc} từ) — Part 1 chỉ cần 1–5 từ (từ hoặc cụm từ ngắn gọn, không cần câu dài).`,
       severity: "error",
     });
 
-    const P1_VERB_RE =
-      /\b(?:am|is|are|was|were|be|have|has|had|do|does|did|can|could|will|would|like|likes|liked|enjoy|enjoys|enjoyed|love|loves|loved|adore|adores|prefer|prefers|preferred|want|wants|wanted|need|needs|needed|live|lives|lived|go|goes|went|ride|rides|rode|wear|wears|wore|walk|walks|walked|carry|carries|carried|watch|watches|watched|listen|listens|listened|play|plays|played|work|works|worked|study|studies|studied|learn|learns|learned|drink|drinks|drank|eat|eats|ate|cook|cooks|cooked|read|reads|write|writes|wrote|meet|meets|met|use|uses|used|teach|teaches|taught|visit|visits|visited|feel|feels|felt|stay|stays|stayed|travel|travels|traveled|drive|drives|drove|take|takes|took|wake|wakes|woke|sleep|sleeps|slept|get|gets|got|buy|buys|bought|help|helps|helped|rain|rains|rained|shine|shines|make|makes|made|spend|spends|spent|find|finds|found|think|thinks|thought|know|knows|knew|born|i'm|he's|she's|it's|we're|they're|i've|we've|they've|i'll|don't|doesn't|didn't|can't|won't|isn't|aren't)\b/i;
-    const hasVerb = wc >= 2 && P1_VERB_RE.test(clean);
-    rules.push({
-      id: "subject_verb",
-      label: "Đủ Chủ ngữ – Vị ngữ (Slide 4 PPTX)",
-      passed: hasVerb,
-      detail: hasVerb
-        ? "Đạt chuẩn (câu có đầy đủ Chủ ngữ + Vị ngữ)."
-        : "Câu có vẻ bị thiếu Chủ ngữ hoặc Vị ngữ (tránh trả lời trống không kiểu 'Vietnamese.' hay 'In Da Lat.').",
-      severity: "error",
-    });
-
-    const capOk = /^[A-Z]/.test(clean);
+    const capOk = /^[A-Z0-9]/.test(clean);
     rules.push({
       id: "cap_start",
-      label: "Viết hoa chữ cái đầu",
+      label: "Viết hoa chữ cái đầu (khuyến nghị)",
       passed: capOk,
       detail: capOk
         ? "Đạt chuẩn (chữ đầu đã viết hoa)."
-        : `Chữ đầu đang viết thường ("${clean[0]}"). Hãy viết hoa chữ cái đầu tiên.`,
-      severity: "error",
+        : `Gợi ý: nên viết hoa chữ cái đầu ("${clean[0]}").`,
+      severity: "warning",
     });
-    const dotOk = /\.$/.test(clean);
-    rules.push({
-      id: "end_dot",
-      label: "Có dấu chấm (.) cuối câu",
-      passed: dotOk,
-      detail: dotOk
-        ? "Đạt chuẩn (đã có dấu chấm cuối câu)."
-        : "Thiếu dấu chấm (.) ở cuối câu.",
-      severity: "error",
-    });
+
     rules.push(makePunctuationSpacingRule(clean));
     return rules;
   }
@@ -404,15 +382,15 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
     const inSafe = wc >= 24 && wc <= 30;
     rules.push({
       id: "wc",
-      label: "Số từ Part 2 (20–30 từ · Cách B: 24–30 từ)",
+      label: "Số từ Part 2 (Điền biểu mẫu: 20–30 từ)",
       passed: wcOk,
       detail: wcOk
         ? inSafe
           ? `Rất chuẩn (${wc} từ, nằm gọn trong mục tiêu 24–30 từ).`
-          : `Đạt chuẩn (${wc} từ). Mẹo: nên viết 24–30 từ để đủ câu ghép/phức.`
+          : `Đạt chuẩn (${wc} từ). Mẹo: nên viết 24–30 từ để câu hoàn chỉnh, rõ ý.`
         : wc < 20
-        ? `Thiếu từ! Đang có ${wc} từ (cần tối thiểu 20 từ).`
-        : `Thừa từ! Đang có ${wc} từ (tối đa 30 từ theo Cách B).`,
+        ? `Thiếu từ! Đang có ${wc} từ (cần 20–30 từ).`
+        : `Thừa từ! Đang có ${wc} từ (tối đa 30 từ).`,
       severity: "error",
     });
 
@@ -466,7 +444,7 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
     const inSafe = wc >= 34 && wc <= 40;
     rules.push({
       id: "wc",
-      label: "Số từ Part 3 (30–40 từ · Cách B: 34–40 từ)",
+      label: "Số từ Part 3 (Mạng xã hội: 30–40 từ)",
       passed: wcOk,
       detail: wcOk
         ? inSafe
@@ -538,19 +516,19 @@ export function checkFormatRules(typedText: string, kind: TaskKind): FormatRuleR
   const tailText = lines.slice(-3).join("\n");
 
   if (kind === "p4-friend") {
-    const wcOk = wc >= 45 && wc <= 60;
-    const inSafe = wc >= 50 && wc <= 58;
+    const wcOk = wc >= 40 && wc <= 50;
+    const inSafe = wc >= 42 && wc <= 50;
     rules.push({
       id: "wc",
-      label: "Số từ Email Bạn (45–60 từ · Cách B: 50–58 từ)",
+      label: "Số từ Email Bạn (40–50 từ)",
       passed: wcOk,
       detail: wcOk
         ? inSafe
-          ? `Rất chuẩn (${wc} từ, nằm gọn trong mục tiêu 50–58 từ).`
-          : `Đạt chuẩn (${wc} từ). Mục tiêu Cách B: 50–58 từ.`
-        : wc < 45
-        ? `Hơi ngắn (${wc} từ). Nên viết 50–58 từ để đủ 7 bước Slide 24.`
-        : `Hơi dài (${wc} từ). Nên gói gọn trong 45–60 từ theo Cách B.`,
+          ? `Rất chuẩn (${wc} từ, nằm gọn trong khung 40–50 từ).`
+          : `Đạt chuẩn (${wc} từ). Mục tiêu gọn: 42–50 từ.`
+        : wc < 40
+        ? `Thiếu từ! Đang có ${wc} từ (cần 40–50 từ).`
+        : `Thừa từ! Đang có ${wc} từ (tối đa 50 từ).`,
       severity: "error",
     });
 
@@ -743,7 +721,7 @@ function buildSurfaceFixSuggestion(
   if (/^[a-z]/.test(fixed)) {
     fixed = fixed[0].toUpperCase() + fixed.slice(1);
   }
-  if ((kind === "p1" || kind === "p2" || kind === "p3") && !/[.!?]$/.test(fixed)) {
+  if ((kind === "p2" || kind === "p3") && !/[.!?]$/.test(fixed)) {
     fixed += ".";
   }
   return fixed;
@@ -974,6 +952,12 @@ const WORD_SYNONYMS: Record<string, string> = {
   calm: "relaxed",
   comfortable: "relaxed",
   motorbike: "motorcycle",
+  "1": "one",
+  "2": "two",
+  "3": "three",
+  "4": "four",
+  "5": "five",
+  "6": "six",
 };
 
 function canonicalizeForFlex(text: string): string {
@@ -1038,18 +1022,6 @@ export function gradeFlexibleLocal(
 
   // Check mandatory structural rules first
   const wcRule = base.rules.find((r) => r.id === "wc");
-  const svRule = base.rules.find((r) => r.id === "subject_verb");
-  if (svRule && !svRule.passed) {
-    return {
-      ...base,
-      status: "wrong",
-      passed: false,
-      source,
-      accuracy: Math.min(base.accuracy, 45),
-      feedback: "Câu Part 1 thiếu Chủ ngữ hoặc Vị ngữ — không trả lời cụm từ cộc lốc.",
-      suggestion: cleanTarget,
-    };
-  }
   if (wcRule && !wcRule.passed) {
     return {
       ...base,
@@ -1121,6 +1093,39 @@ export function gradeFlexibleLocal(
       feedback: `Đúng ý nhưng cần sửa lỗi nhỏ: ${surfaceFails[0].detail}`,
       suggestion: buildSurfaceFixSuggestion(typedText, targetText, kind),
     };
+  }
+
+  // Case A2 (Part 1 concise phrase match): accept 1–5 word noun/prepositional phrases matching the core answer
+  if (kind === "p1" && styleFails.length === 0 && typoPairs.length === 0) {
+    const P1_FILLER = new Set([
+      "i", "am", "is", "are", "was", "were", "be", "it", "my", "your",
+      "the", "a", "an", "in", "at", "on", "to", "for", "from", "with",
+      "there", "often", "usually", "really", "very", "want", "prefer",
+      "like", "enjoy", "have", "has", "do", "does", "did", "favorite", "favourite",
+    ]);
+    const typedCore = canonTyped.split(" ").filter((t) => t && !P1_FILLER.has(t));
+    const targetTokens = canonTarget.split(" ").filter(Boolean);
+    const targetCore = targetTokens.filter((t) => !P1_FILLER.has(t));
+    const tailAnchor = targetCore[targetCore.length - 1];
+    if (
+      typedCore.length >= 1 &&
+      tailAnchor &&
+      typedCore.includes(tailAnchor) &&
+      typedCore.every((t) => targetTokens.includes(t))
+    ) {
+      return {
+        ...base,
+        status: "accepted",
+        passed: true,
+        source,
+        accuracy: 96,
+        formatErrorCount: 0,
+        passedMastery: true,
+        mistakes: [],
+        feedback: "Đạt chuẩn Part 1 (từ/cụm từ ngắn gọn 1–5 từ, đúng trọng tâm).",
+        suggestion: "",
+      };
+    }
   }
 
   // Case B: Core words match nicely EXCEPT 1-2 spelling typos (e.g. "coffe" instead of "coffee")
@@ -1208,11 +1213,10 @@ function applyDeterministicGuardrails(
   kind: TaskKind
 ): GradeResult {
   const wcRule = base.rules.find((r) => r.id === "wc");
-  const svRule = base.rules.find((r) => r.id === "subject_verb");
   const failedErrors = base.rules.filter((r) => !r.passed && r.severity === "error");
   const surfaceFails = failedErrors.filter((r) => SURFACE_RULE_IDS.has(r.id));
   const styleFails = failedErrors.filter(
-    (r) => HARD_CONTENT_RULE_IDS.has(r.id) && r.id !== "wc" && r.id !== "subject_verb"
+    (r) => HARD_CONTENT_RULE_IDS.has(r.id) && r.id !== "wc"
   );
 
   let status: GradeStatus = rawAi.status;
@@ -1220,13 +1224,8 @@ function applyDeterministicGuardrails(
   let feedback = (rawAi.feedback || "").trim();
   let suggestion = (rawAi.suggestion || "").trim();
 
-  // Hard deterministic overrides for core APTIS structural requirements
-  if (svRule && !svRule.passed) {
-    status = "wrong";
-    score = Math.min(score, 45);
-    feedback = "Câu Part 1 thiếu Chủ ngữ hoặc Vị ngữ — không trả lời cụm từ trống không.";
-    suggestion = suggestion || normalizeExcessWhitespace(targetText);
-  } else if (wcRule && !wcRule.passed) {
+  // Hard deterministic overrides for core APTIS word limit & structural requirements
+  if (wcRule && !wcRule.passed) {
     status = "wrong";
     score = Math.min(score, 55);
     feedback = wcRule.detail;

@@ -426,19 +426,19 @@ function buildFullHtml() {
       <div class="cover-stats">
         <div class="cover-stat">
           <div class="cover-stat-num">64</div>
-          <div class="cover-stat-lbl">Câu chốt Part 1<br/><span>Đủ Chủ–Vị · 4–7 từ</span></div>
+          <div class="cover-stat-lbl">Câu chốt Part 1<br/><span>Ngắn gọn · 1–5 từ</span></div>
         </div>
         <div class="cover-stat">
           <div class="cover-stat-num">4</div>
-          <div class="cover-stat-lbl">Khung chuẩn Part 2<br/><span>25–30 từ · 0 like+V-ing</span></div>
+          <div class="cover-stat-lbl">Khung chuẩn Part 2<br/><span>20–30 từ · 0 like+V-ing</span></div>
         </div>
         <div class="cover-stat">
           <div class="cover-stat-num">5</div>
-          <div class="cover-stat-lbl">Khung cốt lõi Part 3<br/><span>35–40 từ · câu ghép</span></div>
+          <div class="cover-stat-lbl">Khung cốt lõi Part 3<br/><span>30–40 từ · câu ghép</span></div>
         </div>
         <div class="cover-stat">
           <div class="cover-stat-num">4</div>
-          <div class="cover-stat-lbl">Kịch bản Part 4<br/><span>Bạn 50–58t · QL 135–150t</span></div>
+          <div class="cover-stat-lbl">Kịch bản Part 4<br/><span>Bạn 40–50t · QL 120–150t</span></div>
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:02:40.220Z",
+  "generatedAt": "2026-12-05T13:18:09.548Z",
   "stats": {
     "totalTemplates": 26,
     "totalPart1Questions": 64,
@@ -11,12 +11,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 1",
       "title": "Nhóm 1: Chào hỏi, Thông tin cá nhân, Gia đình & Học tập / Công việc",
-      "subtitle": "13 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "13 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -57,9 +57,9 @@
         {
           "stt": 6,
           "question": "Where would you like to live?",
-          "answer": "I want to live in Da Lat.",
-          "wordCount": 7,
-          "vi": "Tôi muốn sống ở Đà Lạt."
+          "answer": "In Da Lat.",
+          "wordCount": 3,
+          "vi": "Ở Đà Lạt."
         },
         {
           "stt": 7,
@@ -78,9 +78,9 @@
         {
           "stt": 9,
           "question": "Which job would you like to do in the future?",
-          "answer": "I want to be a Data Engineer.",
-          "wordCount": 7,
-          "vi": "Tôi muốn trở thành Kỹ sư dữ liệu."
+          "answer": "A Data Engineer.",
+          "wordCount": 3,
+          "vi": "Kỹ sư dữ liệu."
         },
         {
           "stt": 10,
@@ -92,9 +92,9 @@
         {
           "stt": 11,
           "question": "What is your first school?",
-          "answer": "It is Nguyen Duc Canh Primary School.",
-          "wordCount": 7,
-          "vi": "Đó là trường Tiểu học Nguyễn Đức Cảnh."
+          "answer": "Nguyen Duc Canh School.",
+          "wordCount": 4,
+          "vi": "Trường Tiểu học Nguyễn Đức Cảnh."
         },
         {
           "stt": 12,
@@ -111,9 +111,9 @@
           "vi": "Tôi cần nó cho công việc."
         }
       ],
-      "skeleton": "How are you? / How are you today? → I am very well.\nWhat is your full name? → I am Nguyen The Phat.\nWhat is your surname? → My surname is Nguyen.\nWhere are you from? → I am from Vietnam.\nWhere do you live? → I live in Hanoi.\nWhere would you like to live? → I want to live in Da Lat.\nFirst language? / What is your first language? / What language do you speak? → My first language is Vietnamese.\nWhat is your job? / What do you do? → I am a university student.\nWhich job would you like to do in the future? → I want to be a Data Engineer.\nHow many people (are / are there) in your family? → My family has six people.\nWhat is your first school? → It is Nguyen Duc Canh Primary School.\nWhat is your favorite subject in high school? → I enjoy Math and Physics.\nWhy do you learn English? → I need it for work.",
-      "practiceTarget": "I am very well.\nI am Nguyen The Phat.\nMy surname is Nguyen.\nI am from Vietnam.\nI live in Hanoi.\nI want to live in Da Lat.\nMy first language is Vietnamese.\nI am a university student.\nI want to be a Data Engineer.\nMy family has six people.\nIt is Nguyen Duc Canh Primary School.\nI enjoy Math and Physics.\nI need it for work.",
-      "vi": "Học thuộc 13 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 1: chào hỏi, thông tin cá nhân, gia đình & học tập / công việc. Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "skeleton": "How are you? / How are you today? → I am very well.\nWhat is your full name? → I am Nguyen The Phat.\nWhat is your surname? → My surname is Nguyen.\nWhere are you from? → I am from Vietnam.\nWhere do you live? → I live in Hanoi.\nWhere would you like to live? → In Da Lat.\nFirst language? / What is your first language? / What language do you speak? → My first language is Vietnamese.\nWhat is your job? / What do you do? → I am a university student.\nWhich job would you like to do in the future? → A Data Engineer.\nHow many people (are / are there) in your family? → My family has six people.\nWhat is your first school? → Nguyen Duc Canh School.\nWhat is your favorite subject in high school? → I enjoy Math and Physics.\nWhy do you learn English? → I need it for work.",
+      "practiceTarget": "I am very well.\nI am Nguyen The Phat.\nMy surname is Nguyen.\nI am from Vietnam.\nI live in Hanoi.\nIn Da Lat.\nMy first language is Vietnamese.\nI am a university student.\nA Data Engineer.\nMy family has six people.\nNguyen Duc Canh School.\nI enjoy Math and Physics.\nI need it for work.",
+      "vi": "Học thuộc 13 đáp án ngắn gọn (1–5 từ) cho nhóm 1: chào hỏi, thông tin cá nhân, gia đình & học tập / công việc. Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -122,12 +122,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 2",
       "title": "Nhóm 2: Thời tiết, Mùa & Thời gian trong ngày",
-      "subtitle": "3 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "3 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -154,7 +154,7 @@
       ],
       "skeleton": "What's / What is / How is the weather (like) today? → It is sunny and warm.\nWhich / What is your favorite season / time of (the) year? → My favorite season is spring.\nWhat is your favorite time of (a/the) day? → I love the evening.",
       "practiceTarget": "It is sunny and warm.\nMy favorite season is spring.\nI love the evening.",
-      "vi": "Học thuộc 3 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 2: thời tiết, mùa & thời gian trong ngày. Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "vi": "Học thuộc 3 đáp án ngắn gọn (1–5 từ) cho nhóm 2: thời tiết, mùa & thời gian trong ngày. Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -163,12 +163,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 3",
       "title": "Nhóm 3: Sở thích, Thời gian rảnh & Hoạt động hàng ngày",
-      "subtitle": "9 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "9 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -230,14 +230,14 @@
         {
           "stt": 25,
           "question": "When and where do you usually listen to music?",
-          "answer": "I listen at home at night.",
-          "wordCount": 6,
-          "vi": "Tôi nghe nhạc ở nhà vào ban đêm."
+          "answer": "Every night at home.",
+          "wordCount": 4,
+          "vi": "Mỗi tối ở nhà."
         }
       ],
-      "skeleton": "What('s / is) your (favorite) hobby? → I enjoy playing video games.\nWhat do you (usually / like to) do in (your / the) free time? → I often work out.\nHow do you relax? → I listen to drill music.\nWhat do you (usually / like to) do (in the / every) morning? → I often drink coffee.\nWhat do you (usually / like to) do in the evening? (hoặc afternoon/evening) → I often play video games.\nWhat do you (usually) do on (the) weekend(s)? → I often meet my friends.\nWhat do you like doing with your friend? → We enjoy playing video games.\nWhen do you usually watch TV? → I watch TV at night.\nWhen and where do you usually listen to music? → I listen at home at night.",
-      "practiceTarget": "I enjoy playing video games.\nI often work out.\nI listen to drill music.\nI often drink coffee.\nI often play video games.\nI often meet my friends.\nWe enjoy playing video games.\nI watch TV at night.\nI listen at home at night.",
-      "vi": "Học thuộc 9 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 3: sở thích, thời gian rảnh & hoạt động hàng ngày. Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "skeleton": "What('s / is) your (favorite) hobby? → I enjoy playing video games.\nWhat do you (usually / like to) do in (your / the) free time? → I often work out.\nHow do you relax? → I listen to drill music.\nWhat do you (usually / like to) do (in the / every) morning? → I often drink coffee.\nWhat do you (usually / like to) do in the evening? (hoặc afternoon/evening) → I often play video games.\nWhat do you (usually) do on (the) weekend(s)? → I often meet my friends.\nWhat do you like doing with your friend? → We enjoy playing video games.\nWhen do you usually watch TV? → I watch TV at night.\nWhen and where do you usually listen to music? → Every night at home.",
+      "practiceTarget": "I enjoy playing video games.\nI often work out.\nI listen to drill music.\nI often drink coffee.\nI often play video games.\nI often meet my friends.\nWe enjoy playing video games.\nI watch TV at night.\nEvery night at home.",
+      "vi": "Học thuộc 9 đáp án ngắn gọn (1–5 từ) cho nhóm 3: sở thích, thời gian rảnh & hoạt động hàng ngày. Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -246,12 +246,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 4",
       "title": "Nhóm 4: Thể thao, Sức khỏe, Tần suất, Đi cùng ai & Nhóm đi bộ (#41, #42, #43)",
-      "subtitle": "17 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "17 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -362,9 +362,9 @@
         {
           "stt": 41,
           "question": "What do you carry during a walk? (Đề #41)",
-          "answer": "I carry water and my phone.",
-          "wordCount": 6,
-          "vi": "Tôi mang theo nước và điện thoại."
+          "answer": "Water and my phone.",
+          "wordCount": 4,
+          "vi": "Nước và điện thoại."
         },
         {
           "stt": 42,
@@ -374,9 +374,9 @@
           "vi": "Công viên thành phố rất dễ chịu."
         }
       ],
-      "skeleton": "What('s / is) your favorite sport? / Which sport do you like to play the most? → My favorite sport is football.\nWhich sport is the most popular in your country? → Football is the most popular.\nWhat do you do to keep fit? / What exercise do you do before breakfast? → I often work out.\nWhat is your favorite outdoor activity? → I enjoy playing football.\nWhich healthy drink do you prefer? → I prefer green tea.\nWhat fitness goal do you have? → I want to stay healthy.\nHow often do you go shopping / visit a gym / visit a park? → I go twice a week.\nHow often do you use a computer? → I use it every day.\nWho do you usually go to the movies with / travel with? → I go with Nam.\nWho is your exercise partner? (Đề #42) → Nam is my exercise partner.\nWho taught you to use technology? (Đề #43) → My teacher taught me.\nWho do you like spending time with? → I love being with family.\nWhat shoes do you wear for walking? (Đề #41) → I wear running shoes.\nHow far is your usual walk? (Đề #41) → I walk two kilometers.\nDo you prefer walking alone or with someone? (Đề #41) → I prefer walking with Nam.\nWhat do you carry during a walk? (Đề #41) → I carry water and my phone.\nWhich local place is pleasant for walking? (Đề #41) → The city park is pleasant.",
-      "practiceTarget": "My favorite sport is football.\nFootball is the most popular.\nI often work out.\nI enjoy playing football.\nI prefer green tea.\nI want to stay healthy.\nI go twice a week.\nI use it every day.\nI go with Nam.\nNam is my exercise partner.\nMy teacher taught me.\nI love being with family.\nI wear running shoes.\nI walk two kilometers.\nI prefer walking with Nam.\nI carry water and my phone.\nThe city park is pleasant.",
-      "vi": "Học thuộc 17 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 4: thể thao, sức khỏe, tần suất, đi cùng ai & nhóm đi bộ (#41, #42, #43). Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "skeleton": "What('s / is) your favorite sport? / Which sport do you like to play the most? → My favorite sport is football.\nWhich sport is the most popular in your country? → Football is the most popular.\nWhat do you do to keep fit? / What exercise do you do before breakfast? → I often work out.\nWhat is your favorite outdoor activity? → I enjoy playing football.\nWhich healthy drink do you prefer? → I prefer green tea.\nWhat fitness goal do you have? → I want to stay healthy.\nHow often do you go shopping / visit a gym / visit a park? → I go twice a week.\nHow often do you use a computer? → I use it every day.\nWho do you usually go to the movies with / travel with? → I go with Nam.\nWho is your exercise partner? (Đề #42) → Nam is my exercise partner.\nWho taught you to use technology? (Đề #43) → My teacher taught me.\nWho do you like spending time with? → I love being with family.\nWhat shoes do you wear for walking? (Đề #41) → I wear running shoes.\nHow far is your usual walk? (Đề #41) → I walk two kilometers.\nDo you prefer walking alone or with someone? (Đề #41) → I prefer walking with Nam.\nWhat do you carry during a walk? (Đề #41) → Water and my phone.\nWhich local place is pleasant for walking? (Đề #41) → The city park is pleasant.",
+      "practiceTarget": "My favorite sport is football.\nFootball is the most popular.\nI often work out.\nI enjoy playing football.\nI prefer green tea.\nI want to stay healthy.\nI go twice a week.\nI use it every day.\nI go with Nam.\nNam is my exercise partner.\nMy teacher taught me.\nI love being with family.\nI wear running shoes.\nI walk two kilometers.\nI prefer walking with Nam.\nWater and my phone.\nThe city park is pleasant.",
+      "vi": "Học thuộc 17 đáp án ngắn gọn (1–5 từ) cho nhóm 4: thể thao, sức khỏe, tần suất, đi cùng ai & nhóm đi bộ (#41, #42, #43). Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -385,12 +385,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 5",
       "title": "Nhóm 5: Sở thích cụ thể (Màu sắc, Đồ ăn, Nhạc, Phim, Động vật, Quần áo, Công nghệ)",
-      "subtitle": "11 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "11 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -473,7 +473,7 @@
       ],
       "skeleton": "What('s / is) your favorite color / colour? → My favorite color is red.\nWhat('s / is) your favorite food? → My favorite food is chicken.\nWhat is your favorite kind / type of music? → I enjoy drill music.\nWhat kinds of movies do you like? → I enjoy action movies.\nWhat is your favorite film? → My favorite film is Titanic.\nWhat is your favorite animal? → I really love dogs.\nWhat are you wearing today? → I am wearing a shirt.\nWhat is your favorite device? → My laptop is my favorite.\nHow many phones do you have? → I have one phone.\nWhich app do you use most? → I use YouTube most.\nWhere do you usually go online? → I go online at home.",
       "practiceTarget": "My favorite color is red.\nMy favorite food is chicken.\nI enjoy drill music.\nI enjoy action movies.\nMy favorite film is Titanic.\nI really love dogs.\nI am wearing a shirt.\nMy laptop is my favorite.\nI have one phone.\nI use YouTube most.\nI go online at home.",
-      "vi": "Học thuộc 11 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 5: sở thích cụ thể (màu sắc, đồ ăn, nhạc, phim, động vật, quần áo, công nghệ). Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "vi": "Học thuộc 11 đáp án ngắn gọn (1–5 từ) cho nhóm 5: sở thích cụ thể (màu sắc, đồ ăn, nhạc, phim, động vật, quần áo, công nghệ). Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -482,12 +482,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 6",
       "title": "Nhóm 6: Câu hỏi Yes / No (Có thích / Có thường làm không?)",
-      "subtitle": "2 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "2 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -507,7 +507,7 @@
       ],
       "skeleton": "Do you like shopping? / Do you like to take photos / taking photos? → Yes, I really love it.\nDo you often use Facebook? → Yes, I use it daily.",
       "practiceTarget": "Yes, I really love it.\nYes, I use it daily.",
-      "vi": "Học thuộc 2 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 6: câu hỏi yes / no (có thích / có thường làm không?). Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "vi": "Học thuộc 2 đáp án ngắn gọn (1–5 từ) cho nhóm 6: câu hỏi yes / no (có thích / có thường làm không?). Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -516,12 +516,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 7",
       "title": "Nhóm 7: Phương tiện đi lại, Địa điểm & Du lịch",
-      "subtitle": "5 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "5 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -534,16 +534,16 @@
         {
           "stt": 57,
           "question": "Where do you wanna / like to go on holiday / in the summer?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "stt": 58,
           "question": "(What is) A place you would like to visit in your country?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đến thăm Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "stt": 59,
@@ -560,9 +560,9 @@
           "vi": "Tôi thích ngắm nhìn những nơi mới."
         }
       ],
-      "skeleton": "How do you go to school? / How do you get to work? → I ride my electric motorbike.\nWhere do you wanna / like to go on holiday / in the summer? → I want to visit Da Lat.\n(What is) A place you would like to visit in your country? → I want to visit Da Lat.\nTell me a place you often visit? → I often visit the park.\nWhy are you interested in travel? → I love seeing new places.",
-      "practiceTarget": "I ride my electric motorbike.\nI want to visit Da Lat.\nI want to visit Da Lat.\nI often visit the park.\nI love seeing new places.",
-      "vi": "Học thuộc 5 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 7: phương tiện đi lại, địa điểm & du lịch. Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "skeleton": "How do you go to school? / How do you get to work? → I ride my electric motorbike.\nWhere do you wanna / like to go on holiday / in the summer? → Visit Da Lat.\n(What is) A place you would like to visit in your country? → Visit Da Lat.\nTell me a place you often visit? → I often visit the park.\nWhy are you interested in travel? → I love seeing new places.",
+      "practiceTarget": "I ride my electric motorbike.\nVisit Da Lat.\nVisit Da Lat.\nI often visit the park.\nI love seeing new places.",
+      "vi": "Học thuộc 5 đáp án ngắn gọn (1–5 từ) cho nhóm 7: phương tiện đi lại, địa điểm & du lịch. Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -571,12 +571,12 @@
       "part": 1,
       "code": "Part 1 · Nhóm 8",
       "title": "Nhóm 8: Quá khứ (Tối qua / Hôm qua / Tuần trước / Lần gần nhất)",
-      "subtitle": "4 câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)",
+      "subtitle": "4 câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)",
       "wordLimit": {
-        "min": 2,
-        "max": 10,
-        "safeMin": 3,
-        "safeMax": 7
+        "min": 1,
+        "max": 5,
+        "safeMin": 1,
+        "safeMax": 5
       },
       "p1Items": [
         {
@@ -610,7 +610,7 @@
       ],
       "skeleton": "What did you do last night / yesterday / last week? → I played video games.\nWhere did you go last night? → I went to a cafe.\nTell me the last time you watched TV. → I watched TV last night.\nWhen was the last time you went out? → I went out last night.",
       "practiceTarget": "I played video games.\nI went to a cafe.\nI watched TV last night.\nI went out last night.",
-      "vi": "Học thuộc 4 đáp án đủ Chủ ngữ – Vị ngữ cho nhóm 8: quá khứ (tối qua / hôm qua / tuần trước / lần gần nhất). Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.",
+      "vi": "Học thuộc 4 đáp án ngắn gọn (1–5 từ) cho nhóm 8: quá khứ (tối qua / hôm qua / tuần trước / lần gần nhất). Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.",
       "keywordTable": [],
       "appliedSets": []
     },
@@ -771,7 +771,7 @@
         ],
         [
           "#15 Food",
-          "have meals with family + at home + every evening",
+          "have meals with family + at home",
           "eating healthy chicken",
           "save money & stay fit"
         ],
@@ -1675,17 +1675,17 @@
       "part": "4-friend",
       "code": "KB 1 · Email Bạn",
       "title": "Kịch bản 1: Tích cực / Tổ chức sự kiện / Mời diễn giả / Thu hút người trẻ & người già",
-      "subtitle": "Văn phong thân mật · 50–58 từ · Đủ 7 bước PPTX · CÓ viết tắt",
+      "subtitle": "Văn phong thân mật · 40–50 từ · Gửi bạn bè · CÓ viết tắt",
       "wordLimit": {
-        "min": 45,
-        "max": 60,
-        "safeMin": 50,
-        "safeMax": 58
+        "min": 40,
+        "max": 50,
+        "safeMin": 42,
+        "safeMax": 50
       },
-      "skeleton": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **`[tên CLB]`** about **`[sự kiện / buổi nói chuyện]`**? I'm over the moon because **`[lý do ngắn]`**. I think the club should **`[ý tưởng ngắn]`**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Art Club** about **inviting an artist**? I'm over the moon because **it's a great chance to learn**. I think the club should **invite a local painter**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceTarget": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Art Club about inviting an artist? I'm over the moon because it's a great chance to learn. I think the club should invite a local painter. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "vi": "Chào Nam, cậu khỏe không? Mình mong cậu ổn. Cậu đã đọc email từ [tên CLB] về [sự kiện] chưa? Mình vui trên mây vì [lý do ngắn]. Mình nghĩ CLB nên [ý tưởng ngắn]. Còn cậu thì sao? Nhắn lại cho mình nhé. Yêu thương, Phat.",
+      "skeleton": "Hi Nam,\n\nHope you're well. Have you read the **`[tên CLB]`** email about **`[sự kiện / buổi nói chuyện]`**? I'm over the moon because **`[lý do ngắn]`**. I think the club should **`[ý tưởng ngắn]`**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Art Club** email about **inviting an artist**? I'm over the moon because **it's a great chance to learn**. I think the club should **invite a local painter**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceTarget": "Hi Nam,\n\nHope you're well. Have you read the Art Club email about inviting an artist? I'm over the moon because it's a great chance to learn. I think the club should invite a local painter. Drop me a line.\n\nLove,\nPhat.",
+      "vi": "Chào Nam, mong cậu vẫn khỏe. Cậu đã đọc email của [tên CLB] về [sự kiện] chưa? Mình vui trên mây vì [lý do ngắn]. Mình nghĩ CLB nên [ý tưởng ngắn]. Nhắn lại cho mình nhé. Yêu thương, Phat.",
       "keywordTable": [
         [
           "Đề / CLB",
@@ -1808,7 +1808,7 @@
       "part": "4-manager",
       "code": "KB 1 · Email Quản lý",
       "title": "Kịch bản 1: Tích cực / Tổ chức sự kiện / Mời diễn giả / Thu hút người trẻ & người già",
-      "subtitle": "Văn phong trang trọng · 135–150 từ · Đủ 6 bước PPTX · KHÔNG viết tắt",
+      "subtitle": "Văn phong trang trọng · 120–150 từ · Gửi người lạ / ban quản lý · KHÔNG viết tắt",
       "wordLimit": {
         "min": 120,
         "max": 150,
@@ -1941,17 +1941,17 @@
       "part": "4-friend",
       "code": "KB 2 · Email Bạn",
       "title": "Kịch bản 2: Tiêu cực / Hủy lớp / Thay đổi lịch / Phàn nàn / Tăng phí / Cắt giảm",
-      "subtitle": "Văn phong thân mật · 50–58 từ · Đủ 7 bước PPTX · CÓ viết tắt",
+      "subtitle": "Văn phong thân mật · 40–50 từ · Gửi bạn bè · CÓ viết tắt",
       "wordLimit": {
-        "min": 45,
-        "max": 60,
-        "safeMin": 50,
-        "safeMax": 58
+        "min": 40,
+        "max": 50,
+        "safeMin": 42,
+        "safeMax": 50
       },
-      "skeleton": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **`[tên CLB]`** about **`[vấn đề / sự thay đổi]`**? I felt blue because **`[lý do buồn / lo]`**. I think the club should **`[giải pháp ngắn]`**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Cooking Club** about **canceling next week's classes**? I felt blue because **it's unfair to all members**. I think the club should **give us makeup classes later**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceTarget": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Cooking Club about canceling next week's classes? I felt blue because it's unfair to all members. I think the club should give us makeup classes later. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "vi": "Chào Nam, cậu khỏe không? Mình mong cậu ổn. Cậu đã đọc email từ [tên CLB] về [vấn đề] chưa? Mình thấy buồn vì [lý do]. Mình nghĩ CLB nên [giải pháp ngắn]. Còn cậu thì sao? Nhắn lại cho mình nhé. Yêu thương, Phat.",
+      "skeleton": "Hi Nam,\n\nHope you're well. Have you read the **`[tên CLB]`** email about **`[vấn đề / sự thay đổi]`**? I felt blue because **`[lý do buồn / lo]`**. I think the club should **`[giải pháp ngắn]`**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Cooking Club** email about **canceling next week's classes**? I felt blue because **it's unfair to all members**. I think the club should **give us makeup classes later**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceTarget": "Hi Nam,\n\nHope you're well. Have you read the Cooking Club email about canceling next week's classes? I felt blue because it's unfair to all members. I think the club should give us makeup classes later. Drop me a line.\n\nLove,\nPhat.",
+      "vi": "Chào Nam, mong cậu vẫn khỏe. Cậu đã đọc email của [tên CLB] về [vấn đề] chưa? Mình thấy buồn vì [lý do]. Mình nghĩ CLB nên [giải pháp ngắn]. Nhắn lại cho mình nhé. Yêu thương, Phat.",
       "keywordTable": [
         [
           "Đề / CLB",
@@ -2088,7 +2088,7 @@
       "part": "4-manager",
       "code": "KB 2 · Email Quản lý",
       "title": "Kịch bản 2: Tiêu cực / Hủy lớp / Thay đổi lịch / Phàn nàn / Tăng phí / Cắt giảm",
-      "subtitle": "Văn phong trang trọng · 135–150 từ · Đủ 6 bước PPTX · KHÔNG viết tắt",
+      "subtitle": "Văn phong trang trọng · 120–150 từ · Gửi người lạ / ban quản lý · KHÔNG viết tắt",
       "wordLimit": {
         "min": 120,
         "max": 150,
@@ -2235,17 +2235,17 @@
       "part": "4-friend",
       "code": "KB 3 · Email Bạn",
       "title": "Kịch bản 3: Chọn 1 trong 2 phương án / 2 quan điểm",
-      "subtitle": "Văn phong thân mật · 50–58 từ · Đủ 7 bước PPTX · CÓ viết tắt",
+      "subtitle": "Văn phong thân mật · 40–50 từ · Gửi bạn bè · CÓ viết tắt",
       "wordLimit": {
-        "min": 45,
-        "max": 60,
-        "safeMin": 50,
-        "safeMax": 58
+        "min": 40,
+        "max": 50,
+        "safeMin": 42,
+        "safeMax": 50
       },
-      "skeleton": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **`[tên CLB]`** about **`[chủ đề 2 phương án]`**? I'm pumped up because **`[lý do ngắn]`**. I think the club should choose **`[phương án chọn]`** instead of **`[phương án kia]`**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Outdoor Club** about **our summer trip**? I'm pumped up because **it'll be super fun**. I think the club should choose **the coast** instead of **the mountains**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceTarget": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Outdoor Club about our summer trip? I'm pumped up because it'll be super fun. I think the club should choose the coast instead of the mountains. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "vi": "Chào Nam, cậu khỏe không? Mình mong cậu ổn. Cậu đã đọc email từ [tên CLB] về [chủ đề 2 phương án] chưa? Mình hào hứng lắm vì [lý do]. Mình nghĩ CLB nên chọn [phương án chọn] thay vì [phương án kia]. Còn cậu thì sao? Nhắn lại cho mình nhé. Yêu thương, Phat.",
+      "skeleton": "Hi Nam,\n\nHope you're well. Have you read the **`[tên CLB]`** email about **`[chủ đề 2 phương án]`**? I'm pumped up because **`[lý do ngắn]`**. I think the club should choose **`[phương án chọn]`** instead of **`[phương án kia]`**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Outdoor Club** email about **our summer trip**? I'm pumped up because **it'll be super fun**. I think the club should choose **the coast** instead of **the mountains**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceTarget": "Hi Nam,\n\nHope you're well. Have you read the Outdoor Club email about our summer trip? I'm pumped up because it'll be super fun. I think the club should choose the coast instead of the mountains. Drop me a line.\n\nLove,\nPhat.",
+      "vi": "Chào Nam, mong cậu vẫn khỏe. Cậu đã đọc email của [tên CLB] về [chủ đề 2 phương án] chưa? Mình hào hứng lắm vì [lý do]. Mình nghĩ CLB nên chọn [phương án chọn] thay vì [phương án kia]. Nhắn lại cho mình nhé. Yêu thương, Phat.",
       "keywordTable": [
         [
           "Đề / CLB",
@@ -2319,7 +2319,7 @@
       "part": "4-manager",
       "code": "KB 3 · Email Quản lý",
       "title": "Kịch bản 3: Chọn 1 trong 2 phương án / 2 quan điểm",
-      "subtitle": "Văn phong trang trọng · 135–150 từ · Đủ 6 bước PPTX · KHÔNG viết tắt",
+      "subtitle": "Văn phong trang trọng · 120–150 từ · Gửi người lạ / ban quản lý · KHÔNG viết tắt",
       "wordLimit": {
         "min": 120,
         "max": 150,
@@ -2403,17 +2403,17 @@
       "part": "4-friend",
       "code": "KB 4 · Email Bạn",
       "title": "Kịch bản 4: Góp ý cải thiện / Tuyển tình nguyện viên / Đề xuất ý tưởng",
-      "subtitle": "Văn phong thân mật · 50–58 từ · Đủ 7 bước PPTX · CÓ viết tắt",
+      "subtitle": "Văn phong thân mật · 40–50 từ · Gửi bạn bè · CÓ viết tắt",
       "wordLimit": {
-        "min": 45,
-        "max": 60,
-        "safeMin": 50,
-        "safeMax": 58
+        "min": 40,
+        "max": 50,
+        "safeMin": 42,
+        "safeMax": 50
       },
-      "skeleton": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **`[tên CLB]`** about **`[nội dung tuyển người / góp ý]`**? I'm over the moon because **`[lý do ngắn]`**. I think the club should **`[ý tưởng / hành động ngắn]`**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Community Club** about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "practiceTarget": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Community Club about supporting our projects? I'm over the moon because we can help local people. I think the club should organize a weekend cleanup day. How about you? Drop me a line.\n\nLove,\nPhat.",
-      "vi": "Chào Nam, cậu khỏe không? Mình mong cậu ổn. Cậu đã đọc email từ [tên CLB] về [nội dung] chưa? Mình vui trên mây vì [lý do]. Mình nghĩ CLB nên [ý tưởng ngắn]. Còn cậu thì sao? Nhắn lại cho mình nhé. Yêu thương, Phat.",
+      "skeleton": "Hi Nam,\n\nHope you're well. Have you read the **`[tên CLB]`** email about **`[nội dung tuyển người / góp ý]`**? I'm over the moon because **`[lý do ngắn]`**. I think the club should **`[ý tưởng / hành động ngắn]`**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Community Club** email about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. Drop me a line.\n\nLove,\nPhat.",
+      "practiceTarget": "Hi Nam,\n\nHope you're well. Have you read the Community Club email about supporting our projects? I'm over the moon because we can help local people. I think the club should organize a weekend cleanup day. Drop me a line.\n\nLove,\nPhat.",
+      "vi": "Chào Nam, mong cậu vẫn khỏe. Cậu đã đọc email của [tên CLB] về [nội dung] chưa? Mình vui trên mây vì [lý do]. Mình nghĩ CLB nên [ý tưởng ngắn]. Nhắn lại cho mình nhé. Yêu thương, Phat.",
       "keywordTable": [
         [
           "Đề / CLB",
@@ -2508,7 +2508,7 @@
       "part": "4-manager",
       "code": "KB 4 · Email Quản lý",
       "title": "Kịch bản 4: Góp ý cải thiện / Tuyển tình nguyện viên / Đề xuất ý tưởng",
-      "subtitle": "Văn phong trang trọng · 135–150 từ · Đủ 6 bước PPTX · KHÔNG viết tắt",
+      "subtitle": "Văn phong trang trọng · 120–150 từ · Gửi người lạ / ban quản lý · KHÔNG viết tắt",
       "wordLimit": {
         "min": 120,
         "max": 150,
@@ -2688,9 +2688,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Art Club** about **inviting an artist**? I'm over the moon because **it's a great chance to learn**. I think the club should **invite a local painter**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Art Club about inviting an artist? I'm over the moon because it's a great chance to learn. I think the club should invite a local painter. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Art Club** email about **inviting an artist**? I'm over the moon because **it's a great chance to learn**. I think the club should **invite a local painter**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Art Club email about inviting an artist? I'm over the moon because it's a great chance to learn. I think the club should invite a local painter. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Mỹ thuật về việc mời họa sĩ chưa? Mình vui lắm vì đây là cơ hội học hỏi hay. Mình nghĩ CLB nên mời một họa sĩ địa phương. Cậu nghĩ sao? Nhắn mình nhé."
         },
         "manager": {
@@ -2722,9 +2722,9 @@
         },
         {
           "question": "Where do you wanna go on holiday?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "What is the weather today?",
@@ -2779,9 +2779,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Home Club** about **destroying old buildings**? I felt blue because **they hold rich local history**. I think the club should **repair old houses safely instead**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Home Club about destroying old buildings? I felt blue because they hold rich local history. I think the club should repair old houses safely instead. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Home Club** email about **destroying old buildings**? I felt blue because **they hold rich local history**. I think the club should **repair old houses safely instead**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Home Club email about destroying old buildings? I felt blue because they hold rich local history. I think the club should repair old houses safely instead. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Nhà đẹp về đề xuất phá dỡ nhà cũ chưa? Mình buồn lắm vì chúng lưu giữ lịch sử địa phương. Mình nghĩ CLB nên đề xuất sửa chữa an toàn thay vì phá bỏ."
         },
         "manager": {
@@ -2870,9 +2870,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Book Club** about **stopping free monthly books**? I felt blue because **delivery now takes six weeks**. I think the club should **offer a discount and faster shipping**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Book Club about stopping free monthly books? I felt blue because delivery now takes six weeks. I think the club should offer a discount and faster shipping. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Book Club** email about **stopping free monthly books**? I felt blue because **delivery now takes six weeks**. I think the club should **offer a discount and faster shipping**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Book Club email about stopping free monthly books? I felt blue because delivery now takes six weeks. I think the club should offer a discount and faster shipping. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Sách về việc dừng tặng sách miễn phí và giao chậm 6 tuần chưa? Mình thấy buồn quá. Mình nghĩ CLB nên giảm giá và đổi giao hàng nhanh hơn."
         },
         "manager": {
@@ -2961,9 +2961,9 @@
         "friendPrompt": "Friend (~50 words): Write about your choice and the idea.",
         "managerPrompt": "Manager (120-150 words): Write about your choice and why.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Business Club** about **supporting young startups**? I'm pumped up because **it helps local students**. I think the club should choose **free university courses** instead of **a call center**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Business Club about supporting young startups? I'm pumped up because it helps local students. I think the club should choose free university courses instead of a call center. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 53,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Business Club** email about **supporting young startups**? I'm pumped up because **it helps local students**. I think the club should choose **free university courses** instead of **a call center**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Business Club email about supporting young startups? I'm pumped up because it helps local students. I think the club should choose free university courses instead of a call center. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 44,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Kinh doanh về hỗ trợ khởi nghiệp chưa? Mình hào hứng lắm vì nó giúp sinh viên. Mình nghĩ CLB nên chọn mở khóa học miễn phí ở đại học thay vì tổng đài."
         },
         "manager": {
@@ -3052,9 +3052,9 @@
         "friendPrompt": "Friend (~50 words) & President (120-150 words): Do you have any suggestions for the above positions?",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Car Club** about **choosing two Europe drivers**? I'm over the moon because **it's an exciting road trip**. I think the club should **pick calm and skilled drivers**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Car Club about choosing two Europe drivers? I'm over the moon because it's an exciting road trip. I think the club should pick calm and skilled drivers. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Car Club** email about **choosing two Europe drivers**? I'm over the moon because **it's an exciting road trip**. I think the club should **pick calm and skilled drivers**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Car Club email about choosing two Europe drivers? I'm over the moon because it's an exciting road trip. I think the club should pick calm and skilled drivers. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Ô tô về việc chọn 2 đại diện lái xe xuyên châu Âu chưa? Mình rất hào hứng. Mình nghĩ CLB nên chọn hai tài xế bình tĩnh và có kỹ năng tốt."
         },
         "manager": {
@@ -3143,9 +3143,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend what suggestions you will make and why.",
         "managerPrompt": "President (120-150 words): Write about your ideas and what you think about the situation.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Cinema Club** about **phone noise during films**? I felt blue because **bright screens ruin good movies**. I think the club should **set a silent phone rule**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Cinema Club about phone noise during films? I felt blue because bright screens ruin good movies. I think the club should set a silent phone rule. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Cinema Club** email about **phone noise during films**? I felt blue because **bright screens ruin good movies**. I think the club should **set a silent phone rule**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Cinema Club email about phone noise during films? I felt blue because bright screens ruin good movies. I think the club should set a silent phone rule. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Điện ảnh về việc dùng điện thoại trong rạp chưa? Mình buồn vì ánh sáng điện thoại làm hỏng phim hay. Mình nghĩ CLB nên đặt quy định tắt chuông nghiêm túc."
         },
         "manager": {
@@ -3234,9 +3234,9 @@
         "friendPrompt": "Friend (~50 words) & President (120-150 words): Tell them what you think the college should do about the situation.",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **College Club** about **moving our exam earlier**? I felt blue because **we don't have enough review time**. I think the club should **keep the original exam date**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the College Club about moving our exam earlier? I felt blue because we don't have enough review time. I think the club should keep the original exam date. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **College Club** email about **moving our exam earlier**? I felt blue because **we don't have enough review time**. I think the club should **keep the original exam date**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the College Club email about moving our exam earlier? I felt blue because we don't have enough review time. I think the club should keep the original exam date. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail trường đẩy lịch thi sớm 2 tuần chưa? Mình buồn lo lắm vì không kịp ôn. Mình nghĩ trường nên giữ nguyên ngày thi cũ."
         },
         "manager": {
@@ -3325,9 +3325,9 @@
         "friendPrompt": "Friend (~50 words) & President (120-150 words): Write about your feelings and what you would like to do.",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Community Club** about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Community Club about supporting our projects? I'm over the moon because we can help local people. I think the club should organize a weekend cleanup day. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Community Club** email about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Community Club email about supporting our projects? I'm over the moon because we can help local people. I think the club should organize a weekend cleanup day. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Cộng đồng về việc hỗ trợ dự án năm nay chưa? Mình vui lắm vì tụi mình giúp được mọi người. Mình nghĩ CLB nên tổ chức ngày dọn dẹp cuối tuần."
         },
         "manager": {
@@ -3416,9 +3416,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Computer Club** about **improving our website**? I'm over the moon because **a clean site attracts students**. I think the club should **build a modern homepage**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Computer Club about improving our website? I'm over the moon because a clean site attracts students. I think the club should build a modern homepage. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Computer Club** email about **improving our website**? I'm over the moon because **a clean site attracts students**. I think the club should **build a modern homepage**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Computer Club email about improving our website? I'm over the moon because a clean site attracts students. I think the club should build a modern homepage. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Máy tính về việc nâng cấp trang web chưa? Mình vui lắm vì trang web đẹp sẽ thu hút sinh viên. Mình nghĩ CLB nên làm trang chủ hiện đại."
         },
         "manager": {
@@ -3507,9 +3507,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Cooking Club** about **canceling next week's classes**? I felt blue because **it's unfair to all members**. I think the club should **give us makeup classes later**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Cooking Club about canceling next week's classes? I felt blue because it's unfair to all members. I think the club should give us makeup classes later. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Cooking Club** email about **canceling next week's classes**? I felt blue because **it's unfair to all members**. I think the club should **give us makeup classes later**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Cooking Club email about canceling next week's classes? I felt blue because it's unfair to all members. I think the club should give us makeup classes later. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Nấu ăn hủy toàn bộ lớp tuần sau mà không hoàn phí chưa? Mình buồn lắm vì không công bằng. Mình nghĩ CLB nên dạy bù sau."
         },
         "manager": {
@@ -3598,9 +3598,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Debate Club** about **benefits of debate**? I'm over the moon because **it's great for university students**. I think the club should **highlight thinking and speaking skills**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Debate Club about benefits of debate? I'm over the moon because it's great for university students. I think the club should highlight thinking and speaking skills. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Debate Club** email about **benefits of debate**? I'm over the moon because **it's great for university students**. I think the club should **highlight thinking and speaking skills**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Debate Club email about benefits of debate? I'm over the moon because it's great for university students. I think the club should highlight thinking and speaking skills. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Tranh biện về lợi ích học tranh biện chưa? Mình vui lắm vì rất tốt cho sinh viên. Mình nghĩ CLB nên nhấn mạnh tư duy và kỹ năng nói."
         },
         "manager": {
@@ -3632,9 +3632,9 @@
         },
         {
           "question": "Where do you wanna go on holiday?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "What is your favorite sport?",
@@ -3689,9 +3689,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **English Club** about **new words in English**? I'm pumped up because **it's a cool topic**. I think the club should choose **accepting new words** instead of **strict rules**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the English Club about new words in English? I'm pumped up because it's a cool topic. I think the club should choose accepting new words instead of strict rules. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 53,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **English Club** email about **new words in English**? I'm pumped up because **it's a cool topic**. I think the club should choose **accepting new words** instead of **strict rules**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the English Club email about new words in English? I'm pumped up because it's a cool topic. I think the club should choose accepting new words instead of strict rules. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 44,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Tiếng Anh về các từ mới chưa? Mình hào hứng lắm vì chủ đề thú vị. Mình nghĩ CLB nên ủng hộ chấp nhận từ mới thay vì đặt luật cứng nhắc."
         },
         "manager": {
@@ -3780,9 +3780,9 @@
         "friendPrompt": "Friend (~50 words): Write about your feelings and what you would like to do.",
         "managerPrompt": "Manager (120-150 words): Write about your feelings and possible alternatives.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Film Club** about **rescheduling the actor's talk**? I'm pumped up because **we can choose the month**. I think the club should choose **March** instead of **January**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Film Club about rescheduling the actor's talk? I'm pumped up because we can choose the month. I think the club should choose March instead of January. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Film Club** email about **rescheduling the actor's talk**? I'm pumped up because **we can choose the month**. I think the club should choose **March** instead of **January**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Film Club email about rescheduling the actor's talk? I'm pumped up because we can choose the month. I think the club should choose March instead of January. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Phim về việc dời lịch diễn viên nói chuyện chưa? Mình hào hứng vì tụi mình được chọn tháng. Mình nghĩ CLB nên chọn tháng Ba thay vì tháng Một."
         },
         "manager": {
@@ -3871,9 +3871,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Fitness Club** about **buying new gym machines**? I'm pumped up because **we need better equipment**. I think the club should choose **a sponsorship event** instead of **raising fees**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Fitness Club about buying new gym machines? I'm pumped up because we need better equipment. I think the club should choose a sponsorship event instead of raising fees. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 53,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Fitness Club** email about **buying new gym machines**? I'm pumped up because **we need better equipment**. I think the club should choose **a sponsorship event** instead of **raising fees**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Fitness Club email about buying new gym machines? I'm pumped up because we need better equipment. I think the club should choose a sponsorship event instead of raising fees. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 44,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thể hình về mua máy tập mới chưa? Mình hào hứng vì CLB cần máy mới. Mình nghĩ nên chọn tổ chức sự kiện tài trợ thay vì tăng phí."
         },
         "manager": {
@@ -3925,12 +3925,12 @@
       "part2": {
         "prompt": "When and where do you usually have meals?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **have meals with family** **at home** **every evening** because I am keen on **eating healthy chicken**. I enjoy it since it helps me **save money** and **stay fit**.",
-        "answer": "I usually have meals with family at home every evening because I am keen on eating healthy chicken. I enjoy it since it helps me save money and stay fit.",
+        "answerMarkup": "I usually **have meals with family** **at home** because I am keen on **eating healthy chicken**. I enjoy it since it helps me **save money** and **stay fit**.",
+        "answer": "I usually have meals with family at home because I am keen on eating healthy chicken. I enjoy it since it helps me save money and stay fit.",
         "wordCount": 28,
-        "vi": "Tôi thường ăn cơm cùng gia đình tại nhà vào mỗi tối vì tôi thích ăn thịt gà lành mạnh. Tôi thích việc đó vì nó giúp tôi tiết kiệm tiền và giữ dáng khỏe mạnh."
+        "vi": "Tôi thường ăn cơm cùng gia đình tại nhà vì tôi thích ăn thịt gà lành mạnh. Tôi thích việc đó vì nó giúp tôi tiết kiệm tiền và giữ dáng khỏe mạnh."
       },
-      "part3": [  
+      "part3": [
         {
           "question": "Tell me the last time you had a good meal?",
           "templateTag": "Khung 3.4",
@@ -3962,9 +3962,9 @@
         "friendPrompt": "Friend (~50 words) & Manager (120-150 words): Tell what suggestions you will make and why.",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Food Club** about **finding guest speakers**? I'm over the moon because **I love Vietnamese dishes**. I think the club should **let me talk about healthy meals**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Food Club about finding guest speakers? I'm over the moon because I love Vietnamese dishes. I think the club should let me talk about healthy meals. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Food Club** email about **finding guest speakers**? I'm over the moon because **I love Vietnamese dishes**. I think the club should **let me talk about healthy meals**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Food Club email about finding guest speakers? I'm over the moon because I love Vietnamese dishes. I think the club should let me talk about healthy meals. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Ẩm thực tìm diễn giả khách mời chưa? Mình vui lắm vì thích món Việt. Mình sẽ đề xuất CLB cho mình chia sẻ về bữa ăn lành mạnh."
         },
         "manager": {
@@ -4053,9 +4053,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Garden Club** about **canceling Mr. Seiko's talk**? I felt blue because **we already heard Mr. Jones before**. I think the club should **add new gardening topics**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Garden Club about canceling Mr. Seiko's talk? I felt blue because we already heard Mr. Jones before. I think the club should add new gardening topics. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Garden Club** email about **canceling Mr. Seiko's talk**? I felt blue because **we already heard Mr. Jones before**. I think the club should **add new gardening topics**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Garden Club email about canceling Mr. Seiko's talk? I felt blue because we already heard Mr. Jones before. I think the club should add new gardening topics. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Làm vườn hủy buổi nói chuyện của ông Seiko và lặp lại bài ông Jones chưa? Mình hơi buồn. Mình nghĩ CLB nên thêm chủ đề làm vườn mới."
         },
         "manager": {
@@ -4144,9 +4144,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Healthy Club** about **our trainer leaving two weeks**? I felt blue because **beginners might get hurt easily**. I think the club should **send safe workout videos**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Healthy Club about our trainer leaving two weeks? I felt blue because beginners might get hurt easily. I think the club should send safe workout videos. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Healthy Club** email about **our trainer leaving two weeks**? I felt blue because **beginners might get hurt easily**. I think the club should **send safe workout videos**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Healthy Club email about our trainer leaving two weeks? I felt blue because beginners might get hurt easily. I think the club should send safe workout videos. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Sức khỏe báo huấn luyện viên nghỉ 2 tuần chưa? Mình hơi lo vì người mới dễ chấn thương. Mình nghĩ CLB nên gửi video hướng dẫn tập an toàn."
         },
         "manager": {
@@ -4166,9 +4166,9 @@
       "part1": [
         {
           "question": "What is your first school?",
-          "answer": "It is Nguyen Duc Canh Primary School.",
-          "wordCount": 7,
-          "vi": "Đó là trường Tiểu học Nguyễn Đức Cảnh."
+          "answer": "Nguyen Duc Canh School.",
+          "wordCount": 4,
+          "vi": "Trường Tiểu học Nguyễn Đức Cảnh."
         },
         {
           "question": "What’s the weather like today?",
@@ -4235,9 +4235,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Home Living Club** about **helping young families buy homes**? I'm over the moon because **it's a useful plan**. I think the club should **host a free housing workshop**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Home Living Club about helping young families buy homes? I'm over the moon because it's a useful plan. I think the club should host a free housing workshop. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 53,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Home Living Club** email about **helping young families buy homes**? I'm over the moon because **it's a useful plan**. I think the club should **host a free housing workshop**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Home Living Club email about helping young families buy homes? I'm over the moon because it's a useful plan. I think the club should host a free housing workshop. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 44,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Nhà ở về việc giúp gia đình trẻ mua nhà chưa? Mình vui lắm vì kế hoạch thiết thực. Mình nghĩ CLB nên mở hội thảo nhà ở miễn phí."
         },
         "manager": {
@@ -4326,9 +4326,9 @@
         "friendPrompt": "Friend (~50 words): You are taking an English Course at the American Dream Center. After studying for 2 months, you find the course effective and useful. Write about your feelings and recommend the course to her/him.",
         "managerPrompt": "President (120-150 words): You have registered for an English course at A Level Speaking Center but in the end you can’t arrange the time to attend the course. Write about your feelings, the reason why you can’t attend and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. I'm writing this email to let you know about **my English course at American Dream Center**. I'm over the moon because **the lessons are super fun and helpful**. I think **you should join next month**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. I'm writing this email to let you know about my English course at American Dream Center. I'm over the moon because the lessons are super fun and helpful. I think you should join next month. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 53,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. I'm writing to tell you about **my English course at American Dream Center**. I'm over the moon because **the lessons are super fun and helpful**. I think **you should join next month**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. I'm writing to tell you about my English course at American Dream Center. I'm over the moon because the lessons are super fun and helpful. I think you should join next month. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Mình viết mail kể cậu nghe về khóa tiếng Anh ở American Dream Center. Mình vui lắm vì bài học rất hay và bổ ích. Mình nghĩ tháng sau cậu nên đăng ký học chung!"
         },
         "manager": {
@@ -4417,9 +4417,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Language Club** about **our upcoming lecture**? I'm over the moon because **it's a great learning chance**. I think the club should **invite an experienced English teacher**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Language Club about our upcoming lecture? I'm over the moon because it's a great learning chance. I think the club should invite an experienced English teacher. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Language Club** email about **our upcoming lecture**? I'm over the moon because **it's a great learning chance**. I think the club should **invite an experienced English teacher**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Language Club email about our upcoming lecture? I'm over the moon because it's a great learning chance. I think the club should invite an experienced English teacher. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Ngôn ngữ về buổi thuyết trình sắp tới chưa? Mình vui lắm vì là cơ hội học tốt. Mình nghĩ CLB nên mời một giáo viên tiếng Anh giàu kinh nghiệm."
         },
         "manager": {
@@ -4463,9 +4463,9 @@
         },
         {
           "question": "Which job would you like to do in the future?",
-          "answer": "I want to be a Data Engineer.",
-          "wordCount": 7,
-          "vi": "Tôi muốn trở thành Kỹ sư dữ liệu."
+          "answer": "A Data Engineer.",
+          "wordCount": 3,
+          "vi": "Kỹ sư dữ liệu."
         }
       ],
       "part2": {
@@ -4508,9 +4508,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Movie Club** about **repairing our club room**? I felt blue because **we'll miss weekly screenings**. I think the club should **host online movie nights instead**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Movie Club about repairing our club room? I felt blue because we'll miss weekly screenings. I think the club should host online movie nights instead. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Movie Club** email about **repairing our club room**? I felt blue because **we'll miss weekly screenings**. I think the club should **host online movie nights instead**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Movie Club email about repairing our club room? I felt blue because we'll miss weekly screenings. I think the club should host online movie nights instead. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Phim về việc đóng cửa sửa phòng chưa? Mình buồn vì lỡ buổi chiếu hằng tuần. Mình nghĩ CLB nên chiếu phim trực tuyến thay thế."
         },
         "manager": {
@@ -4599,9 +4599,9 @@
         "friendPrompt": "Friend (~50 words) & President (120-150 words): Please give your opinions.",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Museum Club** about **charging a visit fee**? I felt blue because **students have tight budgets**. I think the club should **keep free entry for students**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Museum Club about charging a visit fee? I felt blue because students have tight budgets. I think the club should keep free entry for students. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Museum Club** email about **charging a visit fee**? I felt blue because **students have tight budgets**. I think the club should **keep free entry for students**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Museum Club email about charging a visit fee? I felt blue because students have tight budgets. I think the club should keep free entry for students. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Bảo tàng dự định thu phí vào cửa chưa? Mình buồn lắm vì sinh viên eo hẹp chi phí. Mình nghĩ CLB nên giữ miễn phí cho sinh viên."
         },
         "manager": {
@@ -4645,9 +4645,9 @@
         },
         {
           "question": "Where would you like to live?",
-          "answer": "I want to live in Da Lat.",
-          "wordCount": 7,
-          "vi": "Tôi muốn sống ở Đà Lạt."
+          "answer": "In Da Lat.",
+          "wordCount": 3,
+          "vi": "Ở Đà Lạt."
         }
       ],
       "part2": {
@@ -4690,9 +4690,9 @@
         "friendPrompt": "Friend (~50 words) & President (120-150 words): Write about why you want to be a volunteer and contribute your ideas to the event.",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Music Club** about **finding evening volunteers**? I'm over the moon because **I'm free after university classes**. I think the club should **add live acoustic sets**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Music Club about finding evening volunteers? I'm over the moon because I'm free after university classes. I think the club should add live acoustic sets. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Music Club** email about **finding evening volunteers**? I'm over the moon because **I'm free after university classes**. I think the club should **add live acoustic sets**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Music Club email about finding evening volunteers? I'm over the moon because I'm free after university classes. I think the club should add live acoustic sets. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Âm nhạc tuyển tình nguyện viên buổi tối chưa? Mình vui lắm vì rảnh sau giờ học. Mình nghĩ CLB nên thêm tiết mục acoustic trực tiếp."
         },
         "manager": {
@@ -4712,21 +4712,21 @@
       "part1": [
         {
           "question": "Where do you like to go in the summer?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "A place you would like to visit in your country?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đến thăm Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "When and where do you usually listen to music?",
-          "answer": "I listen at home at night.",
-          "wordCount": 6,
-          "vi": "Tôi nghe nhạc ở nhà vào ban đêm."
+          "answer": "Every night at home.",
+          "wordCount": 4,
+          "vi": "Mỗi tối ở nhà."
         },
         {
           "question": "When do you usually watch TV?",
@@ -4781,9 +4781,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Nature Club** about **our youth outdoor plans**? I'm over the moon because **it gets young kids outside**. I think the club should **organize weekend park games**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Nature Club about our youth outdoor plans? I'm over the moon because it gets young kids outside. I think the club should organize weekend park games. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Nature Club** email about **our youth outdoor plans**? I'm over the moon because **it gets young kids outside**. I think the club should **organize weekend park games**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Nature Club email about our youth outdoor plans? I'm over the moon because it gets young kids outside. I think the club should organize weekend park games. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thiên nhiên về kế hoạch kéo người trẻ ra ngoài trời chưa? Mình vui lắm vì giúp tụi nhỏ năng động hơn. Mình nghĩ CLB nên tổ chức trò chơi công viên cuối tuần."
         },
         "manager": {
@@ -4815,9 +4815,9 @@
         },
         {
           "question": "Where do you like to go on holiday?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "What’s your favorite color?",
@@ -4872,9 +4872,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Outdoor Club** about **our summer trip**? I'm pumped up because **it'll be super fun**. I think the club should choose **the coast** instead of **the mountains**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Outdoor Club about our summer trip? I'm pumped up because it'll be super fun. I think the club should choose the coast instead of the mountains. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Outdoor Club** email about **our summer trip**? I'm pumped up because **it'll be super fun**. I think the club should choose **the coast** instead of **the mountains**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Outdoor Club email about our summer trip? I'm pumped up because it'll be super fun. I think the club should choose the coast instead of the mountains. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Ngoài trời về chuyến đi mùa hè chưa? Mình hào hứng lắm. Mình nghĩ CLB nên chọn đi biển thay vì leo núi."
         },
         "manager": {
@@ -4963,9 +4963,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Photography Club** about **our photo exhibition**? I'm over the moon because **everyone can show great work**. I think the club should **offer free entry tickets**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Photography Club about our photo exhibition? I'm over the moon because everyone can show great work. I think the club should offer free entry tickets. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Photography Club** email about **our photo exhibition**? I'm over the moon because **everyone can show great work**. I think the club should **offer free entry tickets**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Photography Club email about our photo exhibition? I'm over the moon because everyone can show great work. I think the club should offer free entry tickets. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Nhiếp ảnh về triển lãm ảnh chưa? Mình vui lắm vì ai cũng được trưng bày ảnh đẹp. Mình nghĩ CLB nên mở cửa miễn phí."
         },
         "manager": {
@@ -5054,9 +5054,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Reading Club** about **redesigning the national library**? I'm over the moon because **it'll become modern and exciting**. I think the club should **add a cozy coffee zone**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Reading Club about redesigning the national library? I'm over the moon because it'll become modern and exciting. I think the club should add a cozy coffee zone. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Reading Club** email about **redesigning the national library**? I'm over the moon because **it'll become modern and exciting**. I think the club should **add a cozy coffee zone**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Reading Club email about redesigning the national library? I'm over the moon because it'll become modern and exciting. I think the club should add a cozy coffee zone. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Đọc sách về việc góp ý thiết kế lại thư viện quốc gia chưa? Mình vui lắm. Mình nghĩ CLB nên đề xuất thêm góc cà phê ấm cúng."
         },
         "manager": {
@@ -5082,9 +5082,9 @@
         },
         {
           "question": "What is your first school?",
-          "answer": "It is Nguyen Duc Canh Primary School.",
-          "wordCount": 7,
-          "vi": "Đó là trường Tiểu học Nguyễn Đức Cảnh."
+          "answer": "Nguyen Duc Canh School.",
+          "wordCount": 4,
+          "vi": "Trường Tiểu học Nguyễn Đức Cảnh."
         },
         {
           "question": "What do you do in your free time?",
@@ -5145,9 +5145,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Science Club** about **next month's science exhibition**? I'm over the moon because **all ages can join together**. I think the club should **issue free entry tickets**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Science Club about next month's science exhibition? I'm over the moon because all ages can join together. I think the club should issue free entry tickets. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Science Club** email about **next month's science exhibition**? I'm over the moon because **all ages can join together**. I think the club should **issue free entry tickets**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Science Club email about next month's science exhibition? I'm over the moon because all ages can join together. I think the club should issue free entry tickets. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Khoa học về triển lãm tháng tới chưa? Mình vui lắm vì mọi lứa tuổi đều tham gia được. Mình nghĩ CLB nên phát vé miễn phí."
         },
         "manager": {
@@ -5236,9 +5236,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Social Club** about **our monthly face-to-face meetings**? I'm over the moon because **all members can bond nicely**. I think the club should **meet on Sunday mornings**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Social Club about our monthly face-to-face meetings? I'm over the moon because all members can bond nicely. I think the club should meet on Sunday mornings. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Social Club** email about **our monthly face-to-face meetings**? I'm over the moon because **all members can bond nicely**. I think the club should **meet on Sunday mornings**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Social Club email about our monthly face-to-face meetings? I'm over the moon because all members can bond nicely. I think the club should meet on Sunday mornings. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Xã hội về buổi gặp mặt trực tiếp hàng tháng chưa? Mình vui lắm vì mọi người dễ gắn kết. Mình nghĩ CLB nên họp vào sáng Chủ nhật."
         },
         "manager": {
@@ -5282,9 +5282,9 @@
         },
         {
           "question": "Where do you wanna go on holiday?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         }
       ],
       "part2": {
@@ -5327,9 +5327,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Sports Club** about **our youth sports competition**? I'm over the moon because **we love playing football**. I think the club should **organize five-a-side football matches**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Sports Club about our youth sports competition? I'm over the moon because we love playing football. I think the club should organize five-a-side football matches. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Sports Club** email about **our youth sports competition**? I'm over the moon because **we love playing football**. I think the club should **organize five-a-side football matches**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Sports Club email about our youth sports competition? I'm over the moon because we love playing football. I think the club should organize five-a-side football matches. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thể thao về giải đấu cho giới trẻ chưa? Mình vui lắm vì tụi mình mê bóng đá. Mình nghĩ CLB nên tổ chức đá bóng 5 người."
         },
         "manager": {
@@ -5418,9 +5418,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Technology Club** about **rude website comments**? I felt blue because **negative posts hurt our friendly discussions**. I think the club should **check all comments before publishing**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Technology Club about rude website comments? I felt blue because negative posts hurt our friendly discussions. I think the club should check all comments before publishing. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Technology Club** email about **rude website comments**? I felt blue because **negative posts hurt our friendly discussions**. I think the club should **check all comments before publishing**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Technology Club email about rude website comments? I felt blue because negative posts hurt our friendly discussions. I think the club should check all comments before publishing. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Công nghệ về các bình luận tiêu cực trên web chưa? Mình buồn vì nó làm hỏng không khí thân thiện. Mình nghĩ CLB nên kiểm duyệt trước khi đăng."
         },
         "manager": {
@@ -5452,9 +5452,9 @@
         },
         {
           "question": "Where do you like to go on holiday?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "What’s your favorite color?",
@@ -5509,9 +5509,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Television Club** about **our event for foreigners**? I'm over the moon because **we can practice English freely**. I think the club should **choose a central Hanoi hall**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Television Club about our event for foreigners? I'm over the moon because we can practice English freely. I think the club should choose a central Hanoi hall. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Television Club** email about **our event for foreigners**? I'm over the moon because **we can practice English freely**. I think the club should **choose a central Hanoi hall**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Television Club email about our event for foreigners? I'm over the moon because we can practice English freely. I think the club should choose a central Hanoi hall. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Truyền hình về sự kiện mời người nước ngoài chưa? Mình vui lắm vì luyện được tiếng Anh. Mình nghĩ CLB nên chọn hội trường trung tâm Hà Nội."
         },
         "manager": {
@@ -5543,9 +5543,9 @@
         },
         {
           "question": "Where do you wanna go on holiday?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "Why are you interested in travel?",
@@ -5600,9 +5600,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Travel Club** about **encouraging polite tourists**? I'm over the moon because **it protects local beauty**. I think the club should **put up friendly rule signs**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Travel Club about encouraging polite tourists? I'm over the moon because it protects local beauty. I think the club should put up friendly rule signs. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Travel Club** email about **encouraging polite tourists**? I'm over the moon because **it protects local beauty**. I think the club should **put up friendly rule signs**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Travel Club email about encouraging polite tourists? I'm over the moon because it protects local beauty. I think the club should put up friendly rule signs. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Du lịch về việc thu hút khách và giữ ứng xử văn minh chưa? Mình vui lắm vì bảo vệ cảnh đẹp. Mình nghĩ CLB nên đặt biển hướng dẫn thân thiện."
         },
         "manager": {
@@ -5634,21 +5634,21 @@
         },
         {
           "question": "Where would you like to live?",
-          "answer": "I want to live in Da Lat.",
-          "wordCount": 7,
-          "vi": "Tôi muốn sống ở Đà Lạt."
+          "answer": "In Da Lat.",
+          "wordCount": 3,
+          "vi": "Ở Đà Lạt."
         },
         {
           "question": "Where do you like to go in the summer?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         },
         {
           "question": "A place you would like to visit in your country?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đến thăm Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         }
       ],
       "part2": {
@@ -5691,9 +5691,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Travel Club** about **first-time trips abroad**? I'm over the moon because **beginners need clear travel tips**. I think the club should **make a simple packing guide**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Travel Club about first-time trips abroad? I'm over the moon because beginners need clear travel tips. I think the club should make a simple packing guide. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Travel Club** email about **first-time trips abroad**? I'm over the moon because **beginners need clear travel tips**. I think the club should **make a simple packing guide**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Travel Club email about first-time trips abroad? I'm over the moon because beginners need clear travel tips. I think the club should make a simple packing guide. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Du lịch về hỗ trợ người lần đầu ra nước ngoài chưa? Mình vui lắm vì người mới cần mẹo rõ ràng. Mình nghĩ CLB nên làm danh sách đồ mang theo đơn giản."
         },
         "manager": {
@@ -5737,9 +5737,9 @@
         },
         {
           "question": "What is a place you would like to visit in your country?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đến thăm Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         }
       ],
       "part2": {
@@ -5782,9 +5782,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Walking Club** about **walking across Europe**? I felt blue because **it's too expensive and tiring**. I think the club should **pick a shorter local trail**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Walking Club about walking across Europe? I felt blue because it's too expensive and tiring. I think the club should pick a shorter local trail. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Walking Club** email about **walking across Europe**? I felt blue because **it's too expensive and tiring**. I think the club should **pick a shorter local trail**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Walking Club email about walking across Europe? I felt blue because it's too expensive and tiring. I think the club should pick a shorter local trail. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Đi bộ dự định đi bộ xuyên châu Âu chưa? Mình thấy không khả thi vì quá tốn kém và mệt. Mình nghĩ CLB nên chọn cung đường gần ngắn hơn."
         },
         "manager": {
@@ -5873,9 +5873,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Writing Club** about **our confusing website**? I felt blue because **it's really hard to find articles**. I think the club should **build a cleaner simple menu**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Writing Club about our confusing website? I felt blue because it's really hard to find articles. I think the club should build a cleaner simple menu. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Writing Club** email about **our confusing website**? I felt blue because **it's really hard to find articles**. I think the club should **build a cleaner simple menu**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Writing Club email about our confusing website? I felt blue because it's really hard to find articles. I think the club should build a cleaner simple menu. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Viết về trang web khó dùng chưa? Mình hơi buồn vì khó tìm bài viết. Mình nghĩ CLB nên làm thanh menu gọn rõ hơn."
         },
         "manager": {
@@ -5964,9 +5964,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Fashion Club** about **our famous designer event**? I'm over the moon because **all ages can enjoy it**. I think the club should **showcase everyday comfortable styles**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Fashion Club about our famous designer event? I'm over the moon because all ages can enjoy it. I think the club should showcase everyday comfortable styles. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Fashion Club** email about **our famous designer event**? I'm over the moon because **all ages can enjoy it**. I think the club should **showcase everyday comfortable styles**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Fashion Club email about our famous designer event? I'm over the moon because all ages can enjoy it. I think the club should showcase everyday comfortable styles. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thời trang về sự kiện cùng nhà thiết kế nổi tiếng chưa? Mình vui lắm vì mọi lứa tuổi đều dự được. Mình nghĩ CLB nên giới thiệu phong cách thường ngày thoải mái."
         },
         "manager": {
@@ -6055,9 +6055,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **English Club** about **our upcoming English talk**? I'm over the moon because **all ages can practice together**. I think the club should **invite a friendly teacher**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the English Club about our upcoming English talk? I'm over the moon because all ages can practice together. I think the club should invite a friendly teacher. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **English Club** email about **our upcoming English talk**? I'm over the moon because **all ages can practice together**. I think the club should **invite a friendly teacher**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the English Club email about our upcoming English talk? I'm over the moon because all ages can practice together. I think the club should invite a friendly teacher. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Tiếng Anh về buổi nói chuyện cho mọi lứa tuổi chưa? Mình vui lắm vì ai cũng được luyện nói. Mình nghĩ CLB nên mời một giáo viên thân thiện."
         },
         "manager": {
@@ -6095,9 +6095,9 @@
         },
         {
           "question": "What is your first school?",
-          "answer": "It is Nguyen Duc Canh Primary School.",
-          "wordCount": 7,
-          "vi": "Đó là trường Tiểu học Nguyễn Đức Cảnh."
+          "answer": "Nguyen Duc Canh School.",
+          "wordCount": 4,
+          "vi": "Trường Tiểu học Nguyễn Đức Cảnh."
         },
         {
           "question": "What’s the weather like today?",
@@ -6146,9 +6146,9 @@
         "friendPrompt": "Friend (~50 words): Write about your feelings and what you would like to do.",
         "managerPrompt": "President (120-150 words): Write about your feelings and suggest possible solutions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **English Club** about **canceling this week's talk show**? I felt blue because **we have no backup plan**. I think the club should **host a speaking game night**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the English Club about canceling this week's talk show? I felt blue because we have no backup plan. I think the club should host a speaking game night. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **English Club** email about **canceling this week's talk show**? I felt blue because **we have no backup plan**. I think the club should **host a speaking game night**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the English Club email about canceling this week's talk show? I felt blue because we have no backup plan. I think the club should host a speaking game night. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Tiếng Anh hủy talk show tuần này mà không có phương án dự phòng chưa? Mình hơi buồn. Mình nghĩ CLB nên tổ chức tối chơi trò giao tiếp thay thế."
         },
         "manager": {
@@ -6237,9 +6237,9 @@
         "friendPrompt": "Friend (~50 words): Write about your ideas and how to communicate them.",
         "managerPrompt": "Manager (120-150 words): Tell the manager your suggestions for promoting nature to young people and how best to communicate them.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Nature Club** about **our youth nature campaign**? I'm over the moon because **kids need fresh outdoor air**. I think the club should **share fun videos on YouTube**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Nature Club about our youth nature campaign? I'm over the moon because kids need fresh outdoor air. I think the club should share fun videos on YouTube. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 52,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Nature Club** email about **our youth nature campaign**? I'm over the moon because **kids need fresh outdoor air**. I think the club should **share fun videos on YouTube**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Nature Club email about our youth nature campaign? I'm over the moon because kids need fresh outdoor air. I think the club should share fun videos on YouTube. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 43,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thiên nhiên về chiến dịch khuyến khích trẻ em yêu thiên nhiên chưa? Mình vui lắm vì trẻ cần khí trời. Mình nghĩ CLB nên chia sẻ video vui trên YouTube."
         },
         "manager": {
@@ -6277,9 +6277,9 @@
         },
         {
           "question": "What do you carry during a walk?",
-          "answer": "I carry water and my phone.",
-          "wordCount": 6,
-          "vi": "Tôi mang theo nước và điện thoại."
+          "answer": "Water and my phone.",
+          "wordCount": 4,
+          "vi": "Nước và điện thoại."
         },
         {
           "question": "Which local place is pleasant for walking?",
@@ -6328,9 +6328,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the president of the club (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Walking Club** about **using phones while walking**? I felt blue because **it causes road accidents easily**. I think the club should **set a phone-free walk rule**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Walking Club about using phones while walking? I felt blue because it causes road accidents easily. I think the club should set a phone-free walk rule. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Walking Club** email about **using phones while walking**? I felt blue because **it causes road accidents easily**. I think the club should **set a phone-free walk rule**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Walking Club email about using phones while walking? I felt blue because it causes road accidents easily. I think the club should set a phone-free walk rule. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Đi bộ về việc dùng điện thoại khi đi bộ chưa? Mình lo lắm vì dễ gây tai nạn. Mình nghĩ CLB nên đặt quy định không dùng điện thoại khi đi bộ."
         },
         "manager": {
@@ -6419,9 +6419,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Fitness Club** about **cutting gym equipment and services**? I felt blue because **we'll wait longer for machines**. I think the club should **save power instead**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Fitness Club about cutting gym equipment and services? I felt blue because we'll wait longer for machines. I think the club should save power instead. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 50,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Fitness Club** email about **cutting gym equipment and services**? I felt blue because **we'll wait longer for machines**. I think the club should **save power instead**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Fitness Club email about cutting gym equipment and services? I felt blue because we'll wait longer for machines. I think the club should save power instead. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 41,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thể hình định cắt giảm máy tập và đóng quán café chưa? Mình buồn vì sẽ phải chờ máy lâu. Mình nghĩ CLB nên tiết kiệm điện thay vì cắt máy."
         },
         "manager": {
@@ -6510,9 +6510,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Technology Club** about **our upcoming tech workshop**? I'm over the moon because **we can help older learners**. I think the club should **teach safe smartphone basics**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Technology Club about our upcoming tech workshop? I'm over the moon because we can help older learners. I think the club should teach safe smartphone basics. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Technology Club** email about **our upcoming tech workshop**? I'm over the moon because **we can help older learners**. I think the club should **teach safe smartphone basics**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Technology Club email about our upcoming tech workshop? I'm over the moon because we can help older learners. I think the club should teach safe smartphone basics. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Công nghệ về buổi workshop kỹ năng số chưa? Mình vui lắm vì tụi mình giúp được người lớn tuổi. Mình nghĩ CLB nên dạy kỹ năng dùng điện thoại an toàn."
         },
         "manager": {
@@ -6544,9 +6544,9 @@
         },
         {
           "question": "Where would you like to live?",
-          "answer": "I want to live in Da Lat.",
-          "wordCount": 7,
-          "vi": "Tôi muốn sống ở Đà Lạt."
+          "answer": "In Da Lat.",
+          "wordCount": 3,
+          "vi": "Ở Đà Lạt."
         },
         {
           "question": "Which season of the year do you like?",
@@ -6556,9 +6556,9 @@
         },
         {
           "question": "Where do you like to go in the summer?",
-          "answer": "I want to visit Da Lat.",
-          "wordCount": 6,
-          "vi": "Tôi muốn đi du lịch Đà Lạt."
+          "answer": "Visit Da Lat.",
+          "wordCount": 3,
+          "vi": "Thăm Đà Lạt."
         }
       ],
       "part2": {
@@ -6601,9 +6601,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Community Club** about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Community Club about supporting our projects? I'm over the moon because we can help local people. I think the club should organize a weekend cleanup day. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 51,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Community Club** email about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Community Club email about supporting our projects? I'm over the moon because we can help local people. I think the club should organize a weekend cleanup day. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 42,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Cộng đồng về việc hỗ trợ dự án năm nay chưa? Mình vui lắm vì tụi mình giúp được mọi người. Mình nghĩ CLB nên tổ chức ngày dọn dẹp cuối tuần."
         },
         "manager": {
@@ -6692,9 +6692,9 @@
         "friendPrompt": "Write a short email to your friend (~50 words) and an email to the club manager (120-150 words).",
         "managerPrompt": "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Social Club** about **our evening event**? I'm pumped up because **we can join fun quizzes**. I think the club should choose **the live event** instead of **the online meeting**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Social Club about our evening event? I'm pumped up because we can join fun quizzes. I think the club should choose the live event instead of the online meeting. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 54,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Social Club** email about **our evening event**? I'm pumped up because **we can join fun quizzes**. I think the club should choose **the live event** instead of **the online meeting**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Social Club email about our evening event? I'm pumped up because we can join fun quizzes. I think the club should choose the live event instead of the online meeting. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 45,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Xã hội về sự kiện buổi tối chưa? Mình hào hứng vì có trò đố vui. Mình nghĩ CLB nên chọn sự kiện trực tiếp thay vì họp online."
         },
         "manager": {
@@ -6783,9 +6783,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Nature Club** about **our urban green project**? I'm pumped up because **it'll cool our city**. I think the club should choose **planting city trees** instead of **a wildlife park**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Nature Club about our urban green project? I'm pumped up because it'll cool our city. I think the club should choose planting city trees instead of a wildlife park. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 54,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Nature Club** email about **our urban green project**? I'm pumped up because **it'll cool our city**. I think the club should choose **planting city trees** instead of **a wildlife park**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Nature Club email about our urban green project? I'm pumped up because it'll cool our city. I think the club should choose planting city trees instead of a wildlife park. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 45,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Thiên nhiên về dự án xanh đô thị chưa? Mình hào hứng vì giúp làm mát thành phố. Mình nghĩ CLB nên chọn trồng cây ở trung tâm thay vì xây công viên thú."
         },
         "manager": {
@@ -6874,9 +6874,9 @@
         "friendPrompt": "Friend (~50 words): Tell your friend your feelings about this and what you plan to do.",
         "managerPrompt": "President (120-150 words): Tell them your thoughts about this and what you would like to do.",
         "friend": {
-          "answerMarkup": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Art Club** about **our public art talk**? I'm over the moon because **all ages can enjoy art together**. I think the club should **invite a famous local painter**. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "answer": "Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the Art Club about our public art talk? I'm over the moon because all ages can enjoy art together. I think the club should invite a famous local painter. How about you? Drop me a line.\n\nLove,\nPhat.",
-          "wordCount": 53,
+          "answerMarkup": "Hi Nam,\n\nHope you're well. Have you read the **Art Club** email about **our public art talk**? I'm over the moon because **all ages can enjoy art together**. I think the club should **invite a famous local painter**. Drop me a line.\n\nLove,\nPhat.",
+          "answer": "Hi Nam,\n\nHope you're well. Have you read the Art Club email about our public art talk? I'm over the moon because all ages can enjoy art together. I think the club should invite a famous local painter. Drop me a line.\n\nLove,\nPhat.",
+          "wordCount": 44,
           "vi": "Chào Nam, cậu khỏe không? Cậu đọc mail CLB Mỹ thuật về buổi nói chuyện cho mọi lứa tuổi chưa? Mình vui lắm. Mình nghĩ CLB nên mời một họa sĩ địa phương nổi tiếng."
         },
         "manager": {

@@ -58,10 +58,10 @@ interface Props {
 type ActivePart = 1 | 2 | 3 | 4;
 
 const LIMITS: Record<"p1" | "p2" | "p3" | "p4f" | "p4m", WordLimit> = {
-  p1: { min: 2, max: 10, safeMin: 3, safeMax: 7 },
-  p2: { min: 20, max: 30, safeMin: 25, safeMax: 30 },
-  p3: { min: 30, max: 40, safeMin: 35, safeMax: 40 },
-  p4f: { min: 45, max: 60, safeMin: 50, safeMax: 58 },
+  p1: { min: 1, max: 5, safeMin: 1, safeMax: 5 },
+  p2: { min: 20, max: 30, safeMin: 24, safeMax: 30 },
+  p3: { min: 30, max: 40, safeMin: 34, safeMax: 40 },
+  p4f: { min: 40, max: 50, safeMin: 42, safeMax: 50 },
   p4m: { min: 120, max: 150, safeMin: 135, safeMax: 150 },
 };
 
@@ -570,7 +570,7 @@ export function MockTestTrainer({
                 className={`part-tab ${activePart === 1 ? "active" : ""}`}
                 onClick={() => setActivePart(1)}
               >
-                Part 1 (5 câu)
+                Part 1 (1–5 từ)
               </button>
               <button
                 type="button"
@@ -584,7 +584,7 @@ export function MockTestTrainer({
                 className={`part-tab ${activePart === 3 ? "active" : ""}`}
                 onClick={() => setActivePart(3)}
               >
-                Part 3 (3 câu)
+                Part 3 (30–40 từ)
               </button>
               <button
                 type="button"
@@ -677,7 +677,7 @@ export function MockTestTrainer({
           <div className="card card-pad stack-md">
             <div>
               <h3 className="sub-title">
-                Part 1: Trả lời ngắn (5 câu · tối đa 10 từ/câu)
+                Part 1: Trả lời 5 tin nhắn ngắn (1–5 từ/câu · chỉ cần từ hoặc cụm từ ngắn gọn)
               </h3>
             </div>
 
@@ -734,7 +734,9 @@ export function MockTestTrainer({
         {activePart === 2 && (
           <div className="card card-pad stack-md">
             <div className="row-between">
-              <h3 className="sub-title">Part 2: Điền biểu mẫu ngắn (20–30 từ)</h3>
+              <h3 className="sub-title">
+                Part 2: Điền thông tin vào biểu mẫu (20–30 từ · câu hoàn chỉnh, rõ ý)
+              </h3>
               <WordCounterBadge
                 count={countWords(drafts.p2)}
                 limit={LIMITS.p2}
@@ -781,7 +783,7 @@ export function MockTestTrainer({
                 <div key={idx} className="card card-pad stack-md">
                   <div className="row-between">
                     <h3 className="sub-title">
-                      Part 3 · Câu {idx + 1} (30–40 từ)
+                      Part 3 · Câu {idx + 1}: Trả lời trên mạng xã hội (30–40 từ)
                     </h3>
                     <WordCounterBadge
                       count={countWords(val)}
@@ -851,7 +853,7 @@ export function MockTestTrainer({
               <div className="row-between">
                 <div>
                   <h3 className="sub-title">
-                    Part 4A: Email cho bạn (~50 từ)
+                    Part 4A: Email thân mật gửi bạn bè (40–50 từ)
                   </h3>
                   <div className="small muted">{currentSet.part4.friendPrompt}</div>
                   {showPromptVi && lookupPromptVi(currentSet.part4.friendPrompt) && (
@@ -894,7 +896,7 @@ export function MockTestTrainer({
               <div className="row-between">
                 <div>
                   <h3 className="sub-title">
-                    Part 4B: Email cho Quản lý CLB (120–150 từ)
+                    Part 4B: Email trang trọng gửi người lạ / ban quản lý (120–150 từ)
                   </h3>
                   <div className="small muted">{currentSet.part4.managerPrompt}</div>
                   {showPromptVi && lookupPromptVi(currentSet.part4.managerPrompt) && (

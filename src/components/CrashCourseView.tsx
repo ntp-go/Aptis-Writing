@@ -27,10 +27,10 @@ type CrashSection = "overview" | "p1" | "p2" | "p3" | "p4";
 type SandboxSlot = "p2" | "p3-0" | "p3-1" | "p3-2" | "p4-friend" | "p4-manager";
 
 const LIMITS: Record<TaskKind, WordLimit> = {
-  p1: { min: 2, max: 10, safeMin: 3, safeMax: 7 },
+  p1: { min: 1, max: 5, safeMin: 1, safeMax: 5 },
   p2: { min: 20, max: 30, safeMin: 24, safeMax: 30 },
   p3: { min: 30, max: 40, safeMin: 34, safeMax: 40 },
-  "p4-friend": { min: 45, max: 60, safeMin: 50, safeMax: 58 },
+  "p4-friend": { min: 40, max: 50, safeMin: 42, safeMax: 50 },
   "p4-manager": { min: 120, max: 150, safeMin: 135, safeMax: 150 },
 };
 
@@ -53,7 +53,7 @@ const UNIVERSAL_FRAMES = {
     "I still remember when **[chuyện quá khứ trên đề]** **last year** while I was **with Nam**. **It was unforgettable**, so I felt **really happy** and **kept great memories**.",
   p3General:
     "I **[trả lời thẳng đúng thì đề]** because it is **helpful** and **exciting**. Also, I enjoy **learning new skills**, which helps me **feel happy every day**.",
-  p4Friend: `Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **[tên CLB]** about **[chủ đề 4-6 chữ lấy từ thông báo]**? I **[felt excited / felt blue]** because **[lý do ngắn]**. I think the club should **[đề xuất 1 ngắn]**. How about you? Drop me a line.\n\nLove,\nPhat.`,
+  p4Friend: `Hi Nam,\n\nHope you're well. Have you read the **[tên CLB]** email about **[chủ đề 3-5 chữ từ thông báo]**? I **[felt excited / felt blue]** because **[lý do ngắn]**. I think the club should **[đề xuất 1 ngắn]**. Drop me a line.\n\nLove,\nPhat.`,
   p4Manager: `Dear Sir/Madam,\n\nI hope this email reaches you in the best health. My name is Nguyen The Phat, and I have been a member of the **[tên CLB]** for 6 months. I am writing this email to express my feelings and suggestions about **[chủ đề 4-6 chữ lấy từ thông báo]**.\n\nAccording to the last email, **[tóm tắt 1 câu thông báo]**. I felt **[over the moon / down in the dumps]** because **[lý do cảm xúc dùng chung]**.\n\nFirst of all, it would be better if the club could **[đề xuất 1 dùng chung]** because **[lý do 1 dùng chung]**. Secondly, I strongly believe that we should **[đề xuất 2 dùng chung]**, and it would be great if you could **[bổ sung dùng chung]**.\n\nI am looking forward to hearing from you if my recommendations are accepted.\n\nYours sincerely,\nNguyen The Phat.`,
 };
 
@@ -394,32 +394,32 @@ export function CrashCourseView({ sets, onJumpToSet }: Props) {
               <thead>
                 <tr>
                   <th>Nhóm câu hỏi hay gặp</th>
-                  <th>Câu chốt (Đủ Chủ – Vị, ≤ 10 từ, có dấu chấm)</th>
+                  <th>Câu trả lời ngắn (1–5 từ · chỉ cần từ/cụm từ ngắn gọn)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Tên / Nơi ở / Nghề / Gia đình / Xe</td>
                   <td>
-                    <code>My name is Nguyen The Phat.</code> · <code>I live in Hanoi.</code> · <code>I am a university student.</code> · <code>There are six people in my family.</code> · <code>I ride my electric motorbike.</code>
+                    <code>Nguyen The Phat.</code> · <code>Hanoi.</code> · <code>University student.</code> · <code>Six people.</code> · <code>Electric motorbike.</code>
                   </td>
                 </tr>
                 <tr>
                   <td>Mọi câu hỏi sở thích (màu, ăn, nhạc, phim, rảnh...)</td>
                   <td>
-                    <code>My favorite [color/food/sport/film] is [red/chicken/football/Titanic].</code> hoặc <code>I enjoy [drill music / playing video games].</code>
+                    <code>Red.</code> / <code>Chicken.</code> / <code>Football.</code> / <code>Titanic.</code> hoặc <code>Playing video games.</code>
                   </td>
                 </tr>
                 <tr>
                   <td>Mọi câu muốn đi / muốn sống ở đâu</td>
                   <td>
-                    <code>I want to visit Da Lat.</code> / <code>I want to live in Da Lat.</code>
+                    <code>Da Lat.</code> / <code>In Da Lat.</code> / <code>I want Da Lat.</code>
                   </td>
                 </tr>
                 <tr>
                   <td>Mọi câu quá khứ (yesterday / last night / last time)</td>
                   <td>
-                    <code>I played video games last night.</code> · <code>I watched TV last night.</code> · <code>I went out last night.</code>
+                    <code>Played video games.</code> · <code>Watched TV.</code> · <code>I went out.</code>
                   </td>
                 </tr>
               </tbody>
@@ -497,7 +497,7 @@ export function CrashCourseView({ sets, onJumpToSet }: Props) {
           <h3 className="sub-title">Part 4: 1 Cặp Thư Vạn năng + 3 Bộ Đề xuất Dùng chung</h3>
           <div className="stack-sm">
             <div className="row-between">
-              <strong>A. Thư Bạn (50–58 từ · CÓ viết tắt):</strong>
+              <strong>A. Thư Bạn (40–50 từ · CÓ viết tắt):</strong>
               <button type="button" className="btn btn-sm" onClick={() => handleCopy("p4f", UNIVERSAL_FRAMES.p4Friend)}>
                 {copiedId === "p4f" ? <Check size={14} /> : <Copy size={14} />} {copiedId === "p4f" ? "Đã copy" : "Copy khung Bạn"}
               </button>
@@ -562,7 +562,7 @@ export function CrashCourseView({ sets, onJumpToSet }: Props) {
               <option value="p3-0">Part 3 · Câu 1 (30–40 từ)</option>
               <option value="p3-1">Part 3 · Câu 2 (30–40 từ)</option>
               <option value="p3-2">Part 3 · Câu 3 (30–40 từ)</option>
-              <option value="p4-friend">Part 4 · Email Bạn (~50 từ)</option>
+              <option value="p4-friend">Part 4 · Email Bạn (40–50 từ)</option>
               <option value="p4-manager">Part 4 · Email Quản lý (120–150 từ)</option>
             </select>
 

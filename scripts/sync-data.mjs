@@ -77,12 +77,12 @@ function parseCoreTemplates(mdPath) {
         part: 1,
         code: `Part 1 · Nhóm ${groupNum}`,
         title: groupTitle,
-        subtitle: `${items.length} câu đủ Chủ – Vị (4–7 từ, tối đa 10 từ)`,
-        wordLimit: { min: 2, max: 10, safeMin: 3, safeMax: 7 },
+        subtitle: `${items.length} câu trả lời ngắn gọn (1–5 từ/câu · chỉ cần từ hoặc cụm từ)`,
+        wordLimit: { min: 1, max: 5, safeMin: 1, safeMax: 5 },
         p1Items: items,
         skeleton: items.map((it) => `${it.question} → ${it.answer}`).join("\n"),
         practiceTarget: items.map((it) => it.answer).join("\n"),
-        vi: `Học thuộc ${items.length} đáp án đủ Chủ ngữ – Vị ngữ cho ${groupTitle.toLowerCase()}. Tuyệt đối không trả lời trống không; nhớ viết hoa chữ đầu và có dấu chấm (.) cuối mỗi câu.`,
+        vi: `Học thuộc ${items.length} đáp án ngắn gọn (1–5 từ) cho ${groupTitle.toLowerCase()}. Chỉ cần từ hoặc cụm từ ngắn gọn, rõ ý, không cần viết câu dài.`,
         keywordTable: [],
         appliedSets: [],
       });
@@ -210,25 +210,25 @@ function parseCoreTemplates(mdPath) {
   // --- PART 4: 4 Scenarios x (Friend + Manager) = 8 Templates (100% PPTX Buổi 5+6) ---
   const p4Samples = {
     "1A": {
-      markup: `Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Art Club** about **inviting an artist**? I'm over the moon because **it's a great chance to learn**. I think the club should **invite a local painter**. How about you? Drop me a line.\n\nLove,\nPhat.`,
+      markup: `Hi Nam,\n\nHope you're well. Have you read the **Art Club** email about **inviting an artist**? I'm over the moon because **it's a great chance to learn**. I think the club should **invite a local painter**. Drop me a line.\n\nLove,\nPhat.`,
     },
     "1B": {
       markup: `Dear Sir/Madam,\n\nI hope this email reaches you in the best health. My name is Nguyen The Phat, and I have been a member of the **Art Club** for 6 months. I am writing this email to express my feelings and suggestions about **the public art talk**.\n\nAccording to the last email, **our club plans to invite an artist to attract young and older members**. I felt over the moon because **this event can bring everyone together**.\n\nFirst of all, it would be better if the club could **invite a famous local painter** because **many people enjoy simple styles**. Secondly, I strongly believe that we should **choose daily art as the topic**, and it would be great if you could **add a short question time at the end**.\n\nI am looking forward to hearing from you if my recommendations are accepted.\n\nYours sincerely,\nNguyen The Phat.`,
     },
     "2A": {
-      markup: `Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Cooking Club** about **canceling next week's classes**? I felt blue because **it's unfair to all members**. I think the club should **give us makeup classes later**. How about you? Drop me a line.\n\nLove,\nPhat.`,
+      markup: `Hi Nam,\n\nHope you're well. Have you read the **Cooking Club** email about **canceling next week's classes**? I felt blue because **it's unfair to all members**. I think the club should **give us makeup classes later**. Drop me a line.\n\nLove,\nPhat.`,
     },
     "2B": {
       markup: `Dear Sir/Madam,\n\nI hope this email reaches you in the best health. My name is Nguyen The Phat, and I have been a member of the **Cooking Club** for 6 months. I am writing this email to express my feelings and suggestions about **canceling next week classes**.\n\nAccording to the last email, **all classes are canceled without refunds because the chef is away**. I felt down in the dumps because **members already paid full fees**.\n\nFirst of all, it would be better if the club could **keep our fees for makeup classes** because **members will not lose money**. Secondly, I strongly believe that we should **invite another chef to teach**, and it would be great if you could **inform us earlier next time**.\n\nI am looking forward to hearing from you if my recommendations are accepted.\n\nYours sincerely,\nNguyen The Phat.`,
     },
     "3A": {
-      markup: `Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Outdoor Club** about **our summer trip**? I'm pumped up because **it'll be super fun**. I think the club should choose **the coast** instead of **the mountains**. How about you? Drop me a line.\n\nLove,\nPhat.`,
+      markup: `Hi Nam,\n\nHope you're well. Have you read the **Outdoor Club** email about **our summer trip**? I'm pumped up because **it'll be super fun**. I think the club should choose **the coast** instead of **the mountains**. Drop me a line.\n\nLove,\nPhat.`,
     },
     "3B": {
       markup: `Dear Sir/Madam,\n\nI hope this email reaches you in the best health. My name is Nguyen The Phat, and I have been a member of the **Outdoor Club** for 6 months. I am writing this email to express my feelings and suggestions about **our summer club trip**.\n\nAccording to the last email, **we are choosing between the mountains and the coast for all ages**. I felt very pleased because members can share their own views.\n\nFirst of all, it would be better if the club could choose **the coast** rather than **the mountains** because **flat beaches are safe for older members**. Secondly, I strongly believe that **young members can play beach football**, and it would be great if you could **add relaxing picnic spots**.\n\nI am looking forward to hearing from you if my recommendations are accepted.\n\nYours sincerely,\nNguyen The Phat.`,
     },
     "4A": {
-      markup: `Hi Nam,\n\nHow are you? I hope you're well. Have you read the email from the **Community Club** about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. How about you? Drop me a line.\n\nLove,\nPhat.`,
+      markup: `Hi Nam,\n\nHope you're well. Have you read the **Community Club** email about **supporting our projects**? I'm over the moon because **we can help local people**. I think the club should **organize a weekend cleanup day**. Drop me a line.\n\nLove,\nPhat.`,
     },
     "4B": {
       markup: `Dear Sir/Madam,\n\nI hope this email reaches you in the best health. My name is Nguyen The Phat, and I have been a member of the **Community Club** for 6 months. I am writing this email to express my feelings and suggestions about **supporting our club projects**.\n\nAccording to the last email, **our club needs active members and creative ideas for new activities**. I felt over the moon because **I want to support our community actively**.\n\nFirst of all, it would be better if the club could **organize a weekend cleanup day** because **students have free time then**. Secondly, I strongly believe that we should **launch online campaigns to collect ideas**, and it would be great if you could **give small thank-you gifts**.\n\nI am looking forward to hearing from you if my recommendations are accepted.\n\nYours sincerely,\nNguyen The Phat.`,
@@ -273,10 +273,10 @@ function parseCoreTemplates(mdPath) {
           code: `KB ${kbNum} · ${isFriend ? "Email Bạn" : "Email Quản lý"}`,
           title: `Kịch bản ${kbNum}: ${kbTitle}`,
           subtitle: isFriend
-            ? "Văn phong thân mật · 50–58 từ · Đủ 7 bước PPTX · CÓ viết tắt"
-            : "Văn phong trang trọng · 135–150 từ · Đủ 6 bước PPTX · KHÔNG viết tắt",
+            ? "Văn phong thân mật · 40–50 từ · Gửi bạn bè · CÓ viết tắt"
+            : "Văn phong trang trọng · 120–150 từ · Gửi người lạ / ban quản lý · KHÔNG viết tắt",
           wordLimit: isFriend
-            ? { min: 45, max: 60, safeMin: 50, safeMax: 58 }
+            ? { min: 40, max: 50, safeMin: 42, safeMax: 50 }
             : { min: 120, max: 150, safeMin: 135, safeMax: 150 },
           skeleton: cleanText(skeleton),
           practiceMarkup: cleanText(sampleMarkup),
@@ -391,7 +391,7 @@ function parseOriginalPrompts(txtPath) {
       p4Notice: noticeParts.join(" ").replace(/^Notice:\s*/i, "").trim(),
       p4FriendPrompt:
         friendInstr ||
-        "Write an email to your friend (~50 words) about your feelings and what you plan to do.",
+        "Write an email to your friend (40-50 words) about your feelings and what you plan to do.",
       p4ManagerPrompt:
         managerInstr ||
         "Write an email to the club manager/president (120-150 words) about your thoughts and suggestions.",
