@@ -134,6 +134,7 @@ select {
 
 .nav-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   background: var(--surface-2);
   padding: 4px;
@@ -1226,4 +1227,117 @@ select {
   background: linear-gradient(135deg, var(--teal-bg) 0%, var(--primary-soft) 100%);
   border: 1px solid var(--teal-border);
   box-shadow: var(--shadow-sm);
+}
+
+/* Reading Part 4 Vocabulary Trainer */
+.nav-tab-vocab {
+  color: var(--primary);
+}
+
+.nav-tab-vocab.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.vocab-stage-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.vocab-prompt-center {
+  text-align: center;
+  padding: 18px 12px 10px;
+}
+
+.vocab-main-word {
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.vocab-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .vocab-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vocab-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.vocab-option-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.vocab-option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.vocab-option-key {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.vocab-reveal-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--primary);
+  text-align: center;
+}
+
+.vocab-flashcard-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .vocab-flashcard-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vocab-complete-box {
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 12px;
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
 }

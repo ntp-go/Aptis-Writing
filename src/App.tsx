@@ -9,6 +9,7 @@ import {
   Cloud,
   CloudOff,
   Zap,
+  BookMarked,
 } from "lucide-react";
 import rawData from "./data/aptisData.json";
 import type {
@@ -44,10 +45,11 @@ import { MockTestTrainer } from "./components/MockTestTrainer";
 import { DashboardView } from "./components/DashboardView";
 import { CloudSyncModal } from "./components/CloudSyncModal";
 import { CrashCourseView } from "./components/CrashCourseView";
+import { ReadingPart4VocabTrainer } from "./components/ReadingPart4VocabTrainer";
 
 const dataset = rawData as AptisDataset;
 
-type MainTab = "templates" | "mock" | "crash" | "dashboard";
+type MainTab = "templates" | "mock" | "crash" | "readingVocab" | "dashboard";
 
 export function App() {
   const [tab, setTab] = useState<MainTab>("templates");
@@ -323,11 +325,20 @@ export function App() {
             </button>
             <button
               type="button"
+              className={`nav-tab nav-tab-vocab ${tab === "readingVocab" ? "active" : ""}`}
+              onClick={() => setTab("readingVocab")}
+              title="Luyện thuộc lòng từ vựng & Paraphrase trọng tâm APTIS Reading Part 4"
+            >
+              <BookMarked size={16} />
+              4. Từ vựng Reading Part 4
+            </button>
+            <button
+              type="button"
               className={`nav-tab ${tab === "dashboard" ? "active" : ""}`}
               onClick={() => setTab("dashboard")}
             >
               <BarChart3 size={16} />
-              4. Tiến độ & Lịch sử
+              5. Tiến độ & Lịch sử
             </button>
           </nav>
 
@@ -400,6 +411,8 @@ export function App() {
         {tab === "crash" && (
           <CrashCourseView sets={dataset.sets} onJumpToSet={handleOpenSet} />
         )}
+
+        {tab === "readingVocab" && <ReadingPart4VocabTrainer />}
 
         {tab === "dashboard" && (
           <DashboardView
