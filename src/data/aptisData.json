@@ -771,7 +771,7 @@
         ],
         [
           "#15 Food",
-          "have meals with family + at home",
+          "have meals with family + at home + every evening",
           "eating healthy chicken",
           "save money & stay fit"
         ],
@@ -3925,12 +3925,12 @@
       "part2": {
         "prompt": "When and where do you usually have meals?",
         "templateTag": "(2030 từ)  Khung 2B",
-        "answerMarkup": "I usually **have meals with family** **at home** because I am keen on **eating healthy chicken**. I enjoy it since it helps me **save money** and **stay fit**.",
-        "answer": "I usually have meals with family at home because I am keen on eating healthy chicken. I enjoy it since it helps me save money and stay fit.",
+        "answerMarkup": "I usually **have meals with family** **at home** **every evening** because I am keen on **eating healthy chicken**. I enjoy it since it helps me **save money** and **stay fit**.",
+        "answer": "I usually have meals with family at home every evening because I am keen on eating healthy chicken. I enjoy it since it helps me save money and stay fit.",
         "wordCount": 28,
-        "vi": "Tôi thường ăn cơm cùng gia đình tại nhà vì tôi thích ăn thịt gà lành mạnh. Tôi thích việc đó vì nó giúp tôi tiết kiệm tiền và giữ dáng khỏe mạnh."
+        "vi": "Tôi thường ăn cơm cùng gia đình tại nhà vào mỗi tối vì tôi thích ăn thịt gà lành mạnh. Tôi thích việc đó vì nó giúp tôi tiết kiệm tiền và giữ dáng khỏe mạnh."
       },
-      "part3": [
+      "part3": [  
         {
           "question": "Tell me the last time you had a good meal?",
           "templateTag": "Khung 3.4",
